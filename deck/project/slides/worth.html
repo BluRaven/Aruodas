@@ -1,0 +1,12 @@
+<section id="worth">
+<p class="kicker">Market worth</p>
+<h2>Start from the size, then multiply by each feature</h2>
+<div class="formula">Market worth = base rent for its size × (1 + effect of feature 1) × (1 + effect of feature 2) × …</div>
+<div class="row">
+<div class="card col"><p class="pill">Base rent for its size</p><p>What a typical flat of this many m² asks, before anything else.</p></div>
+<div class="card col"><p class="pill">Effects</p><p>Each feature it has adds or takes off a percentage: built 2020+ <span class="teal">+33.6%</span>, each extra km out <span class="red">−8.8%</span>.</p></div>
+<div class="card col"><p class="pill">Why multiply</p><p>Percentages stack. Two +10% features make +21%, not +20%.</p></div>
+</div>
+<p class="pg"></p>
+<aside>Inside the model this is a sum in logs: log(worth) = base + coefficient × feature + … . Taking the exponent turns each coefficient into a multiplier, e to the power of the coefficient.</aside>
+</section>

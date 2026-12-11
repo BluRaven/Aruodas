@@ -1,0 +1,20 @@
+:root{--bg:#FAFAF7;--ink:#1B1F24;--mute:#5B6470;--line:#DAD8D0;--card:#FFFFFF;--teal:#0F766E;--tealbg:#E3F1EF;--blue:#2459C7;--bluebg:#E6EDFB;--red:#B4441B;--redbg:#F8E7DF;--amber:#B7791F;}
+section{counter-increment:page;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;font-size:32px;line-height:1.4;padding:128px;box-sizing:border-box;display:flex;flex-direction:column;gap:40px;}
+h1{font-family:'Space Grotesk',sans-serif;font-size:104px;font-weight:700;line-height:1.02;letter-spacing:-2px;}
+h2{font-family:'Space Grotesk',sans-serif;font-size:64px;font-weight:600;line-height:1.08;letter-spacing:-1px;}
+h3{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:600;line-height:1.2;}
+.kicker{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--teal);}
+.lead{font-size:36px;color:var(--mute);max-width:1400px;}
+.small{font-size:26px;color:var(--mute);}
+.row{display:flex;gap:40px;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:36px 40px;display:flex;flex-direction:column;gap:16px;}
+.formula{background:var(--card);border:2px solid var(--line);border-left:10px solid var(--teal);border-radius:16px;padding:32px 40px;font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:600;line-height:1.3;}
+.formula.blue{border-left-color:var(--blue);}
+.big{font-family:'Space Grotesk',sans-serif;font-size:88px;font-weight:700;line-height:1;}
+.teal{color:var(--teal);} .blue{color:var(--blue);} .red{color:var(--red);} .mute{color:var(--mute);}
+.pill{font-size:24px;font-weight:600;padding:6px 18px;border-radius:999px;background:var(--tealbg);color:var(--teal);align-self:flex-start;}
+.pill.b{background:var(--bluebg);color:var(--blue);} .pill.r{background:var(--redbg);color:var(--red);}
+.pg{position:absolute;right:128px;bottom:56px;font-size:24px;color:var(--mute);}
+.pg::after{content:counter(page);}
+table{font-size:28px;color:var(--ink);}

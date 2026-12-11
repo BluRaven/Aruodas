@@ -1,0 +1,12 @@
+<section id="question">
+<p class="kicker">The idea</p>
+<h2>Every listing gets a fair rent, learned from 1,440 others</h2>
+<div class="row" style="flex:1">
+<div class="card col"><h3>1. Learn</h3><p>The model compares all Vilnius listings and learns how much each thing moves the rent: size, rooms, distance from the centre, district, building age, extras.</p></div>
+<div class="card col"><h3>2. Predict</h3><p>For each flat it adds those effects up to a <b>market worth</b>: what a flat like this usually asks.</p></div>
+<div class="card col"><h3>3. Compare</h3><p>Market worth against the <b>asking rent</b>. Asking less than it is worth means good value.</p></div>
+</div>
+<p class="small">The model explains about 83% of the differences in rent (R² ≈ 0.83). Room-for-rent and hostel listings are left out.</p>
+<p class="pg"></p>
+<aside>Technically this is a hedonic regression: ridge regression on the logarithm of rent. Working in logs means each feature acts as a percentage, not a fixed euro amount, which is why a new building adds more euros to a big flat than a small one.</aside>
+</section>

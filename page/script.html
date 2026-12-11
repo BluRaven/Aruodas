@@ -1,0 +1,334 @@
+<script>
+window.VR = window.VR || { shade: 'grid', dots: true, pinMode: false, sort: { key: 'fit', dir: -1 } };
+const VR = window.VR;
+VR.CENTRE = [54.6860, 25.2870];
+VR.DEF = { pin_lat: 54.6860, pin_lng: 25.2870, free_km: 3, eur_km: 25, soviet_pct: 15, ground_pct: 5, max_rent: 0, min_m2: 25, min_rooms: 0, district: '', hide_rooms: true, hide_flagged: true };
+VR.P = () => { const p = dash.params() || {}; const o = {}; for (const k in VR.DEF) o[k] = p[k] == null || p[k] === '' && typeof VR.DEF[k] !== 'string' ? VR.DEF[k] : p[k]; return o; };
+VR.fmt = { eur: d3.format(',.0f'), eur2: d3.format(',.1f'), v: d3.format('.2f'), km: d3.format('.1f') };
+VR.safeUrl = (u) => (typeof u === 'string' && /^https:\/\/www\.aruodas\.lt\//.test(u)) ? u : null;
+VR.open = (u) => { const s = VR.safeUrl(u); if (!s) return; const a = document.createElement('a'); a.href = s; a.target = '_blank'; a.rel = 'noopener noreferrer'; document.body.append(a); a.click(); a.remove(); };
+VR.kmBetween = (lat1, lng1, lat2, lng2) => Math.hypot((lat1 - lat2) * 110.57, (lng1 - lng2) * 111.32 * Math.cos(54.69 * Math.PI / 180));
+
+dash.calc('kpi', {
+  title: 'Headline figures',
+  description: 'Counts and medians over all scored listings.',
+  inputs: ['listings'],
+  fn: (listings) => [{
+    listings: listings.length,
+    median_rent: d3.median(listings, (r) => +r.price),
+    median_eur_m2: Math.round(d3.median(listings, (r) => +r.ppm2) * 10) / 10,
+    scraped: listings.length ? listings[0].first_seen : null,
+  }],
+});
+
+dash.calc('fit', {
+  title: 'Listings scored for you',
+  description: 'Listings that pass your filters, with the for-you score: expected rent after your era and floor penalties, plus bills, minus a cost per km beyond your free distance, divided by asking rent plus bills.',
+  inputs: ['listings'],
+  fn: (listings) => {
+    const p = dash.params() || {};
+    const g = (k, d) => (p[k] == null || p[k] === '' ? d : p[k]);
+    const pinLat = +g('pin_lat', 54.6860), pinLng = +g('pin_lng', 25.2870);
+    const freeKm = +g('free_km', 3), eurKm = +g('eur_km', 25), soviet = +g('soviet_pct', 15) / 100, ground = +g('ground_pct', 5) / 100;
+    const maxRent = +g('max_rent', 0), minM2 = +g('min_m2', 25), minRooms = +g('min_rooms', 0), dist = g('district', '');
+    const hideRooms = g('hide_rooms', true) !== false, hideFlagged = g('hide_flagged', true) !== false;
+    const kx = 111.32 * Math.cos(54.69 * Math.PI / 180);
+    const out = [];
+    for (const r of listings) {
+      if (maxRent && r.price > maxRent) continue;
+      if (minM2 && r.area < minM2) continue;
+      if (minRooms && (r.rooms || 0) < minRooms) continue;
+      if (dist && r.district !== dist) continue;
+      if (hideRooms && r.room_risk) continue;
+      if (hideFlagged && r.flags) continue;
+      const km = Math.hypot((r.lat - pinLat) * 110.57, (r.lng - pinLng) * kx);
+      let adj = r.expected;
+      if (r.era === '1960-1992' && !r.reno) adj *= 1 - soviet;
+      if (r.floor === 1) adj *= 1 - ground;
+      const util = r.tenant_util || 0;
+      const fit = (adj + util - eurKm * Math.max(0, km - freeKm)) / (r.price + util);
+      out.push({ id: r.id, fit: Math.round(fit * 1000) / 1000, value: r.value, street: r.street, district: r.district,
+        km_spot: Math.round(km * 10) / 10, price: r.price, tenant_util: util, expected: r.expected, area: r.area, rooms: r.rooms,
+        floor: r.floor, floors: r.floors, year: r.year, era: r.era, reno: r.reno, drivers: r.drivers, flags: r.flags,
+        bills: r.bills, value_lo: r.value_lo, value_hi: r.value_hi, lat: r.lat, lng: r.lng, url: r.url });
+    }
+    out.sort((a, b) => b.fit - a.fit);
+    out.forEach((r, i) => { r.fit_rank = i + 1; });
+    return out;
+  },
+});
+
+dash.calc('fit_kpi', {
+  title: 'Listings matching your filters',
+  description: 'How many listings pass your current filters.',
+  inputs: ['fit'],
+  fn: (fit) => [{ matching: fit.length }],
+});
+
+dash.calc('bands', {
+  title: 'Value score by rent band',
+  description: 'Median market value score of listings in each asking-rent band.',
+  inputs: ['listings'],
+  fn: (listings) => {
+    const edges = [0, 400, 500, 600, 700, 800, 1000, 1300, 1800, 100000];
+    const out = [];
+    for (let i = 0; i < edges.length - 1; i++) {
+      const L = listings.filter((r) => +r.price >= edges[i] && +r.price < edges[i + 1]);
+      if (!L.length) continue;
+      const label = i === edges.length - 2 ? `${edges[i]}+` : `${edges[i]}–${edges[i + 1]}`;
+      out.push({ band: label, listings: L.length, median_value: Math.round(d3.median(L, (r) => +r.value) * 1000) / 1000 });
+    }
+    return out;
+  },
+});
+
+// controls: set their values from the saved preferences, then listen
+(() => {
+  const p = VR.P();
+  const bind = (id, key, isNum) => document.querySelectorAll('#' + id).forEach((el) => {
+    if (el.type === 'checkbox') { el.checked = p[key] !== false; el.addEventListener('change', () => dash.setParams({ [key]: el.checked })); return; }
+    el.value = isNum ? (p[key] ? String(p[key]) : (key === 'max_rent' || key === 'min_rooms' ? '' : String(p[key]))) : p[key];
+    el.addEventListener('change', () => { const v = parseFloat(el.value); dash.setParams({ [key]: isFinite(v) && v >= 0 ? v : VR.DEF[key] }); });
+  });
+  bind('p-free', 'free_km', true); bind('p-eurkm', 'eur_km', true); bind('p-soviet', 'soviet_pct', true); bind('p-ground', 'ground_pct', true);
+  bind('p-max', 'max_rent', true); bind('p-area', 'min_m2', true); bind('p-rooms', 'min_rooms', true);
+  bind('p-rooms-hide', 'hide_rooms'); bind('p-flag-hide', 'hide_flagged');
+  document.querySelectorAll('#pin-btn').forEach((b) => b.addEventListener('click', () => { VR.pinMode = !VR.pinMode; b.setAttribute('aria-pressed', String(VR.pinMode)); dash.draw('map-mode'); dash.draw('map'); }));
+  document.querySelectorAll('#pin-reset').forEach((b) => b.addEventListener('click', () => dash.setParams({ pin_lat: VR.CENTRE[0], pin_lng: VR.CENTRE[1] })));
+  document.querySelectorAll('#shade-by').forEach((el) => el.addEventListener('change', () => { VR.shade = el.value; dash.draw('map'); dash.draw('map-legend'); }));
+  document.querySelectorAll('#show-dots').forEach((el) => el.addEventListener('change', () => { VR.dots = el.checked; dash.draw('map'); }));
+  document.querySelectorAll('#best-table th').forEach((th) => th.addEventListener('click', () => {
+    const k = th.getAttribute('data-field'); if (!k || k === 'drivers' || k === 'flags') return;
+    VR.sort = { key: k, dir: VR.sort.key === k ? -VR.sort.dir : (['fit', 'value', 'area', 'rooms'].includes(k) ? -1 : 1) };
+    dash.draw('best');
+  }));
+})();
+</script>
+
+<script>
+const VRk = window.VR;
+const kpiDraw = (src, field, f) => (el) => {
+  const k = dash.data(src);
+  el.classList.toggle('dash-skeleton', k.status === 'loading');
+  el.textContent = k.status === 'ok' && k.data && k.data[0] ? f(k.data[0][field]) : '—';
+};
+dash.draw('k-count', kpiDraw('kpi', 'listings', (v) => d3.format(',')(v)));
+dash.draw('k-rent', kpiDraw('kpi', 'median_rent', (v) => '€' + VRk.fmt.eur(v)));
+dash.draw('k-ppm', kpiDraw('kpi', 'median_eur_m2', (v) => '€' + VRk.fmt.eur2(v)));
+dash.draw('k-match', kpiDraw('fit_kpi', 'matching', (v) => d3.format(',')(v)));
+dash.draw('k-date', (el) => { const k = dash.data('kpi'); el.textContent = k.status === 'ok' && k.data && k.data[0] && k.data[0].scraped ? d3.utcFormat('%-d %b %Y')(new Date(k.data[0].scraped + 'T12:00:00Z')) : '—'; });
+
+dash.draw('takeaway', (el) => {
+  const g = dash.data('grid'), f = dash.data('fit');
+  if (g.status !== 'ok' || f.status !== 'ok' || !g.data.length) { el.textContent = '—'; return; }
+  const hi = d3.greatest(g.data, (r) => +r.eur_m2), lo = d3.least(g.data.filter((r) => r.km <= 6), (r) => +r.eur_m2);
+  const good = f.data.filter((r) => r.fit >= 1.2).length;
+  el.textContent = `A standard flat rents for about €${VRk.fmt.eur2(hi.eur_m2)}/m² at the dearest spot (${hi.district}) and €${VRk.fmt.eur2(lo.eur_m2)}/m² at the cheapest spot within 6 km (${lo.district}). ${good} listings score 1.20 or better for you with the current settings.`;
+});
+
+dash.draw('pin-note', (el) => {
+  const p = VRk.P();
+  const km = VRk.kmBetween(p.pin_lat, p.pin_lng, VRk.CENTRE[0], VRk.CENTRE[1]);
+  el.textContent = (km < 0.2 ? 'Distances are measured from the city centre (Cathedral).' : `Distances are measured from your spot, ${VRk.fmt.km(km)} km from the Cathedral.`)
+    + ` The first ${p.free_km} km are free, then each km costs €${p.eur_km} a month in the score.`;
+});
+
+dash.draw('dist-select', (sel) => {
+  const d = dash.data('districts');
+  const names = d.status === 'ok' ? d.data.map((r) => r.district).sort((a, b) => a.localeCompare(b, 'lt')) : [];
+  sel.replaceChildren(new Option('All districts', ''), ...names.map((n) => new Option(n, n)));
+  sel.value = VRk.P().district || '';
+  sel.onchange = () => dash.setParams({ district: sel.value });
+});
+
+dash.draw('map-mode', (el) => { el.textContent = VRk.pinMode ? 'Click the map where you want to live or work.' : ''; });
+
+VRk.scaleFor = (key, vals) => {
+  if (key === 'median_value') return d3.scaleDiverging([0.85, 1, 1.15], d3.interpolateRdYlGn).clamp(true);
+  return d3.scaleSequential(d3.extent(vals), d3.interpolateYlOrRd);
+};
+
+dash.draw('map-legend', (el) => {
+  const key = VRk.shade;
+  const src = dash.data(key === 'grid' ? 'grid' : 'districts');
+  el.replaceChildren();
+  if (src.status !== 'ok' || !src.data.length) return;
+  const field = key === 'grid' ? 'eur_m2' : key;
+  const vals = src.data.map((r) => +r[field]).filter(isFinite);
+  const sc = VRk.scaleFor(key, vals);
+  const lo = key === 'median_value' ? 0.85 : d3.min(vals), hi = key === 'median_value' ? 1.15 : d3.max(vals);
+  const stops = d3.range(0, 1.01, 0.1).map((t) => sc(lo + t * (hi - lo)));
+  const a = document.createElement('span'); a.textContent = key === 'median_value' ? '0.85 overpriced' : '€' + VRk.fmt.eur2(lo) + '/m²';
+  const ramp = document.createElement('span'); ramp.className = 'ramp'; ramp.style.background = `linear-gradient(90deg, ${stops.join(',')})`;
+  const b = document.createElement('span'); b.textContent = key === 'median_value' ? '1.15 good value' : '€' + VRk.fmt.eur2(hi) + '/m²';
+  const c = document.createElement('span'); c.textContent = 'Dots: red = poor for you, green = good for you. ★ = your spot';
+  el.append(a, ramp, b, c);
+});
+
+dash.draw('map', (el) => {
+  const d = dash.data('districts'), g = dash.data('grid'), f = dash.data('fit');
+  if (d.status === 'error' || g.status === 'error') { el.textContent = 'The map data failed to load.'; return; }
+  if (d.status !== 'ok' || g.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+  el.replaceChildren();
+  const W = el.clientWidth || 600, H = Math.max(420, Math.min(680, W * 0.8));
+  const feats = d.data.filter((r) => r.geometry).map((r) => ({ type: 'Feature', properties: r, geometry: typeof r.geometry === 'string' ? JSON.parse(r.geometry) : r.geometry }));
+  const kx = Math.cos(54.69 * Math.PI / 180);
+  const path0 = d3.geoPath(d3.geoTransform({ point(x, y) { this.stream.point(x * kx, -y); } }));
+  const [[x0, y0], [x1, y1]] = path0.bounds({ type: 'FeatureCollection', features: feats });
+  const s = Math.min((W - 16) / (x1 - x0), (H - 16) / (y1 - y0));
+  const ox = (W - s * (x1 - x0)) / 2 - s * x0, oy = (H - s * (y1 - y0)) / 2 - s * y0;
+  const P = (lng, lat) => [lng * kx * s + ox, -lat * s + oy];
+  const inv = (px, py) => [(px - ox) / (kx * s), -(py - oy) / s];
+  const pxPerKm = s / 111.32;
+  const path = d3.geoPath(d3.geoTransform({ point(x, y) { const p = P(x, y); this.stream.point(p[0], p[1]); } }));
+  const key = VRk.shade;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Map of Vilnius rents to true scale').style('cursor', VRk.pinMode ? 'crosshair' : null);
+  const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  const showTip = (ev, lines) => {
+    const [mx, my] = d3.pointer(ev, el);
+    tip.style('display', null); tip.selectAll('*').remove();
+    lines.forEach((t, i) => tip.append('div').attr('class', i ? 't2' : null).text(t));
+    const tw = tip.node().offsetWidth;
+    tip.style('left', Math.min(mx + 12, W - tw - 4) + 'px').style('top', (my + 12) + 'px');
+  };
+  svg.append('rect').attr('width', W).attr('height', H).style('fill', 'transparent')
+    .on('click', (ev) => { if (!VRk.pinMode) return; const [mx, my] = d3.pointer(ev, svg.node()); const [lng, lat] = inv(mx, my); VRk.pinMode = false; dash.setParams({ pin_lat: Math.round(lat * 1e4) / 1e4, pin_lng: Math.round(lng * 1e4) / 1e4 }); dash.draw('map-mode'); });
+  const pinClick = (ev) => { if (!VRk.pinMode) return false; const [mx, my] = d3.pointer(ev, svg.node()); const [lng, lat] = inv(mx, my); VRk.pinMode = false; dash.setParams({ pin_lat: Math.round(lat * 1e4) / 1e4, pin_lng: Math.round(lng * 1e4) / 1e4 }); dash.draw('map-mode'); return true; };
+  if (key === 'grid') {
+    const sc = VRk.scaleFor('grid', g.data.map((r) => +r.eur_m2));
+    const cs = 0.4 * pxPerKm;
+    svg.append('g').selectAll('rect').data(g.data).join('rect')
+      .attr('x', (r) => P(r.lng, r.lat)[0] - cs / 2).attr('y', (r) => P(r.lng, r.lat)[1] - cs / 2).attr('width', cs + 0.5).attr('height', cs + 0.5)
+      .style('fill', (r) => sc(+r.eur_m2)).style('opacity', (r) => Math.min(0.9, 0.35 + r.support / 12))
+      .on('mousemove', (ev, r) => showTip(ev, [`${r.district}, ${r.km} km from centre`, `Standard flat here: €${VRk.fmt.eur2(r.eur_m2)}/m² (≈ €${VRk.fmt.eur(r.eur_m2 * 50)} for 50 m²)`, `This spot vs its district: ${r.spot_pct > 0 ? '+' : ''}${r.spot_pct}%`]))
+      .on('mouseleave', () => tip.style('display', 'none'))
+      .on('click', (ev) => pinClick(ev));
+    svg.append('g').selectAll('path').data(feats).join('path').attr('d', path)
+      .style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-opacity', 0.35).style('stroke-width', 0.7).style('pointer-events', 'none');
+  } else {
+    const sc = VRk.scaleFor(key, feats.map((x) => +x.properties[key]));
+    svg.append('g').selectAll('path').data(feats).join('path').attr('d', path)
+      .style('fill', (x) => sc(+x.properties[key])).style('fill-opacity', 0.85).style('stroke', 'var(--color-bg)').style('stroke-width', 0.8)
+      .on('mousemove', (ev, x) => { const p = x.properties; showTip(ev, [p.district, `${p.listings} listings · median €${VRk.fmt.eur(p.median_rent)}`, `€${VRk.fmt.eur2(p.median_eur_m2)}/m² (adjusted €${VRk.fmt.eur2(p.adj_eur_m2)})`, `Premium ${p.district_premium_pct > 0 ? '+' : ''}${p.district_premium_pct}% · median value ${VRk.fmt.v(p.median_value)}`]); })
+      .on('mouseleave', () => tip.style('display', 'none'))
+      .on('click', (ev) => pinClick(ev));
+  }
+  // distance rings from the centre, and a scale bar
+  const [cx, cy] = P(VRk.CENTRE[1], VRk.CENTRE[0]);
+  const rings = svg.append('g').style('pointer-events', 'none');
+  [3, 6, 9].forEach((km) => {
+    rings.append('circle').attr('cx', cx).attr('cy', cy).attr('r', km * pxPerKm).style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-opacity', 0.45).style('stroke-dasharray', '4 4');
+    rings.append('text').attr('x', cx + 3).attr('y', cy - km * pxPerKm - 3).style('font-size', '10px').style('fill', 'var(--color-fg)').style('opacity', 0.7).text(km + ' km');
+  });
+  rings.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 2.5).style('fill', 'var(--color-fg)');
+  const sb = svg.append('g').attr('transform', `translate(12,${H - 14})`).style('pointer-events', 'none');
+  sb.append('rect').attr('width', 2 * pxPerKm).attr('height', 4).style('fill', 'var(--color-fg)');
+  sb.append('text').attr('x', 2 * pxPerKm + 6).attr('y', 5).style('font-size', '10px').style('fill', 'var(--color-fg)').text('2 km');
+  // labels for districts with many listings
+  svg.append('g').selectAll('text').data(feats.filter((x) => +x.properties.listings >= 25)).join('text')
+    .attr('x', (x) => path.centroid(x)[0]).attr('y', (x) => path.centroid(x)[1]).attr('text-anchor', 'middle')
+    .style('font-size', '10px').style('fill', '#222').style('pointer-events', 'none').style('paint-order', 'stroke').style('stroke', 'rgba(255,255,255,.75)').style('stroke-width', 2.5)
+    .text((x) => x.properties.district);
+  if (VRk.dots && f.status === 'ok') {
+    const vs = d3.scaleDiverging([0.8, 1, 1.2], d3.interpolateRdYlGn).clamp(true);
+    svg.append('g').selectAll('circle').data(f.data.filter((r) => r.lat && r.lng)).join('circle')
+      .attr('cx', (r) => P(+r.lng, +r.lat)[0]).attr('cy', (r) => P(+r.lng, +r.lat)[1])
+      .attr('r', (r) => r.fit >= 1.2 ? 4.2 : 2.8)
+      .style('fill', (r) => vs(+r.fit)).style('stroke', '#333').style('stroke-width', 0.5).style('cursor', 'pointer')
+      .on('mousemove', (ev, r) => showTip(ev, [`${r.street || ''}, ${r.district}`, `€${VRk.fmt.eur(r.price)} + ~€${VRk.fmt.eur(r.tenant_util)} bills · ${r.area} m² · ${r.rooms || '?'} rooms · built ${r.year || '?'}`, `For you ${VRk.fmt.v(r.fit)} · market value ${VRk.fmt.v(r.value)} · ${r.km_spot} km away`, 'Click to open on Aruodas'].concat(r.flags ? ['⚠ ' + r.flags] : [])))
+      .on('mouseleave', () => tip.style('display', 'none'))
+      .on('click', (ev, r) => { if (!pinClick(ev)) VRk.open(r.url); });
+  }
+  const p = VRk.P();
+  const [px, py] = P(p.pin_lng, p.pin_lat);
+  svg.append('text').attr('x', px).attr('y', py + 6).attr('text-anchor', 'middle').style('font-size', '18px').style('fill', '#1d4ed8').style('stroke', '#fff').style('stroke-width', 1).style('pointer-events', 'none').text('★');
+});
+
+const cell = (tr, text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text == null ? '' : text; tr.appendChild(td); return td; };
+
+dash.draw('best', (tb) => {
+  const f = dash.data('fit');
+  tb.replaceChildren();
+  if (f.status === 'error') { const tr = document.createElement('tr'); cell(tr, 'Listings failed to load.'); tb.appendChild(tr); return; }
+  if (f.status !== 'ok') return;
+  const { key, dir } = VRk.sort;
+  const rows = f.data.slice().sort((a, b) => {
+    const x = a[key], y = b[key];
+    if (typeof x === 'string' || typeof y === 'string') return dir * String(x || '').localeCompare(String(y || ''), 'lt');
+    return dir * ((+x || 0) - (+y || 0));
+  }).slice(0, 80);
+  rows.forEach((r) => {
+    const tr = document.createElement('tr'); tr.setAttribute('data-key', encodeURIComponent(r.id)); tr.className = 'clickrow';
+    tr.onclick = (ev) => { if (ev.target.closest('a')) return; VRk.open(r.url); };
+    cell(tr, r.fit_rank, 'num');
+    cell(tr, VRk.fmt.v(r.fit), 'num ' + (r.fit >= 1.15 ? 'good' : r.fit < 0.9 ? 'bad' : ''));
+    const v = cell(tr, VRk.fmt.v(r.value), 'num muted');
+    if (r.value_lo != null) v.title = `If bills turn out included: up to ${VRk.fmt.v(r.value_hi)}; if extra: ${VRk.fmt.v(r.value_lo)}`;
+    const st = document.createElement('td'); const u = VRk.safeUrl(r.url);
+    if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = (r.street || 'Listing') + ' ↗'; st.appendChild(a); } else st.textContent = r.street || '';
+    tr.appendChild(st);
+    cell(tr, r.district); cell(tr, VRk.fmt.km(r.km_spot), 'num');
+    cell(tr, VRk.fmt.eur(r.price), 'num'); cell(tr, VRk.fmt.eur(r.tenant_util), 'num');
+    cell(tr, VRk.fmt.eur(r.expected), 'num'); cell(tr, r.area, 'num'); cell(tr, r.rooms, 'num');
+    cell(tr, r.floor ? `${r.floor}/${r.floors || '?'}` : '', 'num'); cell(tr, r.year, 'num');
+    cell(tr, r.drivers, 'wrap muted');
+    cell(tr, r.flags, 'wrap warn');
+    tb.appendChild(tr);
+  });
+});
+
+dash.draw('best-count', (el) => {
+  const f = dash.data('fit');
+  if (f.status !== 'ok') { el.textContent = ''; return; }
+  el.textContent = `${f.data.length} listings match your filters; showing ${Math.min(f.data.length, 80)}. Click a column heading to sort.`;
+});
+
+dash.draw('districts', (tb) => {
+  const d = dash.data('districts');
+  tb.replaceChildren();
+  if (d.status === 'error') { const tr = document.createElement('tr'); cell(tr, 'Districts failed to load.'); tb.appendChild(tr); return; }
+  if (d.status !== 'ok') return;
+  d.data.slice().sort((a, b) => b.adj_eur_m2 - a.adj_eur_m2).forEach((r) => {
+    const tr = document.createElement('tr'); tr.setAttribute('data-key', encodeURIComponent(r.district));
+    cell(tr, r.district); cell(tr, r.listings, 'num'); cell(tr, VRk.fmt.eur(r.median_rent), 'num');
+    cell(tr, VRk.fmt.eur2(r.median_eur_m2), 'num'); cell(tr, VRk.fmt.eur2(r.adj_eur_m2), 'num');
+    cell(tr, (r.district_premium_pct > 0 ? '+' : '') + r.district_premium_pct, 'num');
+    cell(tr, VRk.fmt.v(r.median_value), 'num ' + (r.median_value >= 1.05 ? 'good' : r.median_value < 0.95 ? 'bad' : ''));
+    tb.appendChild(tr);
+  });
+});
+
+const hbars = (el, rows, label, value, fmtV, ref, aria) => {
+  el.replaceChildren();
+  const W = el.clientWidth || 400, bh = 18, H = rows.length * (bh + 5) + 24;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('height', H).attr('role', 'img').attr('aria-label', aria);
+  const tmp = svg.append('text').text(rows.map(label).reduce((a, b) => (b.length > a.length ? b : a), ''));
+  const lw = Math.min(W * 0.45, (tmp.node().getComputedTextLength() || 80) + 10); tmp.remove();
+  const vals = rows.map(value);
+  const x = d3.scaleLinear([Math.min(ref, d3.min(vals)), Math.max(ref, d3.max(vals))], [lw, W - 46]).nice();
+  const g = svg.append('g').attr('transform', 'translate(0,4)');
+  rows.forEach((r, i) => {
+    const y = i * (bh + 5), v = value(r);
+    g.append('text').attr('x', lw - 6).attr('y', y + bh / 2 + 4).attr('text-anchor', 'end').text(label(r));
+    g.append('rect').attr('x', Math.min(x(ref), x(v))).attr('y', y).attr('height', bh).attr('width', Math.max(1, Math.abs(x(v) - x(ref))))
+      .style('fill', v >= ref ? 'var(--color-ok)' : 'var(--color-bad)').style('opacity', 0.75);
+    g.append('text').attr('x', v >= ref ? x(v) + 4 : x(ref) + 4).attr('y', y + bh / 2 + 4).text(fmtV(r));
+  });
+  g.append('line').attr('x1', x(ref)).attr('x2', x(ref)).attr('y1', -4).attr('y2', H - 20).style('stroke', 'var(--cds-chart-reference)');
+};
+
+dash.draw('bands', (el) => {
+  const b = dash.data('bands');
+  if (b.status !== 'ok' || !b.data || !b.data.length) { el.textContent = b.status === 'error' ? 'Failed to load.' : '—'; return; }
+  hbars(el, b.data, (r) => `€${r.band} (${r.listings})`, (r) => +r.median_value, (r) => VRk.fmt.v(r.median_value), 1, 'Median value score by rent band');
+});
+
+dash.draw('effects', (el) => {
+  const m = dash.data('model');
+  if (m.status !== 'ok' || !m.data || !m.data.length) { el.textContent = m.status === 'error' ? 'Failed to load.' : '—'; return; }
+  const nice = (f) => ({ km_0_3: 'per km, 0–3 km out', km_3_7: 'per km, 3–7 km out', km_7plus: 'per km, beyond 7 km' })[f] || f.replace('era:', 'built ').replace('heat:', 'heating: ').replace(/_/g, ' ');
+  const rows = m.data.filter((r) => r.feature !== 'log_area').sort((a, b) => b.effect_pct - a.effect_pct);
+  hbars(el, rows, (r) => nice(r.feature), (r) => +r.effect_pct, (r) => (r.effect_pct > 0 ? '+' : '') + r.effect_pct + '%', 0, 'Effect of each feature on expected rent');
+});
+</script>

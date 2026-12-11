@@ -1,0 +1,140 @@
+<div class="vr">
+  <header id="top">
+    <h1>Vilnius rent value map</h1>
+    <p class="lead">Every Vilnius flat for rent on Aruodas, priced against what a comparable flat in the same spot costs, then re-ranked by your own preferences. <span data-draw="takeaway">—</span></p>
+  </header>
+
+  <div class="tiles" id="kpis">
+    <div class="card tile" id="kpi-count" data-embeddable>
+      <div class="lbl">Listings scored</div>
+      <div class="big dash-skeleton" data-draw="k-count" data-source="kpi" data-field="listings">—</div>
+      <div class="note">Scraped <span data-draw="k-date">—</span></div>
+    </div>
+    <div class="card tile" id="kpi-rent" data-embeddable>
+      <div class="lbl">Median asking rent</div>
+      <div class="big dash-skeleton" data-draw="k-rent" data-source="kpi" data-field="median_rent">—</div>
+      <div class="note">per month, before bills</div>
+    </div>
+    <div class="card tile" id="kpi-ppm" data-embeddable>
+      <div class="lbl">Median rent per m²</div>
+      <div class="big dash-skeleton" data-draw="k-ppm" data-source="kpi" data-field="median_eur_m2">—</div>
+      <div class="note">city-wide</div>
+    </div>
+    <div class="card tile" id="kpi-match" data-embeddable>
+      <div class="lbl">Match your filters</div>
+      <div class="big dash-skeleton" data-draw="k-match" data-source="fit_kpi" data-field="matching">—</div>
+      <div class="note">after hiding rooms, flags and your limits</div>
+    </div>
+  </div>
+
+  <section class="card" id="prefs">
+    <h2>Your preferences</h2>
+    <p class="sub">These turn the market value score into a "for you" score. Changes apply at once to the map and the list.</p>
+    <div class="ctrls">
+      <label>My spot
+        <span class="row"><button type="button" class="dash-button" id="pin-btn">Set on map</button><button type="button" class="dash-button" id="pin-reset">Use city centre</button></span>
+      </label>
+      <label>Free distance, km<input type="number" id="p-free" min="0" max="20" step="0.5"></label>
+      <label>€ a month per extra km<input type="number" id="p-eurkm" min="0" max="300" step="5"></label>
+      <label>Soviet-era block penalty %<input type="number" id="p-soviet" min="0" max="50" step="1"></label>
+      <label>Ground floor penalty %<input type="number" id="p-ground" min="0" max="50" step="1"></label>
+    </div>
+    <div class="ctrls">
+      <label>Max rent €<input type="number" id="p-max" min="0" step="50" placeholder="any"></label>
+      <label>Min m²<input type="number" id="p-area" min="0" step="5"></label>
+      <label>Min rooms<input type="number" id="p-rooms" min="0" max="6" step="1" placeholder="any"></label>
+      <label>District
+        <select class="dash-select" id="p-dist" aria-label="District" data-draw="dist-select" data-source="districts"></select>
+      </label>
+      <label class="chk"><input type="checkbox" id="p-rooms-hide"> Hide likely rooms, co-living and hostels</label>
+      <label class="chk"><input type="checkbox" id="p-flag-hide"> Hide flagged</label>
+    </div>
+    <p class="sub" data-draw="pin-note">—</p>
+  </section>
+
+  <section class="card" id="map-card" data-embeddable>
+    <h2>Where Vilnius commands a premium</h2>
+    <p class="sub">Drawn to true scale. Rings are 3, 6 and 9 km from the Cathedral. The default shading is the rent per m² of the same standard flat (50 m², 2 rooms, built 1993–2009) at each spot, so you can see the dearer and cheaper parts inside one district. Dots are listings that pass your filters, coloured by your score. Click a dot to open it on Aruodas.</p>
+    <div class="ctrls">
+      <label>Shade by
+        <select class="dash-select" id="shade-by" aria-label="Shade by">
+          <option value="grid">Local rent per m² (standard flat)</option>
+          <option value="adj_eur_m2">District rent per m²</option>
+          <option value="median_value">District median value score</option>
+        </select>
+      </label>
+      <label class="chk"><input type="checkbox" id="show-dots" checked> Show listings</label>
+      <span class="muted" data-draw="map-mode"></span>
+    </div>
+    <div class="mapbox" data-draw="map" data-source="districts grid fit"></div>
+    <div class="legend" data-draw="map-legend"></div>
+  </section>
+
+  <section class="card" id="outliers" data-embeddable>
+    <h2>Best for you right now</h2>
+    <p class="sub">For-you score = (expected rent after your penalties + bills − distance cost) ÷ (asking rent + bills). Value is the plain market score without your preferences. Click a row to open the listing.</p>
+    <div class="tw">
+      <table data-source="fit" data-row-key="id" id="best-table">
+        <thead><tr>
+          <th data-field="fit_rank" class="num">#</th>
+          <th data-field="fit" class="num">For you</th>
+          <th data-field="value" class="num">Value</th>
+          <th data-field="street">Street</th>
+          <th data-field="district">District</th>
+          <th data-field="km_spot" class="num">km away</th>
+          <th data-field="price" class="num">Rent €</th>
+          <th data-field="tenant_util" class="num">+ bills €</th>
+          <th data-field="expected" class="num">Expected €</th>
+          <th data-field="area" class="num">m²</th>
+          <th data-field="rooms" class="num">Rooms</th>
+          <th data-field="floor" class="num">Floor</th>
+          <th data-field="year" class="num">Built</th>
+          <th data-field="drivers">What moves its price</th>
+          <th data-field="flags">Flags</th>
+        </tr></thead>
+        <tbody data-draw="best"></tbody>
+      </table>
+    </div>
+    <p class="sub" data-draw="best-count"></p>
+  </section>
+
+  <div class="two">
+    <section class="card" id="band-card" data-embeddable>
+      <h2>Does value rise with price?</h2>
+      <p class="sub">Median market value score by asking-rent band. Bars above 1.00 mean that band is cheaper than its features and location predict.</p>
+      <div class="chart" data-draw="bands" data-source="bands"></div>
+    </section>
+    <section class="card" id="model-card" data-embeddable>
+      <h2>What each feature is worth</h2>
+      <p class="sub">Market effect on expected rent, holding size and location fixed. Distance rows are per km.</p>
+      <div class="chart" data-draw="effects" data-source="model"></div>
+    </section>
+  </div>
+
+  <section class="card" id="district-card" data-embeddable>
+    <h2>Districts</h2>
+    <p class="sub">Adjusted €/m² pulls districts with few listings toward the city median. Premium is the district's effect in the price model after size, age, features and distance from the centre.</p>
+    <div class="tw">
+      <table data-source="districts" data-row-key="district" id="district-table">
+        <thead><tr>
+          <th data-field="district">District</th>
+          <th data-field="listings" class="num">Listings</th>
+          <th data-field="median_rent" class="num">Median rent €</th>
+          <th data-field="median_eur_m2" class="num">Median €/m²</th>
+          <th data-field="adj_eur_m2" class="num">Adjusted €/m²</th>
+          <th data-field="district_premium_pct" class="num">Premium %</th>
+          <th data-field="median_value" class="num">Median value</th>
+        </tr></thead>
+        <tbody data-draw="districts"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="card" id="method">
+    <summary>How the scoring works</summary>
+    <p>Expected rent comes from a regression of log(rent) on log(area), rooms, district, distance from the centre (separate slopes for 0–3, 3–7 and 7+ km), floor, building era, renovation, heating, new project or co-living, and extras. On top of that, a local "spot" effect averages how much nearby listings (within roughly 600 m) rent above or below the model, leaving the listing itself out. This lets one end of Antakalnis differ from the other. District effects are shrunk toward the city average.</p>
+    <p><strong>This version reads only the Aruodas search-result pages</strong>, not each listing's own page, because Aruodas starts bot checks after a few dozen requests. So bills, furniture, washing machine and most extras are not known yet. Every listing gets an estimated €2.50/m² a month for bills, and the room or hostel check is a rule of thumb: co-living projects, or under 22 m² and under €380. Reading the full pages of a shortlist is the next step.</p>
+    <p>The market model only knows what the market pays. It finds Soviet-era blocks rent for just a few percent less, so your own dislike of them is the "Soviet-era block penalty" above, applied only to unrenovated 1960–1992 buildings. Coziness and photos aren't visible to the model yet.</p>
+    <p>The map has no river or streets because this workspace can't download map data. The district outlines are drawn around where each district's listings sit.</p>
+  </details>
+</div>
