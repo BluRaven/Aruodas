@@ -17,7 +17,8 @@
 .vr .ctrls input[type=number] { width: 7em; padding: 4px 6px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); font: inherit; }
 .vr .ctrls .chk { flex-direction: row; align-items: center; gap: 6px; color: var(--color-fg); }
 .vr .mapbox { position: relative; min-height: 420px; }
-.vr .mapbox svg { display: block; width: 100%; }
+.vr .mapbox svg { display: block; width: 100%; touch-action: none; cursor: grab; }
+.vr .mapbox svg g * { vector-effect: non-scaling-stroke; }
 .vr .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); max-width: 260px; z-index: 3; }
 .vr .tip .t2 { color: var(--cds-text-secondary); }
 .vr .legend { display: flex; align-items: center; gap: 8px; font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); margin-top: var(--cds-gap-xs); flex-wrap: wrap; }
@@ -35,46 +36,176 @@
 .vr a { color: inherit; }
 .vr .chart { min-height: 220px; position: relative; }
 .vr .chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
-.vr .pill { display: inline-block; padding: 0 6px; border-radius: 8px; border: 1px solid var(--color-border-line); font-size: 11px; margin-right: 3px; }
 .vr details summary { cursor: pointer; }
 .vr .row { display: flex; gap: 6px; }
 .vr tr.clickrow { cursor: pointer; }
 .vr tr.clickrow:hover td { background: var(--color-bg); }
 .vr button[aria-pressed="true"] { outline: 2px solid var(--color-ok); }
+.vr h1 .tour-btn, .vr h1 .ts-auto { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); vertical-align: middle; margin-left: 8px; }
+.vr .help { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg-muted); font-size: 12px; line-height: 1; cursor: pointer; vertical-align: middle; margin-left: 4px; padding: 0; }
+.vr .help:hover { color: var(--color-fg); }
+.vr .vr-ov { position: sticky; bottom: 12px; z-index: 50; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.vr .vr-ov[hidden] { display: none; }
+.vr .vr-step { max-width: 600px; width: 100%; box-shadow: var(--cds-shadow-popover); margin: 0; pointer-events: auto; border: 2px solid var(--color-ok); }
+.vr .vr-step p { margin: 6px 0; font-size: 14px; }
+.vr .vr-step .lbl { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.vr .vr-ovbar { display: flex; gap: 8px; pointer-events: auto; background: var(--color-panel); border: 1px solid var(--color-border-line); padding: 6px; border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); }
+.vr .vr-hl { box-shadow: 0 0 0 3px var(--color-ok); }
+.vr .vr-ov { display: none !important; }
+.vr section.card, .vr header#top { position: relative; }
+.vr .ts { position: absolute; top: 52px; left: 16px; width: min(440px, calc(100% - 32px)); max-height: 70vh; overflow-y: auto; box-sizing: border-box; z-index: 20; margin: 0; border: 2px solid var(--color-ok); background: var(--color-panel); box-shadow: var(--cds-shadow-popover), 0 8px 30px rgba(0,0,0,.18); }
+.vr .ts::before { content: ""; position: absolute; top: -9px; left: 48px; width: 14px; height: 14px; background: var(--color-panel); border-left: 2px solid var(--color-ok); border-top: 2px solid var(--color-ok); transform: rotate(45deg); }
+.vr header#top .ts { top: 48px; right: auto; left: 0; }
+.vr .ts[hidden] { display: none; }
+.vr .ts p { margin: 6px 0; font-size: 14px; }
+.vr .ts .lbl { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.vr .ts .fx { margin: 8px 0; padding: 8px 10px; border-radius: var(--cds-radius); background: var(--color-panel); border: 1px solid var(--color-border-line); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.55; }
+.vr .ts .ex { color: var(--color-fg-muted); font-size: 13px; }
+.vr .tsbar { display: flex; gap: 8px; margin-top: 10px; }
+.vr .vr-step .fx { margin: 8px 0; padding: 8px 10px; border-radius: var(--cds-radius); background: var(--color-bg); border: 1px solid var(--color-border-line); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.55; white-space: normal; }
+.vr .vr-step .fx b { font-family: var(--font-anthropic-sans); }
+.vr .vr-step .ex { color: var(--color-fg-muted); font-size: 13px; }
+.vr .vr-step { max-height: 55vh; overflow-y: auto; }
+.vr .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--color-border-line); flex-wrap: wrap; }
+.vr .tabs .tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 14px; font: inherit; color: var(--color-fg-muted); cursor: pointer; margin-bottom: -1px; }
+.vr .tabs .tab[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-ok); font-weight: var(--cds-font-weight-medium); }
+.vr .tabp { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.vr .tabp[hidden] { display: none; }
+.vr .mapwrap { position: relative; }
+.vr .welcome { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: var(--cds-radius); background: color-mix(in srgb, #1a73e8 10%, var(--color-panel)); border: 1px solid color-mix(in srgb, #1a73e8 35%, transparent); flex-wrap: wrap; }
+.vr .welcome[hidden] { display: none; }
+.vr .mfilt { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.vr .mfilt label { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 12px; border-radius: 18px; border: 1px solid var(--color-border-line); background: var(--color-bg); font-size: 12.5px; color: var(--color-fg-muted); }
+.vr .mfilt select { border: 0; background: transparent; color: var(--color-fg); font: inherit; font-weight: var(--cds-font-weight-medium); padding: 2px; }
+.vr .mfilt .cnt { margin-left: auto; font-size: 12.5px; color: var(--color-fg-muted); }
+.vr .gm-sl { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.vr .gm-sl input { width: 100%; accent-color: #1a73e8; }
+.vr .sw { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); vertical-align: -1px; margin: 0 3px 0 8px; }
+.vr .pill-l { cursor: pointer; }
+.vr .fxrow { display: grid; grid-template-columns: minmax(240px, 360px) minmax(0, 1fr); gap: 16px; padding: 12px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); margin-top: 10px; }
+.vr .fxrow pre { margin: 6px 0 0; padding: 10px; border-radius: 8px; background: var(--color-bg); font: 12px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+.vr .fxrow .w { font-size: 11px; color: var(--color-fg-muted); }
+.vr .endrow { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.vr .endrow .src { flex: 0 0 170px; }
+.vr .endrow .stp { flex: 0 0 150px; font-size: 12px; color: var(--color-fg-muted); text-align: center; }
+.vr .endrow .dst { flex: 1 1 360px; min-width: 0; padding: 10px; border-radius: var(--cds-radius); border: 1.5px solid var(--color-ok); }
+.vr .chip { display: inline-flex; flex-direction: column; padding: 3px 7px; margin: 2px; border-radius: 6px; background: var(--color-bg); border: 1px solid var(--color-border-line); font-size: 12px; }
+.vr .chip code { font-size: 10.5px; color: #1a73e8; }
+.vr .mx td { text-align: center; padding: 4px 3px; border-left: 1px solid var(--color-border-line); }
+.vr .mx th.v { height: 110px; vertical-align: bottom; padding: 4px 2px; }
+.vr .mx th.v span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); font: 11px ui-monospace, Menlo, monospace; white-space: nowrap; }
+.vr .mx .ok { color: var(--color-ok); }
+.vr .mx .ren { color: #1a73e8; font: 10px ui-monospace, Menlo, monospace; }
+.vr .mx .no { color: var(--color-fg-muted); opacity: .5; }
+.vr .gm { position: absolute; top: 12px; right: 12px; z-index: 5; display: flex; flex-direction: row-reverse; align-items: flex-start; gap: 8px; }
+.vr .gm-b { width: 44px; height: 44px; border-radius: 10px; border: 0; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.vr .gm-b[aria-expanded="true"] { outline: 2px solid #1a73e8; }
+.vr .gm-pop { width: 300px; padding: 14px; border-radius: 12px; background: #fff; color: #202124; box-shadow: 0 2px 10px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+.vr .gm-pop[hidden] { display: none; }
+.vr .gm-row { display: flex; gap: 10px; }
+.vr .gm-base { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; cursor: pointer; }
+.vr .gm-base input, .vr .gm-l input { position: absolute; opacity: 0; pointer-events: none; }
+.vr .gm-base .th { width: 72px; height: 52px; border-radius: 8px; border: 2px solid #dadce0; background-size: cover; background-position: center; }
+.vr .gm-base .th-none { background: repeating-linear-gradient(45deg,#f1f3f4 0 6px,#e8eaed 6px 12px); }
+.vr .gm-base:has(input:checked) { color: #1a73e8; }
+.vr .gm-base:has(input:checked) .th { border-color: #1a73e8; }
+.vr .gm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 6px; }
+.vr .gm-l { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; line-height: 13px; text-align: center; cursor: pointer; color: #3c4043; }
+.vr .gm-l .ic { width: 40px; height: 40px; border-radius: 10px; border: 2px solid #dadce0; display: flex; align-items: center; justify-content: center; font-size: 16px; background: #fff; }
+.vr .gm-l:has(input:checked) { color: #1a73e8; }
+.vr .gm-l:has(input:checked) .ic { border-color: #1a73e8; background: #e8f0fe; }
+.vr .gm-l:has(input:focus-visible) .ic, .vr .gm-base:has(input:focus-visible) .th { outline: 2px solid #1a73e8; outline-offset: 2px; }
+.vr .gm-hint { position: absolute; left: 10px; top: 10px; padding: 3px 8px; border-radius: 4px; background: rgba(255,255,255,.85); color: #3c4043; font-size: 11px; pointer-events: none; }
+.vr .mpop { position: absolute; top: 12px; right: 66px; width: 290px; z-index: 4; box-shadow: var(--cds-shadow-popover); padding: 12px 14px; font-size: 13px; }
+.vr .mpop[hidden] { display: none; }
+.vr .mpop .h { font-weight: var(--cds-font-weight-medium); font-size: 14px; margin-bottom: 4px; padding-right: 22px; }
+.vr .mpop .x { position: absolute; top: 6px; right: 8px; border: 0; background: none; color: var(--color-fg-muted); font-size: 18px; cursor: pointer; }
+.vr .mpop .score { display: flex; gap: 14px; margin: 8px 0; }
+.vr .mpop .score b { font-family: var(--font-anthropic-serif); font-size: 22px; font-weight: 400; display: block; }
+.vr .mpop .actions { display: flex; gap: 6px; margin-top: 8px; }
+.vr .pager { display: flex; align-items: center; gap: 8px; margin-top: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.vr .more { margin-top: var(--cds-gap-sm); display: flex; gap: 10px; align-items: center; }
+.vr .flow { display: flex; flex-direction: column; align-items: stretch; gap: 0; max-width: 760px; }
+.vr .area { border: 1.5px dashed var(--color-border-line); border-radius: 10px; padding: 22px 14px 12px; position: relative; }
+.vr .area > .an { position: absolute; top: -9px; left: 12px; background: var(--color-panel); padding: 0 6px; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--color-fg-muted); }
+.vr .thing { border: 1.5px solid var(--color-fg-muted); border-radius: 6px; padding: 10px 12px; background: var(--color-bg); }
+.vr .thing .tn { font-weight: var(--cds-font-weight-medium); }
+.vr .thing .tf { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--color-fg-muted); margin-top: 3px; }
+.vr .arrow { display: flex; gap: 12px; align-items: center; padding: 6px 0 6px 26px; }
+.vr .arrow .ln { font-size: 22px; line-height: 1; color: var(--color-ok); }
+.vr .arrow .fn { font-size: 13px; }
+.vr .arrow .fn code { font-size: 12px; }
+.vr .things { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.vr pre.code { max-height: 320px; overflow: auto; font-size: 11.5px; background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 8px; }
+.vr .mapsplit { display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 12px; align-items: start; }
+@media (max-width: 960px) { .vr .mapsplit { grid-template-columns: minmax(0, 1fr); } }
+.vr .mapsplit.wide { grid-template-columns: minmax(0, 1fr); }
+.vr .gm-b[aria-pressed="true"] { outline: 2px solid #1a73e8; }
+.vr .mside { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.vr .mside .mhead { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--color-fg-muted); flex-wrap: wrap; }
+.vr .mlist { max-height: 640px; overflow-y: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+.vr .mlist table { font-size: 12.5px; }
+.vr .mlist th { position: sticky; top: 0; background: var(--color-panel); z-index: 1; }
+.vr .mlist td { padding: 6px 8px; }
+.vr .mlist td .d { display: block; font-size: 11px; color: var(--color-fg-muted); }
+.vr .mlist tr { cursor: pointer; }
+.vr .mlist th[aria-sort="ascending"]::after { content: " ▲"; font-size: 9px; }
+.vr .mlist th[aria-sort="descending"]::after { content: " ▼"; font-size: 9px; }
+.vr .mlist th[aria-sort] { color: var(--color-fg); }
+.vr .mlist tr.hot td { background: color-mix(in srgb, #1a73e8 14%, transparent); }
+.vr .mlist tr.sel td { box-shadow: inset 0 -2px 0 #1a73e8; }
+.vr circle.dot.hot { stroke: #1a73e8 !important; stroke-width: 3px !important; }
+.vr g.pill-l.hot rect { stroke: #1a73e8 !important; stroke-width: 3px !important; }
+.vr .provtbl td, .vr .provtbl th { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; cursor: default; }
 </style>
 
 <div class="vr">
   <header id="top">
-    <h1>Vilnius rent value map</h1>
-    <p class="lead">Every Vilnius flat for rent on Aruodas, priced against what a comparable flat in the same spot costs, then re-ranked by your own preferences. <span data-draw="takeaway">—</span></p>
+    <h1>Vilnius rent value map <button type="button" class="dash-button tour-btn" data-step="1">Take the tour</button> <button type="button" class="dash-button ts-auto">🔊 Narrated tour</button></h1>
+    <div class="ts card" data-step="1" hidden>
+      <div class="lbl">1 / 8 · What this is</div>
+      <p>Every Vilnius flat for rent on Aruodas, priced against what a comparable flat in the same spot costs.</p>
+      <p><b>Value</b> is the plain market score: 1.00 is fair, 1.25 is 25% cheaper than comparable flats. <b>For you</b> is the same score after your own preferences.</p>
+      <div class="fx">Value = (expected rent + bills) ÷ (asking rent + bills)</div>
+      <p class="ex">Example: expected €1,000, asking €800, bills €100 → (1,000 + 100) ÷ (800 + 100) = 1.22.</p>
+      <div class="tsbar"><button type="button" class="dash-button ts-say" aria-pressed="false" title="Read this tour aloud, moving on by itself">🔊 Narrate</button><button type="button" class="dash-button ts-prev">Back</button><button type="button" class="dash-button ts-next">Next</button><button type="button" class="dash-button ts-close">Close</button></div>
+    </div>
+    <div class="ts card" data-step="8" hidden>
+      <div class="lbl">8 / 8 · Limits of this version</div>
+      <p>Only the search-result pages are read, so bills, washing machine, furniture and photos are unknown. Bills are estimated at €2.50/m² a month.</p>
+      <p>The room/hostel filter is a rule of thumb. District outlines are drawn around where listings sit, not official borders. The background maps were downloaded once.</p>
+      <p>Rule of thumb: For you 1.13 or more (top ~2%) is worth a same-day message after a quick check. Above ~1.17 (top 1%), look hard for a catch. The "Where the data comes from" tab explains every formula.</p>
+      <div class="tsbar"><button type="button" class="dash-button ts-say" aria-pressed="false" title="Read this tour aloud, moving on by itself">🔊 Narrate</button><button type="button" class="dash-button ts-prev">Back</button><button type="button" class="dash-button ts-next">Next</button><button type="button" class="dash-button ts-close">Close</button></div>
+    </div>
+    <p class="lead muted" data-draw="takeaway">—</p>
   </header>
 
-  <div class="tiles" id="kpis">
-    <div class="card tile" id="kpi-count" data-embeddable>
-      <div class="lbl">Listings scored</div>
-      <div class="big dash-skeleton" data-draw="k-count" data-source="kpi" data-field="listings">—</div>
-      <div class="note">Scraped <span data-draw="k-date">—</span></div>
-    </div>
-    <div class="card tile" id="kpi-rent" data-embeddable>
-      <div class="lbl">Median asking rent</div>
-      <div class="big dash-skeleton" data-draw="k-rent" data-source="kpi" data-field="median_rent">—</div>
-      <div class="note">per month, before bills</div>
-    </div>
-    <div class="card tile" id="kpi-ppm" data-embeddable>
-      <div class="lbl">Median rent per m²</div>
-      <div class="big dash-skeleton" data-draw="k-ppm" data-source="kpi" data-field="median_eur_m2">—</div>
-      <div class="note">city-wide</div>
-    </div>
-    <div class="card tile" id="kpi-match" data-embeddable>
-      <div class="lbl">Match your filters</div>
-      <div class="big dash-skeleton" data-draw="k-match" data-source="fit_kpi" data-field="matching">—</div>
-      <div class="note">after hiding rooms, flags and your limits</div>
-    </div>
+  <div class="welcome" id="welcome" hidden>
+    <b>New here? A 7-step tour explains every number and formula.</b>
+    <span style="flex:1"></span>
+    <button type="button" class="dash-button ts-auto">🔊 Play the narrated tour</button>
+    <button type="button" class="dash-button tour-btn" data-step="1">Read it myself</button>
+    <button type="button" class="dash-button" id="welcome-x">Not now</button>
   </div>
 
+  <nav class="tabs" role="tablist" aria-label="Pages">
+    <button type="button" role="tab" class="tab" data-tab="map" aria-selected="true">Map</button>
+    <button type="button" role="tab" class="tab" data-tab="listings" aria-selected="false">All listings</button>
+    <button type="button" role="tab" class="tab" data-tab="districts" aria-selected="false">Districts</button>
+    <button type="button" role="tab" class="tab" data-tab="prov" aria-selected="false">Where the data comes from</button>
+  </nav>
+
+  <div class="tabp" id="tab-map" data-tab="map">
   <section class="card" id="prefs">
-    <h2>Your preferences</h2>
-    <p class="sub">These turn the market value score into a "for you" score. Changes apply at once to the map and the list.</p>
+    <h2>Your preferences <button type="button" class="help" data-step="2" aria-label="Help">?</button></h2>
+    <div class="ts card" data-step="2" hidden>
+      <div class="lbl">2 / 8 · Your preferences</div>
+      <p><b>My spot</b>: press "Set on map", then click where you live or work. Distances are measured from it (the Cathedral by default).</p>
+      <p><b>Free distance</b> and <b>€ per extra km</b> charge each listing for being far away. The <b>Soviet-era penalty</b> applies to unrenovated 1960–1992 blocks, the <b>ground floor penalty</b> to floor 1.</p>
+      <div class="fx">your expected rent = expected × (1 − Soviet %) × (1 − ground %)<br>distance cost = € per km × max(0, km from ★ − free km)</div>
+      <p class="ex">With the defaults (3 km free, €25/km) a flat 5 km away costs 25 × (5 − 3) = €50 a month in the score.</p>
+      <div class="tsbar"><button type="button" class="dash-button ts-say" aria-pressed="false" title="Read this tour aloud, moving on by itself">🔊 Narrate</button><button type="button" class="dash-button ts-prev">Back</button><button type="button" class="dash-button ts-next">Next</button><button type="button" class="dash-button ts-close">Close</button></div>
+    </div>
     <div class="ctrls">
       <label>My spot
         <span class="row"><button type="button" class="dash-button" id="pin-btn">Set on map</button><button type="button" class="dash-button" id="pin-reset">Use city centre</button></span>
@@ -83,41 +214,163 @@
       <label>€ a month per extra km<input type="number" id="p-eurkm" min="0" max="300" step="5"></label>
       <label>Soviet-era block penalty %<input type="number" id="p-soviet" min="0" max="50" step="1"></label>
       <label>Ground floor penalty %<input type="number" id="p-ground" min="0" max="50" step="1"></label>
+      <label title="How much of the gap between the price model and the asking rent to believe. 100% = the raw model, 0% = every flat is worth what it asks.">Trust in the model's gap %<input type="number" id="p-trust" min="0" max="100" step="10"></label>
+      <label title="For the listings checked in detail: how much each photo star above or below 3 adds to or takes from what the flat is worth to you.">Coziness, % per star<input type="number" id="p-cozy" min="0" max="20" step="1"></label>
     </div>
     <div class="ctrls">
-      <label>Max rent €<input type="number" id="p-max" min="0" step="50" placeholder="any"></label>
-      <label>Min m²<input type="number" id="p-area" min="0" step="5"></label>
-      <label>Min rooms<input type="number" id="p-rooms" min="0" max="6" step="1" placeholder="any"></label>
+      <label title="Top floor of a building with 2 or more floors.">Top floor bonus %<input type="number" id="p-top" min="0" max="50" step="1"></label>
+      <label title="1 room and at least 28 m².">Studio / loft bonus %<input type="number" id="p-studio" min="0" max="50" step="1"></label>
+      <label title="Skylights, attic or high ceilings, from the listing page or its search summary.">Bright / high ceilings bonus %<input type="number" id="p-light" min="0" max="50" step="1"></label>
+      <label title="Floor 2 of the building.">2nd floor penalty %<input type="number" id="p-second" min="0" max="50" step="1"></label>
+    </div>
+    <div class="ctrls">
+      <label>Rent from €<input type="number" id="p-min" min="0" step="50" placeholder="any"></label>
+      <label>to €<input type="number" id="p-max" min="0" step="50" placeholder="any"></label>
+      <label>Size from m²<input type="number" id="p-area" min="0" step="5"></label>
+      <label>to m²<input type="number" id="p-area-max" min="0" step="5" placeholder="any"></label>
+      <label>Rooms from<input type="number" id="p-rooms" min="0" max="6" step="1" placeholder="any"></label>
+      <label>to<input type="number" id="p-rooms-max" min="0" max="6" step="1" placeholder="any"></label>
       <label>District
         <select class="dash-select" id="p-dist" aria-label="District" data-draw="dist-select" data-source="districts"></select>
       </label>
       <label class="chk"><input type="checkbox" id="p-rooms-hide"> Hide likely rooms, co-living and hostels</label>
       <label class="chk"><input type="checkbox" id="p-flag-hide"> Hide flagged</label>
     </div>
-    <p class="sub" data-draw="pin-note">—</p>
   </section>
 
   <section class="card" id="map-card" data-embeddable>
-    <h2>Where Vilnius commands a premium</h2>
-    <p class="sub">Drawn to true scale. Rings are 3, 6 and 9 km from the Cathedral. The default shading is the rent per m² of the same standard flat (50 m², 2 rooms, built 1993–2009) at each spot, so you can see the dearer and cheaper parts inside one district. Dots are listings that pass your filters, coloured by your score. Click a dot to open it on Aruodas.</p>
+    <h2>Map <button type="button" class="help" data-step="3" aria-label="Help">?</button></h2>
+    <div class="ts card" data-step="3" hidden>
+      <div class="lbl">3 / 8 · Map</div>
+      <p>The shading is the rent per m² of the same standard flat (50 m², 2 rooms, built 1993–2009) at each spot, so you can see dearer and cheaper corners inside one district. Fainter squares have fewer listings nearby.</p>
+      <div class="fx">square €/m² = model rent for the standard flat at that spot ÷ 50 m²</div>
+      <p>Dots are listings that pass your filters, coloured by their For you score (legend under the map). Zoom in close and they turn into price tags. Click one for its card.</p>
+      <p>Drag to move, scroll or pinch to zoom. The layers button at the top right switches the background, the shading strength and each layer.</p>
+      <div class="tsbar"><button type="button" class="dash-button ts-say" aria-pressed="false" title="Read this tour aloud, moving on by itself">🔊 Narrate</button><button type="button" class="dash-button ts-prev">Back</button><button type="button" class="dash-button ts-next">Next</button><button type="button" class="dash-button ts-close">Close</button></div>
+    </div>
     <div class="ctrls">
       <label>Shade by
         <select class="dash-select" id="shade-by" aria-label="Shade by">
           <option value="grid">Local rent per m² (standard flat)</option>
           <option value="adj_eur_m2">District rent per m²</option>
           <option value="median_value">District median value score</option>
+          <option value="median_rent">District median rent €</option>
+          <option value="median_eur_m2">District median €/m² (raw)</option>
+          <option value="district_premium_pct">District premium % (after size, age, distance)</option>
+          <option value="listings">District number of listings</option>
         </select>
       </label>
-      <label class="chk"><input type="checkbox" id="show-dots" checked> Show listings</label>
+      <label>Dot colour
+        <select class="dash-select" id="dot-c" aria-label="Dot colour">
+          <option value="fit">For you score</option>
+          <option value="value">Market value score</option>
+          <option value="price">Rent €</option>
+          <option value="ppm2">Rent per m²</option>
+          <option value="area">Size m²</option>
+          <option value="year">Year built</option>
+          <option value="km_spot">km from my spot</option>
+        </select>
+      </label>
+      <label>Dot size
+        <select class="dash-select" id="dot-s" aria-label="Dot size">
+          <option value="">Bigger for 1.10+ For you</option>
+          <option value="area">Size m²</option>
+          <option value="price">Rent €</option>
+          <option value="rooms">Rooms</option>
+          <option value="fit">For you score</option>
+        </select>
+      </label>
+      <label>Dot label
+        <select class="dash-select" id="dot-l" aria-label="Dot label">
+          <option value="">None (price tags when zoomed in)</option>
+          <option value="price">Rent €</option>
+          <option value="ppm2">Rent per m²</option>
+          <option value="fit">For you score</option>
+          <option value="area">Size m²</option>
+          <option value="rooms">Rooms</option>
+          <option value="year">Year built</option>
+        </select>
+      </label>
       <span class="muted" data-draw="map-mode"></span>
     </div>
-    <div class="mapbox" data-draw="map" data-source="districts grid fit"></div>
+    <div class="mfilt" role="group" aria-label="Filter presets">
+      <span class="muted" style="font-size:12.5px">Presets</span>
+      <button type="button" class="dash-button mpre" data-p='{"fit":1.1}'>Best deals</button>
+      <button type="button" class="dash-button mpre" data-p='{"rent":600}'>Under €600</button>
+      <button type="button" class="dash-button mpre" data-p='{"rooms":2,"area":45,"rent":900}'>Couple: 2+ rooms, 45 m²+</button>
+      <button type="button" class="dash-button mpre" data-p='{"rooms":3,"area":60}'>Family: 3+ rooms, 60 m²+</button>
+      <button type="button" class="dash-button mpre" data-p='{"era":"post"}'>Newer buildings</button>
+      <button type="button" class="dash-button mpre" data-p='{"era":"pre"}'>Pre-war</button>
+      <button type="button" class="dash-button mpre" data-p='{}'>Clear filters</button>
+    </div>
+    <div class="mfilt" role="group" aria-label="Map filters">
+      <label>Rent €<select id="mf-rent-min" aria-label="Rent from"><option value="0">from any</option><option value="300">from 300</option><option value="400">from 400</option><option value="500">from 500</option><option value="600">from 600</option><option value="700">from 700</option><option value="800">from 800</option><option value="1000">from 1000</option></select>–<select id="mf-rent" aria-label="Rent up to"><option value="0">to any</option><option value="400">to 400</option><option value="500">to 500</option><option value="600">to 600</option><option value="700">to 700</option><option value="800">to 800</option><option value="1000">to 1000</option><option value="1300">to 1300</option><option value="1800">to 1800</option></select></label>
+      <label>Rooms<select id="mf-rooms" aria-label="Rooms from"><option value="0">from any</option><option value="1">from 1</option><option value="2">from 2</option><option value="3">from 3</option><option value="4">from 4</option></select>–<select id="mf-rooms-max" aria-label="Rooms up to"><option value="0">to any</option><option value="1">to 1</option><option value="2">to 2</option><option value="3">to 3</option><option value="4">to 4</option></select></label>
+      <label>Size m²<select id="mf-area" aria-label="Size from"><option value="0">from any</option><option value="25">from 25</option><option value="35">from 35</option><option value="45">from 45</option><option value="60">from 60</option><option value="80">from 80</option></select>–<select id="mf-area-max" aria-label="Size up to"><option value="0">to any</option><option value="35">to 35</option><option value="45">to 45</option><option value="60">to 60</option><option value="80">to 80</option><option value="100">to 100</option><option value="150">to 150</option></select></label>
+      <label>For you from<select id="mf-fit"><option value="0">any</option><option value="1">1.00</option><option value="1.05">1.05</option><option value="1.1">1.10</option><option value="1.15">1.15</option></select></label>
+      <label>Built<select id="mf-era"><option value="">any year</option><option value="pre">before 1960</option><option value="sov">1960–1992</option><option value="post">after 1992</option></select></label>
+      <span class="cnt" data-draw="mf-count" data-source="fit"></span>
+    </div>
+    <div class="mapsplit">
+    <div class="mapwrap">
+      <div class="mapbox" data-draw="map" data-source="districts grid fit basemap transit transit_stops"></div>
+      <div class="mpop card" data-draw="map-pop" data-source="fit transit_stops" hidden></div>
+      <div class="gm">
+        <button type="button" class="gm-b" id="gm-wide" aria-label="Full-width map" aria-pressed="false" title="Full-width map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3c4043" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4"/></svg></button>
+        <button type="button" class="gm-b" id="gm-layers" aria-label="Map layers and background" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3c4043" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/><path d="M2 17.5l10 5 10-5" opacity=".5"/></svg></button>
+        <div class="gm-pop" id="gm-pop" hidden>
+          <b>Background</b>
+          <div class="gm-row">
+            <label class="gm-base"><input type="radio" name="gm-base" value="rc" checked><span class="th" style="background-image:url(/_blob/e5b3ed46d537d4607cf1223bc53fe178)"></span>Street map</label>
+            <label class="gm-base"><input type="radio" name="gm-base" value="sat"><span class="th" style="background-image:url(/_blob/bdbb2c9a54aabc709781ecd0f6235e2c)"></span>Satellite</label>
+            <label class="gm-base"><input type="radio" name="gm-base" value="none"><span class="th th-none"></span>None</label>
+          </div>
+          <label class="gm-sl">Shading strength<input type="range" id="gm-op" min="0" max="100" step="5" value="60" aria-label="Shading strength"></label>
+          <b>Show on map</b>
+          <div class="gm-grid">
+            <label class="gm-l"><input type="checkbox" class="layer" data-layer="shade" checked><span class="ic">▦</span>Rent shading</label>
+            <label class="gm-l"><input type="checkbox" id="show-dots" checked><span class="ic">●</span>Listings</label>
+            <label class="gm-l"><input type="checkbox" class="layer" data-layer="outlines" checked><span class="ic">⬡</span>District outlines</label>
+            <label class="gm-l"><input type="checkbox" class="layer" data-layer="labels" checked><span class="ic">Aa</span>District names</label>
+            <label class="gm-l"><input type="checkbox" class="layer" data-layer="rings" checked><span class="ic">◎</span>Rings from centre</label>
+            <label class="gm-l"><input type="checkbox" class="layer" data-layer="myrings"><span class="ic">★</span>Rings round my spot</label>
+            <label class="gm-l"><input type="checkbox" class="layer" data-layer="transit"><span class="ic" style="color:#d93025">🚎</span>Bus & trolleybus lines</label>
+            <label class="gm-l"><input type="checkbox" class="layer" data-layer="transit_minor" checked><span class="ic" style="color:#5f6368">┄</span>…with minor lines</label>
+            <label class="gm-l"><input type="checkbox" class="layer" data-layer="stops"><span class="ic" style="color:#1a73e8">•</span>Stops by buses an hour</label>
+          </div>
+        </div>
+      </div>
+      <span class="gm-hint">Scroll or pinch to zoom · drag to move</span>
+    </div>
+    <div class="mside" id="map-list-card">
+      <div class="mhead"><b style="color:var(--color-fg)">Listings</b><span data-draw="map-list-count" data-source="fit"></span><input type="search" id="ml-q" placeholder="Search street, number, district or id" aria-label="Search listings" style="flex:1 1 170px;min-width:120px;padding:4px 8px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);font:inherit"><label class="chk" style="display:inline-flex;gap:5px;align-items:center"><input type="checkbox" id="ml-view" checked> Only what the map shows</label><label class="chk" style="display:inline-flex;gap:5px;align-items:center" title="Listings first seen after the 10 Dec scan"><input type="checkbox" id="ml-new"> Only new since 10 Dec</label><label class="chk" style="display:inline-flex;gap:5px;align-items:center"><input type="checkbox" id="ml-group" checked> Group by district</label></div>
+      <div class="mlist">
+        <table data-source="fit" data-row-key="id" id="map-list">
+          <thead><tr>
+            <th data-field="fit" class="num">For you</th>
+            <th data-field="street">Street</th>
+            <th data-field="price" class="num">Rent €</th>
+            <th data-field="worth_you">What its worth is made of</th>
+            <th data-field="gap_you" class="num">Under worth €</th>
+          </tr></thead>
+          <tbody data-draw="map-list"></tbody>
+        </table>
+      </div>
+      <span class="sub" style="margin:0">Same filters as the map. Point at a row to find its dot, click it for the card. Move or zoom the map and the list follows.</span>
+    </div>
+    </div>
     <div class="legend" data-draw="map-legend"></div>
   </section>
 
   <section class="card" id="outliers" data-embeddable>
-    <h2>Best for you right now</h2>
-    <p class="sub">For-you score = (expected rent after your penalties + bills − distance cost) ÷ (asking rent + bills). Value is the plain market score without your preferences. Click a row to open the listing.</p>
+    <h2>Top 10 for you right now <button type="button" class="help" data-step="4" aria-label="Help">?</button></h2>
+    <div class="ts card" data-step="4" hidden>
+      <div class="lbl">4 / 8 · Top 10 for you</div>
+      <div class="fx">For you = (your expected rent + bills − distance cost) ÷ (asking rent + bills)</div>
+      <p class="ex">Tauro g. with the defaults: the model says €1,136, but only 40% of the gap to its €799 asking rent is trusted, so it's worth ≈ €919. No penalties. (919 + 112) ÷ (799 + 112) = 1.13.</p>
+      <p>1.00 is fair for you; 1.13 or more is the top ~2%. "What moves its price" shows why the model expects what it does. Click a heading to sort, a row to open it. "See all listings" has the rest, 25 per page.</p>
+      <div class="tsbar"><button type="button" class="dash-button ts-say" aria-pressed="false" title="Read this tour aloud, moving on by itself">🔊 Narrate</button><button type="button" class="dash-button ts-prev">Back</button><button type="button" class="dash-button ts-next">Next</button><button type="button" class="dash-button ts-close">Close</button></div>
+    </div>
     <div class="tw">
       <table data-source="fit" data-row-key="id" id="best-table">
         <thead><tr>
@@ -129,7 +382,9 @@
           <th data-field="km_spot" class="num">km away</th>
           <th data-field="price" class="num">Rent €</th>
           <th data-field="tenant_util" class="num">+ bills €</th>
-          <th data-field="expected" class="num">Expected €</th>
+          <th data-field="worth" class="num">Market worth €</th>
+          <th data-field="worth_you" class="num">Worth to you €</th>
+          <th data-field="gap_you" class="num">Under worth by €</th>
           <th data-field="area" class="num">m²</th>
           <th data-field="rooms" class="num">Rooms</th>
           <th data-field="floor" class="num">Floor</th>
@@ -140,25 +395,102 @@
         <tbody data-draw="best"></tbody>
       </table>
     </div>
-    <p class="sub" data-draw="best-count"></p>
+    <div class="more"><span class="sub" data-draw="best-count" style="margin:0"></span><button type="button" class="dash-button" data-goto="listings">See all listings</button></div>
+  </section>
+
+  <section class="card" id="worth-card" data-embeddable>
+    <h2>Asking rent vs what it's worth</h2>
+    <p class="sub">The top 10 in euros. ● what they ask, ◆ what comparable flats rent for (market worth), ■ what it's worth to you after your own settings. The green gap is what you'd save each month against its worth to you.</p>
+    <div class="chart" data-draw="worth-chart" data-source="fit"></div>
+  </section>
+
+  <section class="card" id="parts-card" data-embeddable>
+    <h2>What makes up each top-10 score</h2>
+    <p class="sub">One bar per listing, as tall as its For you score. The coloured blocks are what each part adds; the striped blocks at the top are what is taken away, so the solid bar ends at the score. Point at a block for its euros, click it for the formula.</p>
+    <div class="chart" data-draw="parts" data-source="fit_parts"></div>
   </section>
 
   <div class="two">
     <section class="card" id="band-card" data-embeddable>
-      <h2>Does value rise with price?</h2>
-      <p class="sub">Median market value score by asking-rent band. Bars above 1.00 mean that band is cheaper than its features and location predict.</p>
+      <h2>Does value rise with price? <button type="button" class="help" data-step="5" aria-label="Help">?</button></h2>
+      <div class="ts card" data-step="5" hidden>
+        <div class="lbl">5 / 8 · Does value rise with price?</div>
+        <p>The middle market value score of the listings in each asking-rent band. Above 1.00 means flats in that band tend to be cheaper than their features predict.</p>
+        <div class="fx">bar = median(value of listings in the band)</div>
+        <div class="tsbar"><button type="button" class="dash-button ts-say" aria-pressed="false" title="Read this tour aloud, moving on by itself">🔊 Narrate</button><button type="button" class="dash-button ts-prev">Back</button><button type="button" class="dash-button ts-next">Next</button><button type="button" class="dash-button ts-close">Close</button></div>
+      </div>
       <div class="chart" data-draw="bands" data-source="bands"></div>
     </section>
     <section class="card" id="model-card" data-embeddable>
-      <h2>What each feature is worth</h2>
-      <p class="sub">Market effect on expected rent, holding size and location fixed. Distance rows are per km.</p>
-      <div class="chart" data-draw="effects" data-source="model"></div>
+      <h2>What each feature is worth <button type="button" class="help" data-step="6" aria-label="Help">?</button></h2>
+      <div class="ts card" data-step="6" hidden>
+        <div class="lbl">6 / 8 · What each feature is worth</div>
+        <p>How much each feature moves rent, with size and location held fixed. Distance rows are per km.</p>
+        <div class="fx">effect % = (e<sup>coefficient</sup> − 1) × 100</div>
+        <p class="ex">Effects multiply rather than add: +8% and −3% on a €700 flat give 700 × 1.08 × 0.97 ≈ €733.</p>
+        <div class="tsbar"><button type="button" class="dash-button ts-say" aria-pressed="false" title="Read this tour aloud, moving on by itself">🔊 Narrate</button><button type="button" class="dash-button ts-prev">Back</button><button type="button" class="dash-button ts-next">Next</button><button type="button" class="dash-button ts-close">Close</button></div>
+      </div>
+      <div class="row" role="group" aria-label="Show worth as" style="margin-bottom:8px">
+        <button type="button" class="dash-button eff-mode" data-m="pct" aria-pressed="true">% of rent</button>
+        <button type="button" class="dash-button eff-mode" data-m="eur" aria-pressed="false">€ a month, typical flat</button>
+      </div>
+      <div class="chart" data-draw="effects" data-source="effects"></div>
+      <details class="worthbox" id="worth-box" open>
+        <summary><b>Set what each feature is worth to you</b></summary>
+        <p class="sub">Drag a knob to set what a feature is worth to you; the grey tick is the market's worth and the € figure is the monthly effect on a typical flat. Let go to re-score. Every listing's worth to you, For you score and ranking update at once. Example: if a 2020+ building is worth only +10% to you instead of +33.6%, new flats stop dominating the top 10.</p>
+        <div class="tw" data-draw="worth-edit" data-source="effects"></div>
+        <div class="row" style="margin-top:8px"><button type="button" class="dash-button" id="worth-reset">Use the market's worth for every feature</button></div>
+      </details>
     </section>
   </div>
+  </div>
 
+  <div class="tabp" id="tab-listings" data-tab="listings" hidden>
+  <section class="card" id="all-card">
+    <h2>All listings that pass your filters</h2>
+    <p class="sub">Sorted by the For you score. Click a heading to sort, or a row to open it on Aruodas. Your filters are on the Map page.</p>
+    <div class="ctrls">
+      <label>Search<input type="search" id="all-q" placeholder="Street or district" style="width:16em;padding:4px 8px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);font:inherit"></label>
+      <label class="chk"><input type="checkbox" id="all-top"> Only For you 1.10 or better</label>
+    </div>
+    <div class="tw">
+      <table data-source="fit" data-row-key="id" id="all-table">
+        <thead><tr>
+          <th data-field="fit_rank" class="num">#</th>
+          <th data-field="fit" class="num">For you</th>
+          <th data-field="value" class="num">Value</th>
+          <th data-field="street">Street</th>
+          <th data-field="district">District</th>
+          <th data-field="km_spot" class="num">km away</th>
+          <th data-field="price" class="num">Rent €</th>
+          <th data-field="tenant_util" class="num">+ bills €</th>
+          <th data-field="worth" class="num">Market worth €</th>
+          <th data-field="worth_you" class="num">Worth to you €</th>
+          <th data-field="gap_you" class="num">Under worth by €</th>
+          <th data-field="area" class="num">m²</th>
+          <th data-field="rooms" class="num">Rooms</th>
+          <th data-field="floor" class="num">Floor</th>
+          <th data-field="year" class="num">Built</th>
+          <th data-field="drivers">What moves its price</th>
+          <th data-field="flags">Flags</th>
+        </tr></thead>
+        <tbody data-draw="all"></tbody>
+      </table>
+    </div>
+    <div class="pager" data-draw="pager" data-source="fit"></div>
+  </section>
+  </div>
+
+  <div class="tabp" id="tab-districts" data-tab="districts" hidden>
   <section class="card" id="district-card" data-embeddable>
-    <h2>Districts</h2>
-    <p class="sub">Adjusted €/m² pulls districts with few listings toward the city median. Premium is the district's effect in the price model after size, age, features and distance from the centre.</p>
+    <h2>Districts <button type="button" class="help" data-step="7" aria-label="Help">?</button></h2>
+    <div class="ts card" data-step="7" hidden>
+      <div class="lbl">7 / 8 · Districts</div>
+      <p>Adjusted €/m² pulls districts with few listings toward the city median. Premium is the district's own effect after size, age, features and distance.</p>
+      <div class="fx">adjusted €/m² = (n × district median + 6 × city median) ÷ (n + 6)</div>
+      <p class="ex">n is the number of listings. A district with 6 listings lands halfway between its own median and the city's.</p>
+      <div class="tsbar"><button type="button" class="dash-button ts-say" aria-pressed="false" title="Read this tour aloud, moving on by itself">🔊 Narrate</button><button type="button" class="dash-button ts-prev">Back</button><button type="button" class="dash-button ts-next">Next</button><button type="button" class="dash-button ts-close">Close</button></div>
+    </div>
     <div class="tw">
       <table data-source="districts" data-row-key="district" id="district-table">
         <thead><tr>
@@ -174,21 +506,222 @@
       </table>
     </div>
   </section>
+  </div>
 
-  <details class="card" id="method">
-    <summary>How the scoring works</summary>
-    <p>Expected rent comes from a regression of log(rent) on log(area), rooms, district, distance from the centre (separate slopes for 0–3, 3–7 and 7+ km), floor, building era, renovation, heating, new project or co-living, and extras. On top of that, a local "spot" effect averages how much nearby listings (within roughly 600 m) rent above or below the model, leaving the listing itself out. This lets one end of Antakalnis differ from the other. District effects are shrunk toward the city average.</p>
-    <p><strong>This version reads only the Aruodas search-result pages</strong>, not each listing's own page, because Aruodas starts bot checks after a few dozen requests. So bills, furniture, washing machine and most extras are not known yet. Every listing gets an estimated €2.50/m² a month for bills, and the room or hostel check is a rule of thumb: co-living projects, or under 22 m² and under €380. Reading the full pages of a shortlist is the next step.</p>
-    <p>The market model only knows what the market pays. It finds Soviet-era blocks rent for just a few percent less, so your own dislike of them is the "Soviet-era block penalty" above, applied only to unrenovated 1960–1992 buildings. Coziness and photos aren't visible to the model yet.</p>
-    <p>The map has no river or streets because this workspace can't download map data. The district outlines are drawn around where each district's listings sit.</p>
-  </details>
+  <div class="tabp" id="tab-prov" data-tab="prov" hidden>
+  <section class="card" id="prov-card">
+    <h2>Where the data comes from</h2>
+    <p class="sub">Boxes are data. Arrows are the steps that turn one into the next. Dashed areas are where each piece of data is kept.</p>
+    <div class="flow">
+      <div class="area"><span class="an">Aruodas.lt website</span>
+        <div class="thing"><div class="tn">Aruodas search results: Vilnius flats for rent</div><div class="tf">59 result pages, about 25 listings each</div></div>
+      </div>
+      <div class="arrow"><span class="ln">↓</span><span class="fn">Claude reads each result page in your Chrome browser, one at a time. Only the summary each result shows, no logins, no detail pages, no contact details.</span></div>
+      <div class="area"><span class="an">Your Chrome browser, only while scraping</span>
+        <div class="thing"><div class="tn">Scrape in progress</div><div class="tf">Kept in that tab's local storage until the last page was read</div></div>
+      </div>
+      <div class="arrow"><span class="ln">↓</span><span class="fn">Copied out as one text file</span></div>
+      <div class="area"><span class="an">This artifact: files stored with it (see Sources, top right)</span>
+        <div class="thing"><div class="tn">Aruodas scrape, as saved</div><div class="tf">1,456 listings · table 1 below</div></div>
+        <div class="arrow"><span class="ln">↓</span><span class="fn"><code>score.py</code>, run by Claude: cleans the fields, fits the price model, scores each listing</span></div>
+        <div class="things">
+          <div class="thing"><div class="tn">Scored listings</div><div class="tf">table 2 below</div></div>
+          <div class="thing"><div class="tn">District summary</div><div class="tf">Districts page</div></div>
+          <div class="thing"><div class="tn">Local rent surface</div><div class="tf">map shading</div></div>
+          <div class="thing"><div class="tn">Price model effects</div><div class="tf">chart on the Map page</div></div>
+        </div>
+      </div>
+      <div class="arrow"><span class="ln">↓</span><span class="fn">Your preferences applied (the “Listings scored for you” calculation)</span></div>
+      <div class="area"><span class="an">This page, in your browser</span>
+        <div class="thing"><div class="tn">Your for-you list</div><div class="tf">table 3 below · map dots, top 10, All listings</div></div>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:12px">The background map pictures are also stored with this artifact, downloaded once from geoportal.lt (street map) and Esri (satellite). They don't feed any score.</p>
+  </section>
+
+  <section class="card">
+    <h2>1. Aruodas scrape, as saved</h2>
+    <p class="sub">Five listings exactly as the scrape file holds them. Empty means the search result didn't show it. <b>d</b> and <b>s</b> are positions in the file's district and street lists.</p>
+    <div class="tw" data-draw="prov-raw" data-source="snapshot"></div>
+  </section>
+  <section class="card">
+    <h2>2. Scored listings</h2>
+    <p class="sub">The same five listings after <code>score.py</code>, every field as stored.</p>
+    <div class="tw" data-draw="prov-scored" data-source="listings"></div>
+  </section>
+  <section class="card">
+    <h2>3. Your for-you list</h2>
+    <p class="sub">The same five listings as this page scores them with your current preferences. A listing your filters hide doesn't appear.</p>
+    <div class="tw" data-draw="prov-fit" data-source="fit"></div>
+  </section>
+  <section class="card">
+    <h2>Which table has which column</h2>
+    <p class="sub">Every column of every table. <span class="ok" style="color:var(--color-ok)">✓</span> same name · <span style="color:#1a73e8">blue</span> the name it has in that table · — not in that table. Below it, one listing's value in each.</p>
+    <div class="tw" data-draw="prov-matrix" data-source="snapshot listings fit"></div>
+  </section>
+
+  <section class="card">
+    <h2>The formulas, explained</h2>
+    <p class="sub">The exact formula, as the Sources panel shows it when you click a value, with what it means in plain words.</p>
+    <div class="fxrow"><div><b>For you</b><div class="w">calculation in this page: Listings scored for you</div><pre>const worth = price * (expected / price) ** trust;   // trust = 40%
+let adj = worth;
+if (r.era === '1960-1992' &amp;&amp; !r.reno) adj *= 1 - soviet;
+if (r.floor === 1) adj *= 1 - ground;      // 20%
+if (r.floor === 2) adj *= 1 - second;      // 4%
+if (topFloor) adj *= 1.12; if (studio) adj *= 1.10; if (bright) adj *= 1.10;
+const fit = (adj + util - eurKm * Math.max(0, km - freeKm))
+          / (r.price + util);</pre></div><div><p>Start from the rent the model expects for this flat, then pull it towards the asking rent: only 40% of the gap is trusted, because cheap listings are usually cheap for reasons the search pages don't show (condition, furniture, photos). Listings under €400 ask 15% less than the model on average. Take off your Soviet-block % if it's an unrenovated 1960–1992 building, and your ground-floor % if it's on floor 1. Add the monthly bills. Subtract your € per km for every km beyond your free distance from ★. Divide by what you'd actually pay: asking rent plus bills.</p><p class="muted"><b>Example:</b> Tauro g., model €1,136, asks €799 → worth 799 × (1,136 ÷ 799)<sup>0.4</sup> ≈ €919; bills €112, 1.0 km away, built 2020 → (919 + 112 − 0) ÷ (799 + 112) = 1.13</p></div></div>
+    <div class="fxrow"><div><b>Value</b><div class="w">score.py</div><pre>value = (expected + tenant_util) / (price + tenant_util)</pre></div><div><p>The plain market score, with no personal preferences: what comparable flats in the same spot rent for, plus bills, divided by the asking rent plus bills. 1.00 is a fair price. 1.20 means about 20% less than the market suggests.</p><p class="muted"><b>Example:</b> expected €1,000, asking €800, bills €100 → 1,100 ÷ 900 = 1.22</p></div></div>
+    <div class="fxrow"><div><b>Expected rent</b><div class="w">score.py</div><pre>expected = exp(Σ coef[k] · x[k] + local) × smear</pre></div><div><p>A price model learnt from all the listings. Each feature (size, rooms, district, distance from the centre, floor, building age, renovation, heating) multiplies the rent by its own factor, and the spot effect below fine-tunes it. "smear" corrects the small bias that comes from working on log prices.</p></div></div>
+    <div class="fxrow"><div><b>Spot effect</b><div class="w">score.py</div><pre>w = exp(−d² / (2 · 0.6²))      # d in km
+local = Σ w · residual / (Σ w + 3)</pre></div><div><p>Looks at listings within roughly 600 m: are they dearer or cheaper than the model says? Closer neighbours count more. The "+ 3" pulls the effect towards zero where there are few neighbours. The listing itself is left out.</p><p class="muted"><b>Example:</b> neighbours 8% dearer than the model, total weight 9 → 8% × 9 ÷ 12 = +6%</p></div></div>
+    <div class="fxrow"><div><b>Adjusted €/m²</b><div class="w">score.py</div><pre>adjusted = (n · median + 6 · city median) / (n + 6)</pre></div><div><p>A district's median rent per m², pulled towards the city median when it has few listings, so a district with 3 flats can't look extreme by chance.</p><p class="muted"><b>Example:</b> 6 listings at €16/m², city €13.5 → (6 × 16 + 6 × 13.5) ÷ 12 = €14.75/m²</p></div></div>
+    <div class="fxrow"><div><b>Value by rent band</b><div class="w">calculation in this page: Value score by rent band</div><pre>edges = €50 steps up to €400, then €100 steps up to €1,800 (rents above €1,800 left out)
+median_value = median(value of listings in the band)</pre></div><div><p>Puts every listing in an asking-rent band and takes the middle value score of each band. Shows whether cheap or dear flats tend to be the better deals.</p></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Where it ends up</h2>
+    <p class="sub">Each row: the stored data, what happens to it, and the part of this dashboard it fills. Blue under each column name is the field it comes from.</p>
+    <div class="endrow"><div class="thing src"><div class="tn">Scored listings</div></div><div class="stp">your preferences applied →</div><div class="dst"><b>Top 10 and All listings tables</b><div><span class="chip">#<code>fit_rank</code></span><span class="chip">For you<code>fit</code></span><span class="chip">Value<code>value</code></span><span class="chip">Street<code>street</code></span><span class="chip">District<code>district</code></span><span class="chip">km away<code>km_spot</code></span><span class="chip">Rent €<code>price</code></span><span class="chip">+ bills €<code>tenant_util</code></span><span class="chip">Expected €<code>expected</code></span><span class="chip">m²<code>area</code></span><span class="chip">Rooms<code>rooms</code></span><span class="chip">Floor<code>floor / floors</code></span><span class="chip">Built<code>year</code></span><span class="chip">What moves its price<code>drivers</code></span><span class="chip">Flags<code>flags</code></span></div></div></div>
+    <div class="endrow"><div class="thing src"><div class="tn">Scored listings</div></div><div class="stp">your preferences applied →</div><div class="dst"><b>Map dots and price pills</b><div><span class="chip">position<code>lat, lng</code></span><span class="chip">colour<code>fit</code></span><span class="chip">pill label<code>price</code></span><span class="chip">card<code>street, price, area, year, fit, value, url</code></span></div></div></div>
+    <div class="endrow"><div class="thing src"><div class="tn">Scored listings</div></div><div class="stp">grouped by rent band →</div><div class="dst"><b>Chart: Does value rise with price?</b><div><span class="chip">bar label<code>band, listings</code></span><span class="chip">bar length<code>median of value</code></span></div></div></div>
+    <div class="endrow"><div class="thing src"><div class="tn">District summary</div></div><div class="stp">shown as is →</div><div class="dst"><b>Districts table</b><div><span class="chip">District<code>district</code></span><span class="chip">Listings<code>listings</code></span><span class="chip">Median rent €<code>median_rent</code></span><span class="chip">Median €/m²<code>median_eur_m2</code></span><span class="chip">Adjusted €/m²<code>adj_eur_m2</code></span><span class="chip">Premium %<code>district_premium_pct</code></span><span class="chip">Median value<code>median_value</code></span></div></div></div>
+    <div class="endrow"><div class="thing src"><div class="tn">Local rent surface</div></div><div class="stp">shown as is →</div><div class="dst"><b>Map shading and the headline sentence</b><div><span class="chip">square colour<code>eur_m2</code></span><span class="chip">square strength<code>support</code></span><span class="chip">hover<code>district, km, spot_pct</code></span></div></div></div>
+    <div class="endrow"><div class="thing src"><div class="tn">Price model effects</div></div><div class="stp">shown as is →</div><div class="dst"><b>Chart: What each feature is worth</b><div><span class="chip">bar label<code>feature</code></span><span class="chip">bar length<code>effect_pct</code></span></div></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Not kept: the Aruodas page itself</h2>
+    <p class="sub">The scrape read the fields straight from each result and didn't save the page's HTML, so there's no as-shown-on-Aruodas copy to compare against yet. The next refresh will save one page alongside the scrape.</p>
+  </section>
+  </div>
+
+  <div class="vr-aud" hidden>
+    <audio class="ts-aud" data-step="1" preload="none" src="/_blob/5fc4ee7a5fb63ea2a2138b8762f6f5b0"></audio>
+    <audio class="ts-aud" data-step="2" preload="none" src="/_blob/59555bcdf7506e6a3d7dd365d94e1b3a"></audio>
+    <audio class="ts-aud" data-step="3" preload="none" src="/_blob/5efd8c35d52d60fd1534518c66b85bb9"></audio>
+    <audio class="ts-aud" data-step="4" preload="none" src="/_blob/bf8f935efb0c8826f2d5b3dfa08252d7"></audio>
+    <audio class="ts-aud" data-step="5" preload="none" src="/_blob/6e6013421cdea3bc954bd16a9247f3c4"></audio>
+    <audio class="ts-aud" data-step="6" preload="none" src="/_blob/12265ad551bfff8efa92b9cb292dee20"></audio>
+    <audio class="ts-aud" data-step="7" preload="none" src="/_blob/be246b4d72fdff8ed864e28a266c3a83"></audio>
+    <audio class="ts-aud" data-step="8" preload="none" src="/_blob/7da11a6ec3830abf979a65e5c27e7f57"></audio>
+  </div>
+
+  <div class="vr-ov" id="vr-ov" hidden>
+    <div class="vr-step card" data-step="1" data-target="top" hidden>
+      <div class="lbl">1 / 7 · What this is</div>
+      <p>Every Vilnius flat for rent on Aruodas, priced against what a comparable flat in the same spot costs.</p>
+      <p><b>Value</b> is the plain market score: 1.00 is fair, 1.25 is 25% cheaper than comparable flats. <b>For you</b> is the same score after your own preferences.</p>
+      <div class="fx">Value = (expected rent + bills) ÷ (asking rent + bills)</div>
+      <p class="ex">Bills go on both sides, so a flat with bills included isn't unfairly favoured. Example: expected €1,000, asking €800, bills €100 → (1,000 + 100) ÷ (800 + 100) = 1.22.</p>
+      <p>Rule of thumb: For you ≥ 1.25 (top ~2%) is worth a same-day message after a quick check. Above ~1.35, look hard for a catch.</p>
+    </div>
+    <div class="vr-step card" data-step="2" data-target="prefs" hidden>
+      <div class="lbl">2 / 7 · Your preferences</div>
+      <p><b>My spot</b>: press "Set on map", then click where you live or work. Distances are measured from it (the Cathedral by default).</p>
+      <p><b>Free distance</b> and <b>€ per extra km</b> charge each listing for being far away. The <b>Soviet-era penalty</b> applies to unrenovated 1960–1992 blocks, and the <b>ground floor penalty</b> to floor 1.</p>
+      <div class="fx">your expected rent = expected × (1 − Soviet %) × (1 − ground %)<br>distance cost = € per km × max(0, km from ★ − free km)</div>
+      <p class="ex">Example with the defaults (3 km free, €25/km): a flat 5 km away costs 25 × (5 − 3) = €50 a month in the score. An unrenovated 1975 block expected at €700 counts as 700 × 0.85 = €595.</p>
+      <p>The limits and the room/hostel filter hide listings. Your settings are saved.</p>
+    </div>
+    <div class="vr-step card" data-step="3" data-target="map-card" hidden>
+      <div class="lbl">3 / 7 · Map</div>
+      <p>The map is drawn to true scale. The default shading is the rent per m² of the same standard flat (50 m², 2 rooms, built 1993–2009) at each spot, so you can see dearer and cheaper corners inside one district.</p>
+      <div class="fx">cell €/m² = model rent for that standard flat at the cell's district, distance and spot ÷ 50 m²</div>
+      <p class="ex">Cells are 400 × 400 m. Fainter cells have fewer listings nearby, so trust them less.</p>
+      <p>Dots are listings that pass your filters: green is good for you, red is poor. Hover for a quick look, click for a card with the full score and a link to Aruodas. ★ is your spot. The Background menu switches between street map, satellite and none.</p>
+      <p>Drag to move, scroll or pinch to zoom. The layers button at the map's top right switches the background and turns layers on and off.</p>
+    </div>
+    <div class="vr-step card" data-step="4" data-target="outliers" hidden>
+      <div class="lbl">4 / 7 · Best for you</div>
+      <div class="fx">For you = (your expected rent + bills − distance cost) ÷ (asking rent + bills)</div>
+      <p class="ex">Example, Tauro g. with the default settings: 1.0 km from ★ and built 2020, so no penalties and no distance cost. (≈ €1,136 + €112) ÷ (€799 + €112) = 1.37.</p>
+      <p>1.00 is fair for you. 1.25 or more is the top ~2%.</p>
+      <p>"What moves its price" shows why the model expects what it does. Click a heading to sort, or a row to open the listing.</p>
+    </div>
+    <div class="vr-step card" data-step="5" data-target="band-card" hidden>
+      <div class="lbl">5 / 7 · Charts</div>
+      <p><b>Does value rise with price?</b> shows the median market value score in each rent band. Above 1.00 means that band is cheaper than its features predict.</p>
+      <p><b>What each feature is worth</b> shows the market effect of each feature on rent, with size and location held fixed. Distance rows are per km.</p>
+      <div class="fx">effect % = (e<sup>coefficient</sup> − 1) × 100</div>
+      <p class="ex">The model works on log(rent), so effects multiply rather than add. Two effects of +8% and −3% on a €700 flat give 700 × 1.08 × 0.97 ≈ €733.</p>
+    </div>
+    <div class="vr-step card" data-step="6" data-target="district-card" hidden>
+      <div class="lbl">6 / 7 · Districts</div>
+      <p>Adjusted €/m² pulls districts with few listings toward the city median. Premium is the district's own effect after size, age, features and distance.</p>
+      <div class="fx">adjusted €/m² = (n × district median + 6 × city median) ÷ (n + 6)<br>premium % = (e<sup>district coefficient</sup> − 1) × 100</div>
+      <p class="ex">n is the number of listings. A district with 6 listings lands halfway between its own median and the city's.</p>
+    </div>
+    <div class="vr-step card" data-step="7" data-target="top" hidden>
+      <div class="lbl">7 / 7 · Limits of this version</div>
+      <p>Only the search-result pages are read, so bills, washing machine, furniture and photos are unknown. Bills are estimated at €2.50/m² a month.</p>
+      <p>The room/hostel filter is a rule of thumb. District outlines are drawn around where listings sit, not official borders. The background street map and satellite pictures were downloaded once and don't update.</p>
+      <p>The model is a regression of log(rent) on size, rooms, district, distance, floor, era, renovation and heating, plus a local effect from listings within about 600 m.</p>
+      <div class="fx">log(rent) = a + b·log(m²) + rooms + district + km slopes (0–3, 3–7, 7+) + floor + era + renovation + heating<br>expected = e<sup>log(rent)</sup> × smearing × spot<br>spot = Σ w·residual ÷ (Σ w + 3), w = e<sup>−(d / 0.6 km)² / 2</sup></div>
+      <p class="ex">Ridge regression keeps rare features from swinging wildly. The spot term borrows how much dearer or cheaper the neighbours are than the model says, shrunk toward zero where there are few of them. The listing itself is left out.</p>
+    </div>
+    <div class="vr-ovbar">
+      <button type="button" class="dash-button" id="ov-prev">Back</button>
+      <button type="button" class="dash-button" id="ov-next">Next</button>
+      <button type="button" class="dash-button" id="ov-close">Close</button>
+    </div>
+  </div>
 </div>
 
 <script>
-window.VR = window.VR || { shade: 'grid', dots: true, pinMode: false, sort: { key: 'fit', dir: -1 } };
+window.VR = Object.assign({ shade: 'grid', dots: true, pinMode: false, sort: { key: 'fit', dir: -1 } }, window.VR || {});
 const VR = window.VR;
+VR.layers = Object.assign({ outlines: true, labels: true, rings: true, myrings: false, shade: true, transit: false, transit_minor: true, stops: false }, VR.layers || {});
+VR.shade = 'grid'; VR.dots = true; VR.zt = null;
+// saved view: every view choice is kept in this browser (versioned; each field is checked on load, a bad field falls back to its default instead of wiping the rest)
+VR.VKEY = 'vr_view'; VR.VVER = 2;
+VR.store = (() => { try { const s = window.localStorage; const t = '__vr_t'; s.setItem(t, '1'); s.removeItem(t); return s; } catch (e) { return null; } })();
+VR.loadView = () => {
+  let s = null;
+  try { s = VR.store ? JSON.parse(VR.store.getItem(VR.VKEY) || 'null') : null; } catch (e) { s = null; }
+  if (!s) { const p = (dash.params() || {}).view; try { s = typeof p === 'string' ? JSON.parse(p) : p; } catch (e) { s = null; } }
+  if (!s || typeof s !== 'object') return;
+  if (!s.v || s.v < 2) { delete s.zt; }
+  const pick = (k, ok) => { if (s[k] !== undefined && ok(s[k])) VR[k] = s[k]; };
+  const inL = (L) => (v) => L.includes(v);
+  pick('tab', inL(['map', 'listings', 'districts', 'prov']));
+  pick('shade', inL(['grid', 'adj_eur_m2', 'median_value', 'median_rent', 'median_eur_m2', 'district_premium_pct', 'listings']));
+  pick('base', inL(['rc', 'sat', 'none']));
+  pick('dotC', inL(['fit', 'value', 'price', 'ppm2', 'area', 'year', 'km_spot']));
+  pick('dotS', inL(['', 'area', 'price', 'rooms', 'fit']));
+  pick('dotL', inL(['', 'price', 'ppm2', 'fit', 'area', 'rooms', 'year']));
+  pick('shadeOp', (v) => typeof v === 'number' && v >= 0 && v <= 1);
+  pick('dots', (v) => typeof v === 'boolean');
+  pick('mfFit', inL([0, 1, 1.05, 1.1, 1.15]));
+  pick('mfEra', inL(['', 'pre', 'sov', 'post']));
+  pick('effMode', inL(['pct', 'eur']));
+  pick('q', (v) => typeof v === 'string' && v.length < 80);
+  pick('topOnly', (v) => typeof v === 'boolean');
+  pick('onlyView', (v) => typeof v === 'boolean');
+  pick('groupDist', (v) => typeof v === 'boolean');
+  pick('wide', (v) => typeof v === 'boolean');
+  pick('page', (v) => Number.isInteger(v) && v >= 0 && v < 1000);
+  pick('tourStep', (v) => Number.isInteger(v) && v >= 0 && v <= 8);
+  if (s.sort && typeof s.sort.key === 'string' && /^[a-z_]{1,20}$/.test(s.sort.key) && (s.sort.dir === 1 || s.sort.dir === -1)) VR.sort = { key: s.sort.key, dir: s.sort.dir };
+  if (s.mlSort && ['fit', 'street', 'price', 'worth_you', 'gap_you'].includes(s.mlSort.key) && (s.mlSort.dir === 1 || s.mlSort.dir === -1)) VR.mlSort = { key: s.mlSort.key, dir: s.mlSort.dir };
+  if (s.layers && typeof s.layers === 'object') Object.keys(VR.layers).forEach((k) => { if (typeof s.layers[k] === 'boolean') VR.layers[k] = s.layers[k]; });
+  const z = s.zt; if (z && [z.k, z.x, z.y].every((n) => typeof n === 'number' && isFinite(n)) && z.k >= 0.6 && z.k <= 120 && Math.abs(z.x) < 200000 && Math.abs(z.y) < 200000) VR.zt = d3.zoomIdentity.translate(z.x, z.y).scale(z.k);
+};
+VR.saveView = () => {
+  clearTimeout(VR.svT);
+  VR.svT = setTimeout(() => {
+    const o = { v: VR.VVER, tab: VR.tab, shade: VR.shade, base: VR.base, dotC: VR.dotC, dotS: VR.dotS, dotL: VR.dotL, shadeOp: VR.shadeOp, dots: VR.dots,
+      mfFit: VR.mfFit, mfEra: VR.mfEra, effMode: VR.effMode, q: VR.q, topOnly: VR.topOnly, onlyView: VR.onlyView !== false, groupDist: VR.groupDist !== false, wide: !!VR.wide, page: VR.page || 0, tourStep: VR.tourStep || 0, sort: VR.sort, mlSort: VR.mlSort,
+      layers: Object.assign({}, VR.layers), zt: VR.zt ? { k: VR.zt.k, x: VR.zt.x, y: VR.zt.y } : null };
+    if (VR.store) { try { VR.store.setItem(VR.VKEY, JSON.stringify(o)); return; } catch (e) {} }
+    dash.setParams({ view: o });
+  }, 400);
+};
+VR.loadView();
+document.querySelectorAll('#shade-by').forEach((el) => { el.value = VR.shade; });
 VR.CENTRE = [54.6860, 25.2870];
-VR.DEF = { pin_lat: 54.6860, pin_lng: 25.2870, free_km: 3, eur_km: 25, soviet_pct: 15, ground_pct: 5, max_rent: 0, min_m2: 25, min_rooms: 0, district: '', hide_rooms: true, hide_flagged: true };
+VR.DEF = { pin_lat: 54.6860, pin_lng: 25.2870, free_km: 3, eur_km: 25, soviet_pct: 15, ground_pct: 20, second_pct: 4, top_pct: 12, studio_pct: 10, light_pct: 10, trust_pct: 40, cozy_pct: 8, max_rent: 0, min_rent: 0, min_m2: 25, max_m2: 0, min_rooms: 0, max_rooms: 0, district: '', hide_rooms: true, hide_flagged: true };
 VR.P = () => { const p = dash.params() || {}; const o = {}; for (const k in VR.DEF) o[k] = p[k] == null || p[k] === '' && typeof VR.DEF[k] !== 'string' ? VR.DEF[k] : p[k]; return o; };
 VR.fmt = { eur: d3.format(',.0f'), eur2: d3.format(',.1f'), v: d3.format('.2f'), km: d3.format('.1f') };
 VR.safeUrl = (u) => (typeof u === 'string' && /^https:\/\/www\.aruodas\.lt\//.test(u)) ? u : null;
@@ -209,14 +742,25 @@ dash.calc('kpi', {
 
 dash.calc('fit', {
   title: 'Listings scored for you',
-  description: 'Listings that pass your filters, with the for-you score: expected rent after your era and floor penalties, plus bills, minus a cost per km beyond your free distance, divided by asking rent plus bills.',
-  inputs: ['listings'],
-  fn: (listings) => {
+  description: 'Listings that pass your filters, with realistic worth and the for-you score. The price model alone overrates cheap listings (listings under €400 ask 15% less than it predicts on average), because list pages cannot show condition, furniture or photos. So only part of the gap is trusted: realistic worth = asking rent × (model estimate ÷ asking rent)^trust, trust = 40% by default (your setting). Value = (realistic worth + bills) ÷ (asking rent + bills). Worth to you = the same, starting from the model estimate re-priced with any feature worth you set yourself (each changed feature multiplies rent by (1 + your %) instead of (1 + model %)), after your era and floor penalties, minus a cost per km beyond your free distance. For you = (worth to you + bills) ÷ (asking rent + bills). For the listings checked in detail (Listing pages checked in detail): Aruodas\'s own bills estimate (average of summer and winter) replaces the €2.50/m² guess, single rooms are dropped, reserved flats are hidden with Hide flagged, and your coziness setting moves worth to you by that % per photo star above or below 3 (unchecked listings count as 3). Your taste settings then multiply worth to you: top floor (floor = number of floors, 2+) +12%, studio (1 room, 28 m² or more) +10%, bright (skylights, attic or high ceilings, from the listing page or its search summary) +10%, ground floor −20%, 2nd floor −4% (defaults; each is your setting). The house number (House numbers) is added to the street name: as given on the listing page where known, otherwise ≈ the nearest official address on that street to the Aruodas map pin. p_* fields split worth to you into parts: base for the size, rooms, location, building, extras (these add up to the model estimate), the realism discount, your adjustments (penalties, feature worth and coziness) and the distance cost.',
+  inputs: ['listings', 'contrib', 'model', 'deep', 'house'],
+  fn: (listings, contrib, model, deep, house) => {
     const p = dash.params() || {};
+    let worth = p.worth || {}; if (typeof worth === 'string') { try { worth = JSON.parse(worth); } catch (e) { worth = {}; } }
+    const coef = new Map(model.map((m) => [m.feature, +m.coef]));
+    const delta = Object.entries(worth).filter(([k, v]) => coef.has(k) && isFinite(+v) && +v > -100).map(([k, v]) => [k, Math.log(1 + +v / 100) - coef.get(k)]);
+    const xs = new Map(contrib.map((c) => [String(c.id), typeof c.x === 'string' ? JSON.parse(c.x) : (c.x || {})]));
+    const parts = new Map(contrib.map((c) => [String(c.id), c]));
     const g = (k, d) => (p[k] == null || p[k] === '' ? d : p[k]);
+    const trust = Math.max(0, Math.min(100, +g('trust_pct', 40))) / 100;
+    const dp = new Map((deep || []).map((d) => [String(d.id), d]));
+    const hn = new Map((house || []).map((h) => [String(h.id), (+h.approx ? '≈' : '') + String(h.house)]));
+    const cozyPct = Math.max(0, Math.min(20, +g('cozy_pct', 8))) / 100;
     const pinLat = +g('pin_lat', 54.6860), pinLng = +g('pin_lng', 25.2870);
-    const freeKm = +g('free_km', 3), eurKm = +g('eur_km', 25), soviet = +g('soviet_pct', 15) / 100, ground = +g('ground_pct', 5) / 100;
+    const freeKm = +g('free_km', 3), eurKm = +g('eur_km', 25), soviet = +g('soviet_pct', 15) / 100, ground = +g('ground_pct', 20) / 100;
+    const second = +g('second_pct', 4) / 100, topF = +g('top_pct', 12) / 100, studioB = +g('studio_pct', 10) / 100, lightB = +g('light_pct', 10) / 100;
     const maxRent = +g('max_rent', 0), minM2 = +g('min_m2', 25), minRooms = +g('min_rooms', 0), dist = g('district', '');
+    const minRent = +g('min_rent', 0), maxM2 = +g('max_m2', 0), maxRooms = +g('max_rooms', 0);
     const hideRooms = g('hide_rooms', true) !== false, hideFlagged = g('hide_flagged', true) !== false;
     const kx = 111.32 * Math.cos(54.69 * Math.PI / 180);
     const out = [];
@@ -224,19 +768,49 @@ dash.calc('fit', {
       if (maxRent && r.price > maxRent) continue;
       if (minM2 && r.area < minM2) continue;
       if (minRooms && (r.rooms || 0) < minRooms) continue;
+      if (minRent && r.price < minRent) continue;
+      if (maxM2 && r.area > maxM2) continue;
+      if (maxRooms && (r.rooms || 0) > maxRooms) continue;
       if (dist && r.district !== dist) continue;
       if (hideRooms && r.room_risk) continue;
       if (hideFlagged && r.flags) continue;
+      const dd = dp.get(String(r.id));
+      if (dd && (+dd.room_only || (hideFlagged && (+dd.reserved || +dd.rejected)))) continue;
       const km = Math.hypot((r.lat - pinLat) * 110.57, (r.lng - pinLng) * kx);
-      let adj = r.expected;
+      // realistic worth: trust only part of the gap between the model and the asking rent (a big gap is mostly what list pages can't see: condition, furniture, photos)
+      const real = (e) => r.price * Math.pow(e / r.price, trust);
+      let mdl = r.expected;
+      if (delta.length) { const x = xs.get(String(r.id)) || {}; mdl *= Math.exp(delta.reduce((s, [k, d]) => s + d * (+x[k] || 0), 0)); }
+      const worth = real(r.expected);
+      let adj = real(mdl);
       if (r.era === '1960-1992' && !r.reno) adj *= 1 - soviet;
       if (r.floor === 1) adj *= 1 - ground;
-      const util = r.tenant_util || 0;
-      const fit = (adj + util - eurKm * Math.max(0, km - freeKm)) / (r.price + util);
-      out.push({ id: r.id, fit: Math.round(fit * 1000) / 1000, value: r.value, street: r.street, district: r.district,
+      // your taste: top floor, studio or loft, bright (skylights, attic, high ceilings); 2nd floor a little less
+      const isTop = +r.floor >= 2 && +r.floors >= 2 && +r.floor === +r.floors;
+      const isStudio = +r.rooms === 1 && +r.area >= 28;
+      const isBright = !!((dd && (+dd.light || +dd.attic || +dd.high_ceilings)) || +r.high_ceilings);
+      if (r.floor === 2) adj *= 1 - second;
+      if (isTop) adj *= 1 + topF;
+      if (isStudio) adj *= 1 + studioB;
+      if (isBright) adj *= 1 + lightB;
+      if (dd && +dd.cozy) adj *= 1 + cozyPct * (+dd.cozy - 3);
+      const util = dd && +dd.bills_year_avg ? +dd.bills_year_avg : (r.tenant_util || 0);
+      const distCost = eurKm * Math.max(0, km - freeKm);
+      const fit = (adj + util - distCost) / (r.price + util);
+      const worthYou = Math.round(adj - distCost);
+      const c = parts.get(String(r.id)) || {};
+      out.push({ id: r.id, fit: Math.round(fit * 1000) / 1000, worth_you: worthYou, gap_you: worthYou - r.price, worth: Math.round(worth),
+        value: Math.round((worth + util) / (r.price + util) * 1000) / 1000, model_value: r.value,
+        p_base: Math.round(+c.base || 0), p_rooms: Math.round(+c.rooms || 0), p_location: Math.round(+c.location || 0), p_building: Math.round(+c.building || 0), p_extras: Math.round(+c.features || 0),
+        p_real: Math.round(worth - r.expected), p_you: Math.round(adj - worth), p_dist: -Math.round(distCost),
+        street: r.street && hn.has(String(r.id)) ? r.street + ' ' + hn.get(String(r.id)) : r.street, house: hn.get(String(r.id)) || null, district: r.district,
         km_spot: Math.round(km * 10) / 10, price: r.price, tenant_util: util, expected: r.expected, area: r.area, rooms: r.rooms,
         floor: r.floor, floors: r.floors, year: r.year, era: r.era, reno: r.reno, drivers: r.drivers, flags: r.flags,
-        bills: r.bills, value_lo: r.value_lo, value_hi: r.value_hi, lat: r.lat, lng: r.lng, url: r.url });
+        bills: r.bills, value_lo: r.value_lo, value_hi: r.value_hi, lat: r.lat, lng: r.lng, url: r.url,
+        checked: dd ? 1 : 0, cozy: dd ? +dd.cozy : null, photo_note: dd ? dd.photo_note : null, washer: dd ? (+dd.washer ? 'yes' : 'not mentioned') : null,
+        high_ceilings: dd ? +dd.high_ceilings : null, reserved: dd ? +dd.reserved : 0, bills_src: dd && +dd.bills_year_avg ? 'Aruodas estimate' : 'estimate €2.50/m²',
+        first_seen: r.first_seen || null, is_new: r.first_seen && r.first_seen > '2026-12-10' ? 1 : 0,
+        taste: [isTop && 'top floor', isStudio && 'studio', isBright && 'bright', r.floor === 1 && 'ground floor', r.floor === 2 && '2nd floor'].filter(Boolean).join(', ') || null });
     }
     out.sort((a, b) => b.fit - a.fit);
     out.forEach((r, i) => { r.fit_rank = i + 1; });
@@ -253,17 +827,60 @@ dash.calc('fit_kpi', {
 
 dash.calc('bands', {
   title: 'Value score by rent band',
-  description: 'Median market value score of listings in each asking-rent band.',
+  description: 'Median realistic value score of listings in each asking-rent band: €50 bands up to €400, €100 bands up to €1,800. Rents above €1,800 are left out. Empty bands are skipped. Value = (realistic worth + bills) ÷ (asking + bills), realistic worth = asking × (model estimate ÷ asking)^trust, trust = your setting (40% by default).',
   inputs: ['listings'],
   fn: (listings) => {
-    const edges = [0, 400, 500, 600, 700, 800, 1000, 1300, 1800, 100000];
+    const pp = dash.params() || {}; const trust = Math.max(0, Math.min(100, pp.trust_pct == null || pp.trust_pct === '' ? 40 : +pp.trust_pct)) / 100;
+    const edges = d3.range(0, 400, 50).concat(d3.range(400, 1801, 100));
     const out = [];
     for (let i = 0; i < edges.length - 1; i++) {
       const L = listings.filter((r) => +r.price >= edges[i] && +r.price < edges[i + 1]);
       if (!L.length) continue;
-      const label = i === edges.length - 2 ? `${edges[i]}+` : `${edges[i]}–${edges[i + 1]}`;
-      out.push({ band: label, listings: L.length, median_value: Math.round(d3.median(L, (r) => +r.value) * 1000) / 1000 });
+      const label = `${edges[i]}–${edges[i + 1]}`;
+      const vr = (r) => { const u = +r.tenant_util || 0; return (r.price * Math.pow(r.expected / r.price, trust) + u) / (r.price + u); };
+      out.push({ band: label, listings: L.length, median_value: Math.round(d3.median(L, vr) * 1000) / 1000 });
     }
+    return out;
+  },
+});
+
+dash.calc('effects', {
+  title: 'What each feature is worth',
+  description: 'Turns each price-model coefficient into a % change in rent: effect % = (e^coefficient − 1) × 100. The model works on log(rent), so a coefficient of 0.29 means rent × e^0.29 = × 1.336, i.e. +33.6%. Each effect is compared with the baseline in compared_with, with size, district and distance held fixed. Floor area is shown separately as an elasticity. effect € = the same % of the typical (median) market rent. your_pct is the worth you set yourself, if any.',
+  inputs: ['model', 'listings'],
+  fn: (model, listings) => {
+    const p = dash.params() || {};
+    let worth = p.worth || {}; if (typeof worth === 'string') { try { worth = JSON.parse(worth); } catch (e) { worth = {}; } }
+    const typical = Math.round(d3.median(listings, (r) => +r.expected));
+    return model.filter((r) => r.feature !== 'log_area').map((r) => {
+      const pct = Math.round((Math.exp(+r.coef) - 1) * 1000) / 10;
+      const yours = worth[r.feature] != null && isFinite(+worth[r.feature]) ? +worth[r.feature] : null;
+      return { feature: r.feature, coef: +r.coef, effect_pct: pct,
+        effect_eur: Math.round(typical * pct / 100), typical_rent: typical,
+        your_pct: yours, your_eur: yours == null ? null : Math.round(typical * yours / 100),
+        listings_with: r.listings_with, compared_with: r.compared_with };
+    });
+  },
+});
+
+dash.calc('fit_parts', {
+  title: 'Where each top-10 For you score comes from',
+  description: 'Splits each top-10 For you score into parts that add up to it. Each part is euros a month divided by what you would pay (asking rent + bills): base rent for the size of the flat, what rooms, location, building and extras add or take away, the bills (they sit on both sides of the score), your own adjustments (Soviet-block and ground-floor penalties and any feature worth you set yourself), and your distance cost.',
+  inputs: ['fit', 'contrib'],
+  fn: (fit, contrib) => {
+    const p = dash.params() || {};
+    const g = (k, d) => (p[k] == null || p[k] === '' ? d : p[k]);
+    const freeKm = +g('free_km', 3), eurKm = +g('eur_km', 25);
+    const byId = new Map(contrib.map((c) => [String(c.id), c]));
+    const out = [];
+    fit.slice().sort((a, b) => b.fit - a.fit).slice(0, 10).forEach((r) => {
+      const c = byId.get(String(r.id)); if (!c) return;
+      const util = r.tenant_util || 0, D = r.price + util;
+      const parts = [['Base rent for its size', r.p_base], ['Rooms', r.p_rooms], ['Location', r.p_location], ['Building', r.p_building], ['Extras', r.p_extras],
+        ['Bills', util], ['Realism discount', r.p_real], ['Your adjustments', r.p_you], ['Distance cost', r.p_dist]];
+      parts.forEach(([part, eur]) => out.push({ id: String(r.id), street: r.street, fit_rank: r.fit_rank, fit: r.fit, part,
+        eur: Math.round(eur), score: Math.round(eur / D * 1000) / 1000 }));
+    });
     return out;
   },
 });
@@ -276,18 +893,140 @@ dash.calc('bands', {
     el.value = isNum ? (p[key] ? String(p[key]) : (key === 'max_rent' || key === 'min_rooms' ? '' : String(p[key]))) : p[key];
     el.addEventListener('change', () => { const v = parseFloat(el.value); dash.setParams({ [key]: isFinite(v) && v >= 0 ? v : VR.DEF[key] }); });
   });
-  bind('p-free', 'free_km', true); bind('p-eurkm', 'eur_km', true); bind('p-soviet', 'soviet_pct', true); bind('p-ground', 'ground_pct', true);
+  bind('p-free', 'free_km', true); bind('p-eurkm', 'eur_km', true); bind('p-soviet', 'soviet_pct', true); bind('p-ground', 'ground_pct', true); bind('p-trust', 'trust_pct', true); bind('p-cozy', 'cozy_pct', true);
+  bind('p-top', 'top_pct', true); bind('p-studio', 'studio_pct', true); bind('p-light', 'light_pct', true); bind('p-second', 'second_pct', true);
   bind('p-max', 'max_rent', true); bind('p-area', 'min_m2', true); bind('p-rooms', 'min_rooms', true);
+  bind('p-min', 'min_rent', true); bind('p-area-max', 'max_m2', true); bind('p-rooms-max', 'max_rooms', true);
   bind('p-rooms-hide', 'hide_rooms'); bind('p-flag-hide', 'hide_flagged');
   document.querySelectorAll('#pin-btn').forEach((b) => b.addEventListener('click', () => { VR.pinMode = !VR.pinMode; b.setAttribute('aria-pressed', String(VR.pinMode)); dash.draw('map-mode'); dash.draw('map'); }));
   document.querySelectorAll('#pin-reset').forEach((b) => b.addEventListener('click', () => dash.setParams({ pin_lat: VR.CENTRE[0], pin_lng: VR.CENTRE[1] })));
   document.querySelectorAll('#shade-by').forEach((el) => el.addEventListener('change', () => { VR.shade = el.value; dash.draw('map'); dash.draw('map-legend'); }));
+  VR.effMode = VR.effMode || 'pct';
+  document.querySelectorAll('.eff-mode').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.m === VR.effMode)));
+  document.querySelectorAll('#show-dots').forEach((el) => { el.checked = VR.dots !== false; });
+  document.querySelectorAll('.eff-mode').forEach((b) => b.addEventListener('click', () => {
+    VR.effMode = b.dataset.m; document.querySelectorAll('.eff-mode').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.m === VR.effMode))); dash.draw('effects');
+  }));
+  document.querySelectorAll('#worth-reset').forEach((b) => b.addEventListener('click', () => dash.setParams({ worth: {} })));
+  VR.dotC = VR.dotC || 'fit'; VR.dotS = VR.dotS || ''; VR.dotL = VR.dotL || '';
+  [['dot-c', 'dotC'], ['dot-s', 'dotS'], ['dot-l', 'dotL']].forEach(([id, k]) => document.querySelectorAll('#' + id).forEach((el) => {
+    el.value = VR[k]; el.addEventListener('change', () => { VR[k] = el.value; dash.draw('map'); dash.draw('map-legend'); });
+  }));
+  document.querySelectorAll('input.layer').forEach((el) => { el.checked = VR.layers[el.dataset.layer] !== false; el.addEventListener('change', () => { VR.layers[el.dataset.layer] = el.checked; dash.draw('map'); dash.draw('map-legend'); }); });
+  document.querySelectorAll('#zoom-in').forEach((b) => b.addEventListener('click', () => VR.zoomBy && VR.zoomBy(1.6)));
+  document.querySelectorAll('#zoom-out').forEach((b) => b.addEventListener('click', () => VR.zoomBy && VR.zoomBy(1 / 1.6)));
+  document.querySelectorAll('#zoom-reset').forEach((b) => b.addEventListener('click', () => VR.zoomReset && VR.zoomReset()));
+  // tour overlay: shows one step at a time and outlines the part it explains
+  const steps = () => Array.from(document.querySelectorAll('.ts')).sort((a, b) => a.dataset.step - b.dataset.step);
+  const showStep = (n) => {
+    const all = steps(); if (!all.length) return;
+    VR.step = Math.max(1, Math.min(all.length, n)); VR.tourStep = VR.step; VR.saveView();
+    document.querySelectorAll('.vr-hl').forEach((x) => x.classList.remove('vr-hl'));
+    all.forEach((s) => { s.hidden = +s.dataset.step !== VR.step; });
+    document.querySelectorAll('#vr-ov').forEach((o) => { o.hidden = false; });
+    const cur = all.find((s) => +s.dataset.step === VR.step);
+    const t = cur && cur.parentElement.closest('section, header');
+    const pan = t && t.closest('.tabp'); if (pan && pan.hidden && VR.showTab) VR.showTab(pan.dataset.tab);
+    if (t) { t.classList.add('vr-hl'); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); cur.querySelector('.ts-next:not([disabled])')?.focus({ preventScroll: true }); }
+    document.querySelectorAll('.ts-prev').forEach((b) => { b.disabled = VR.step === 1; });
+    document.querySelectorAll('.ts-next').forEach((b) => { b.disabled = VR.step === all.length; });
+    sayStep();
+  };
+  // narration: pre-recorded voice per step; while on, each step plays and moves on when it ends
+  VR.narrate = false;
+  const auds = () => Array.from(document.querySelectorAll('.ts-aud'));
+  const stopAll = () => auds().forEach((a) => { a.pause(); try { a.currentTime = 0; } catch (e) {} });
+  const sayStep = () => {
+    stopAll();
+    document.querySelectorAll('.ts-say').forEach((b) => b.setAttribute('aria-pressed', String(VR.narrate)));
+    if (!VR.narrate) return;
+    const a = auds().find((x) => +x.dataset.step === VR.step);
+    if (a) a.play().catch(() => { VR.narrate = false; document.querySelectorAll('.ts-say').forEach((b) => b.setAttribute('aria-pressed', 'false')); });
+  };
+  auds().forEach((a) => a.addEventListener('ended', () => { if (VR.narrate && VR.step < steps().length) showStep(VR.step + 1); else if (VR.narrate) { VR.narrate = false; sayStep(); } }));
+  document.querySelectorAll('.ts-say').forEach((b) => b.addEventListener('click', () => { VR.narrate = !VR.narrate; sayStep(); }));
+  document.querySelectorAll('.ts-auto').forEach((b) => b.addEventListener('click', () => { VR.narrate = true; showStep(1); }));
+  const closeTour = () => { VR.narrate = false; VR.tourStep = 0; VR.saveView(); stopAll(); document.querySelectorAll('.ts-say').forEach((b) => b.setAttribute('aria-pressed', 'false')); document.querySelectorAll('.ts').forEach((o) => { o.hidden = true; }); document.querySelectorAll('#vr-ov').forEach((o) => { o.hidden = true; }); document.querySelectorAll('.vr-hl').forEach((x) => x.classList.remove('vr-hl')); };
+  document.querySelectorAll('.tour-btn, .help').forEach((b) => b.addEventListener('click', () => showStep(+b.dataset.step || 1)));
+  document.querySelectorAll('.ts-prev').forEach((b) => b.addEventListener('click', () => showStep((VR.step || 1) - 1)));
+  document.querySelectorAll('.ts-next').forEach((b) => b.addEventListener('click', () => showStep((VR.step || 1) + 1)));
+  document.querySelectorAll('.ts-close').forEach((b) => b.addEventListener('click', closeTour));
+  document.querySelectorAll('#vr-ov').forEach((o) => o.addEventListener('click', (ev) => { if (ev.target === o) closeTour(); }));
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeTour(); });
   document.querySelectorAll('#show-dots').forEach((el) => el.addEventListener('change', () => { VR.dots = el.checked; dash.draw('map'); }));
-  document.querySelectorAll('#best-table th').forEach((th) => th.addEventListener('click', () => {
+  document.querySelectorAll('#best-table th, #all-table th').forEach((th) => th.addEventListener('click', () => {
     const k = th.getAttribute('data-field'); if (!k || k === 'drivers' || k === 'flags') return;
     VR.sort = { key: k, dir: VR.sort.key === k ? -VR.sort.dir : (['fit', 'value', 'area', 'rooms'].includes(k) ? -1 : 1) };
-    dash.draw('best');
+    VR.page = 0; dash.draw('best'); dash.draw('all'); dash.draw('pager');
   }));
+  VR.base = VR.base || 'rc';
+  document.querySelectorAll('input[name="gm-base"]').forEach((el) => { el.checked = el.value === VR.base; el.addEventListener('change', () => { if (!el.checked) return; VR.base = el.value; dash.draw('map'); }); });
+  document.querySelectorAll('#gm-layers').forEach((b) => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    document.querySelectorAll('#gm-pop').forEach((p) => { p.hidden = !open; });
+  }));
+  VR.shadeOp = VR.shadeOp == null ? 0.6 : VR.shadeOp;
+  document.querySelectorAll('#gm-op').forEach((el) => { el.value = String(Math.round(VR.shadeOp * 100)); el.addEventListener('input', () => { VR.shadeOp = (+el.value || 0) / 100; clearTimeout(VR.opT); VR.opT = setTimeout(() => dash.draw('map'), 60); }); });
+  // map filters: rent, rooms and size share your saved preferences; For you and Built only filter the map
+  const pp = VR.P();
+  const mfp = (id, key) => document.querySelectorAll('#' + id).forEach((el) => {
+    const v = String(pp[key] || 0); if ([...el.options].some((o) => o.value === v)) el.value = v;
+    el.addEventListener('change', () => dash.setParams({ [key]: +el.value || 0 }));
+  });
+  mfp('mf-rent', 'max_rent'); mfp('mf-rooms', 'min_rooms'); mfp('mf-area', 'min_m2');
+  mfp('mf-rent-min', 'min_rent'); mfp('mf-rooms-max', 'max_rooms'); mfp('mf-area-max', 'max_m2');
+  VR.mfFit = VR.mfFit || 0; VR.mfEra = VR.mfEra || '';
+  document.querySelectorAll('#ml-group').forEach((el) => { el.checked = VR.groupDist !== false; el.addEventListener('change', () => { VR.groupDist = el.checked; dash.draw('map-list'); }); });
+  // list beside the map: click a heading to sort (rows inside each district, and the districts themselves)
+  VR.mlSort = VR.mlSort || { key: 'fit', dir: -1 };
+  const mlMark = () => document.querySelectorAll('#map-list th').forEach((th) => { if (th.dataset.field === VR.mlSort.key) th.setAttribute('aria-sort', VR.mlSort.dir === 1 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
+  mlMark();
+  document.querySelectorAll('#map-list th').forEach((th) => { th.title = 'Click to sort, click again to reverse'; th.addEventListener('click', () => {
+    const k = th.dataset.field; if (!k) return;
+    VR.mlSort = { key: k, dir: VR.mlSort.key === k ? -VR.mlSort.dir : (k === 'street' || k === 'price' ? 1 : -1) };
+    mlMark(); dash.draw('map-list');
+  }); });
+  document.querySelectorAll('#ml-q').forEach((el) => { el.value = VR.mlq || ''; el.addEventListener('input', () => { VR.mlq = el.value; dash.draw('map-list'); dash.draw('map-list-count'); }); });
+  // full-width map: the list moves under it and the map gets taller
+  const applyWide = () => { document.querySelectorAll('.mapsplit').forEach((m) => m.classList.toggle('wide', !!VR.wide)); document.querySelectorAll('#gm-wide').forEach((b) => { b.setAttribute('aria-pressed', String(!!VR.wide)); b.title = VR.wide ? 'Map beside the list' : 'Full-width map'; }); };
+  applyWide();
+  document.querySelectorAll('#gm-wide').forEach((b) => b.addEventListener('click', () => { VR.wide = !VR.wide; applyWide(); dash.draw('map'); }));
+  document.querySelectorAll('#ml-new').forEach((el) => { el.checked = !!VR.onlyNew; el.addEventListener('change', () => { VR.onlyNew = el.checked; dash.draw('map-list'); dash.draw('map-list-count'); }); });
+  document.querySelectorAll('#ml-view').forEach((el) => { el.checked = VR.onlyView !== false; el.addEventListener('change', () => { VR.onlyView = el.checked; dash.draw('map-list'); dash.draw('map-list-count'); }); });
+  document.querySelectorAll('#mf-fit').forEach((el) => { el.value = String(VR.mfFit); el.addEventListener('change', () => { VR.mfFit = +el.value || 0; dash.draw('map'); dash.draw('mf-count'); }); });
+  document.querySelectorAll('#mf-era').forEach((el) => { el.value = VR.mfEra; el.addEventListener('change', () => { VR.mfEra = el.value; dash.draw('map'); dash.draw('mf-count'); }); });
+  document.querySelectorAll('.mpre').forEach((b) => b.addEventListener('click', () => {
+    let p = {}; try { p = JSON.parse(b.dataset.p || '{}'); } catch (e) { p = {}; }
+    const set = (id, v) => document.querySelectorAll('#' + id).forEach((el) => { el.value = String(v); });
+    set('mf-rent', p.rent || 0); set('mf-rooms', p.rooms || 0); set('mf-area', p.area || 0); set('mf-fit', p.fit || 0); set('mf-era', p.era || ''); set('p-max', p.rent || ''); set('p-rooms', p.rooms || ''); set('p-area', p.area || 0);
+    set('mf-rent-min', 0); set('mf-rooms-max', 0); set('mf-area-max', 0); set('p-min', ''); set('p-area-max', ''); set('p-rooms-max', '');
+    VR.mfFit = p.fit || 0; VR.mfEra = p.era || '';
+    dash.setParams({ max_rent: p.rent || 0, min_rooms: p.rooms || 0, min_m2: p.area || 0, min_rent: 0, max_rooms: 0, max_m2: 0 });
+    dash.draw('map'); dash.draw('mf-count');
+  }));
+  // welcome bar for the tour, shown until started or dismissed
+  const seen = () => { dash.setParams({ tour_seen: true }); document.querySelectorAll('#welcome').forEach((w) => { w.hidden = true; }); };
+  document.querySelectorAll('#welcome').forEach((w) => { w.hidden = !!(dash.params() || {}).tour_seen; });
+  document.querySelectorAll('#welcome-x, #welcome .tour-btn, #welcome .ts-auto').forEach((b) => b.addEventListener('click', seen));
+  // all listings: search and top-only
+  VR.q = VR.q || ''; VR.topOnly = !!VR.topOnly;
+  document.querySelectorAll('#all-q').forEach((el) => { el.value = VR.q; });
+  document.querySelectorAll('#all-top').forEach((el) => { el.checked = VR.topOnly; });
+  document.querySelectorAll('#all-q').forEach((el) => el.addEventListener('input', () => { VR.q = el.value.trim().toLowerCase(); VR.page = 0; dash.draw('all'); dash.draw('pager'); }));
+  document.querySelectorAll('#all-top').forEach((el) => el.addEventListener('change', () => { VR.topOnly = el.checked; VR.page = 0; dash.draw('all'); dash.draw('pager'); }));
+  VR.showTab = (name) => {
+    VR.tab = name; VR.saveView();
+    document.querySelectorAll('.tabp').forEach((p) => { p.hidden = p.dataset.tab !== name; });
+    document.querySelectorAll('.tabs .tab').forEach((t) => { t.setAttribute('aria-selected', String(t.dataset.tab === name)); });
+    if (name === 'map') dash.draw('map');
+  };
+  document.querySelectorAll('.tabs .tab').forEach((t) => t.addEventListener('click', () => VR.showTab(t.dataset.tab)));
+  document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => { VR.showTab(b.dataset.goto); document.getElementById('top')?.scrollIntoView({ behavior: 'smooth' }); }));
+  // keep the saved view up to date after any choice, and bring the last view back
+  document.querySelectorAll('.vr').forEach((root) => ['change', 'input', 'click'].forEach((ev) => root.addEventListener(ev, () => VR.saveView())));
+  if (VR.tab && VR.tab !== 'map') VR.showTab(VR.tab);
+  if (VR.tourStep) { const st = VR.tourStep; setTimeout(() => showStep(st), 300); }
 })();
 </script>
 
@@ -308,8 +1047,8 @@ dash.draw('takeaway', (el) => {
   const g = dash.data('grid'), f = dash.data('fit');
   if (g.status !== 'ok' || f.status !== 'ok' || !g.data.length) { el.textContent = '—'; return; }
   const hi = d3.greatest(g.data, (r) => +r.eur_m2), lo = d3.least(g.data.filter((r) => r.km <= 6), (r) => +r.eur_m2);
-  const good = f.data.filter((r) => r.fit >= 1.2).length;
-  el.textContent = `A standard flat rents for about €${VRk.fmt.eur2(hi.eur_m2)}/m² at the dearest spot (${hi.district}) and €${VRk.fmt.eur2(lo.eur_m2)}/m² at the cheapest spot within 6 km (${lo.district}). ${good} listings score 1.20 or better for you with the current settings.`;
+  const good = f.data.filter((r) => r.fit >= 1.1).length;
+  el.textContent = `A standard flat rents for about €${VRk.fmt.eur2(hi.eur_m2)}/m² at the dearest spot (${hi.district}) and €${VRk.fmt.eur2(lo.eur_m2)}/m² at the cheapest spot within 6 km (${lo.district}). ${good} listings score 1.10 or better for you with the current settings.`;
 });
 
 dash.draw('pin-note', (el) => {
@@ -329,8 +1068,160 @@ dash.draw('dist-select', (sel) => {
 
 dash.draw('map-mode', (el) => { el.textContent = VRk.pinMode ? 'Click the map where you want to live or work.' : ''; });
 
+VRk.dotColor = d3.scaleDiverging([0.9, 1, 1.1], d3.interpolateRdYlGn).clamp(true);
+// what dots show: colour, size and label can each be any listing field
+VRk.DOTK = {
+  fit: { t: 'For you', f: (v) => VRk.fmt.v(v), up: true }, value: { t: 'Market value', f: (v) => VRk.fmt.v(v), up: true },
+  price: { t: 'Rent', f: (v) => '€' + VRk.fmt.eur(v), up: false }, ppm2: { t: 'Rent per m²', f: (v) => '€' + VRk.fmt.eur2(v) + '/m²', up: false },
+  area: { t: 'Size', f: (v) => VRk.fmt.eur(v) + ' m²', up: true }, rooms: { t: 'Rooms', f: (v) => v + ' r', up: true },
+  year: { t: 'Year built', f: (v) => String(v), up: true }, km_spot: { t: 'km from ★', f: (v) => VRk.fmt.km(v) + ' km', up: false },
+};
+VRk.dv = (r, k) => { const v = k === 'ppm2' ? (r.area ? r.price / r.area : NaN) : +r[k]; return isFinite(v) && v > 0 ? v : (k === 'km_spot' && v === 0 ? 0 : NaN); };
+VRk.dotDomain = (rows, k) => { const v = rows.map((r) => VRk.dv(r, k)).filter(isFinite).sort(d3.ascending); return v.length ? [d3.quantileSorted(v, 0.05), d3.quantileSorted(v, 0.95)] : [0, 1]; };
+VRk.dotFill = (rows) => {
+  const k = VRk.dotC || 'fit';
+  if (k === 'fit' || k === 'value') return (r) => VRk.dotColor(+r[k]);
+  const dom = VRk.dotDomain(rows, k), up = VRk.DOTK[k].up;
+  const sc = d3.scaleSequential(dom, (t) => d3.interpolateRdYlGn(up ? t : 1 - t)).clamp(true);
+  return (r) => { const v = VRk.dv(r, k); return isFinite(v) ? sc(v) : '#9aa0a6'; };
+};
+VRk.dotRad = (rows) => {
+  const k = VRk.dotS;
+  if (!k) return (r) => (r.fit >= 1.1 ? 4.6 : 3.2);
+  const sc = d3.scaleSqrt(VRk.dotDomain(rows, k), [2.2, 7]).clamp(true);
+  return (r) => { const v = VRk.dv(r, k); return isFinite(v) ? sc(v) : 2.2; };
+};
+VRk.dotText = (r) => { const k = VRk.dotL; const v = VRk.dv(r, k); return isFinite(v) ? VRk.DOTK[k].f(v) : ''; };
+VRk.mapPass = (r) => {
+  if (VRk.mfFit && !(r.fit >= VRk.mfFit)) return false;
+  const e = VRk.mfEra, y = +r.year || 0;
+  if (e === 'pre' && !(y && y < 1960)) return false;
+  if (e === 'sov' && !(y >= 1960 && y <= 1992)) return false;
+  if (e === 'post' && !(y > 1992)) return false;
+  return true;
+};
+dash.draw('mf-count', (el) => {
+  const f = dash.data('fit');
+  if (f.status !== 'ok') { el.textContent = ''; return; }
+  const n = f.data.filter((r) => r.lat && r.lng && VRk.mapPass(r)).length;
+  el.textContent = `${d3.format(',')(n)} listings on the map`;
+});
+// list beside the map: same filters, follows the map view, linked both ways
+VRk.esc = (s) => (window.CSS && CSS.escape ? CSS.escape(String(s)) : String(s).replace(/["\\]/g, ''));
+VRk.hot = (id, from) => {
+  document.querySelectorAll('.vr .hot').forEach((x) => x.classList.remove('hot'));
+  if (id == null) return;
+  const e = VRk.esc(id), pe = VRk.esc((VRk.pillOf || {})[id] || id);
+  document.querySelectorAll(`.mapbox circle.dot[data-id="${e}"], .mapbox g.pill-l[data-id="${pe}"]`).forEach((x) => x.classList.add('hot'));
+  const row = document.querySelector(`#map-list tr[data-id="${e}"]`);
+  if (row) { row.classList.add('hot'); if (from === 'map') row.scrollIntoView({ block: 'nearest' }); }
+};
+VRk.markSel = () => { document.querySelectorAll('#map-list tr.sel').forEach((x) => x.classList.remove('sel')); if (VRk.sel == null) return; const r = document.querySelector(`#map-list tr[data-id="${VRk.esc(VRk.sel)}"]`); if (r) r.classList.add('sel'); };
+VRk.norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+VRk.listRows = (data) => {
+  // search looks through every listing that passes your preferences, wherever the map is
+  const q = VRk.norm(VRk.mlq).trim();
+  if (q) { const ws = q.split(/\s+/); return data.filter((r) => r.lat && r.lng && ws.every((w) => VRk.norm(`${r.street || ''} ${r.district || ''} ${r.id}`).includes(w))); }
+  const rows = data.filter((r) => r.lat && r.lng && VRk.mapPass(r) && (!VRk.onlyNew || r.is_new));
+  return VRk.onlyView !== false && VRk.viewFn ? rows.filter(VRk.viewFn) : rows;
+};
+VRk.LISTMAX = 60;
+dash.draw('map-list', (tb) => {
+  const f = dash.data('fit');
+  tb.replaceChildren();
+  if (f.status !== 'ok') return;
+  const ms = VRk.mlSort || { key: 'fit', dir: -1 }, sk = ms.key, sd = ms.dir;
+  const cmpV = (x, y) => (typeof x === 'string' || typeof y === 'string') ? String(x || '').localeCompare(String(y || ''), 'lt') : (+x || 0) - (+y || 0);
+  const cmp = (a, b) => sd * cmpV(a[sk], b[sk]) || b.fit - a.fit;
+  const all = VRk.listRows(f.data).slice().sort(cmp);
+  const rows = all.slice(0, VRk.LISTMAX);
+  if (!rows.length) { const tr = document.createElement('tr'); const td = cell(tr, 'Nothing here with these filters. Zoom out or clear a filter.', 'muted'); td.colSpan = 5; tb.appendChild(tr); return; }
+  // mini bar: what the worth to you is made of (stacked, from 0), black tick = asking rent
+  const PK = [['p_base', 'Base rent for its size'], ['p_rooms', 'Rooms'], ['p_location', 'Location'], ['p_building', 'Building'], ['p_extras', 'Extras'], ['p_real', 'Realism discount'], ['p_you', 'Your adjustments'], ['p_dist', 'Distance cost']];
+  const xmax = d3.max(rows, (r) => Math.max(r.price, PK.reduce((s, [k]) => s + Math.max(0, +r[k] || 0), 0))) || 1;
+  const BW = 120, enc = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+  const NS = 'http://www.w3.org/2000/svg';
+  const mini = (r) => {
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('width', BW); svg.setAttribute('height', 16); svg.setAttribute('viewBox', `0 0 ${BW} 16`);
+    const x = (v) => v / xmax * (BW - 2);
+    const seg = (k, name, a, b, neg) => {
+      const rc = document.createElementNS(NS, 'rect');
+      rc.setAttribute('x', x(Math.min(a, b))); rc.setAttribute('width', Math.max(0.5, Math.abs(x(b) - x(a)))); rc.setAttribute('y', neg ? 6 : 3); rc.setAttribute('height', neg ? 4 : 10);
+      rc.setAttribute('fill', VRk.PARTC[name] || '#999'); if (neg) rc.setAttribute('opacity', '0.9');
+      rc.setAttribute('data-source', 'fit'); rc.setAttribute('data-field', k); rc.setAttribute('data-where', `id=${enc(r.id)}`);
+      const t = document.createElementNS(NS, 'title'); const v = +r[k] || 0; t.textContent = `${name}: ${v >= 0 ? '+' : '−'}€${VRk.fmt.eur(Math.abs(v))} a month`; rc.appendChild(t);
+      svg.appendChild(rc);
+    };
+    let top = 0;
+    PK.forEach(([k, n]) => { const v = +r[k] || 0; if (v > 0) { seg(k, n, top, top + v, false); top += v; } });
+    PK.forEach(([k, n]) => { const v = +r[k] || 0; if (v < 0) { seg(k, n, top, top + v, true); top += v; } });
+    const tk = document.createElementNS(NS, 'rect'); tk.setAttribute('x', x(r.price) - 1); tk.setAttribute('width', 2); tk.setAttribute('y', 0); tk.setAttribute('height', 16); tk.style.fill = 'var(--color-fg)';
+    const tt = document.createElementNS(NS, 'title'); tt.textContent = `Asks €${VRk.fmt.eur(r.price)} · worth to you €${VRk.fmt.eur(r.worth_you)} (model alone €${VRk.fmt.eur(r.expected)})`; tk.appendChild(tt); svg.appendChild(tk);
+    return svg;
+  };
+  const addGroup = (name, L) => {
+    const tr = document.createElement('tr'); tr.className = 'grp'; const td = document.createElement('td'); td.colSpan = 5;
+    td.style.cssText = 'background:var(--color-bg);font-weight:600;font-size:12px;cursor:default';
+    const n = all.filter((r) => r.district === name).length;
+    td.textContent = `${name} · ${n} listing${n === 1 ? '' : 's'} · best ${VRk.fmt.v(d3.max(L, (r) => r.fit))} · median rent €${VRk.fmt.eur(d3.median(all.filter((r) => r.district === name), (r) => r.price))}`;
+    tr.appendChild(td); tb.appendChild(tr);
+  };
+  // districts follow the same sort: by their first row's value (by name when sorting by street)
+  const order = VRk.groupDist !== false ? d3.groups(rows, (r) => r.district).sort((a, b) => sk === 'street' ? sd * String(a[0]).localeCompare(String(b[0]), 'lt') : cmp(a[1][0], b[1][0])) : [[null, rows]];
+  order.forEach(([name, L]) => { if (name != null) addGroup(name, L); L.forEach((r) => {
+    const tr = document.createElement('tr'); tr.setAttribute('data-key', encodeURIComponent(r.id)); tr.setAttribute('data-id', r.id);
+    cell(tr, VRk.fmt.v(r.fit), 'num ' + (r.fit >= 1.08 ? 'good' : r.fit < 0.95 ? 'bad' : ''));
+    const st = document.createElement('td'); st.className = 'wrap'; st.style.minWidth = '0'; st.textContent = (r.is_new ? '🆕 ' : '') + (r.street || 'Listing');
+    const dd = document.createElement('span'); dd.className = 'd'; dd.textContent = `${name == null ? r.district + ' · ' : ''}${r.area} m² · ${r.rooms || '?'} rooms · built ${r.year || '?'}${r.checked ? ` · ✓ checked · cozy ${'★'.repeat(r.cozy || 0)}` : ''}`; if (r.photo_note) dd.title = r.photo_note; st.appendChild(dd); tr.appendChild(st);
+    cell(tr, VRk.fmt.eur(r.price), 'num');
+    const mb = document.createElement('td'); mb.appendChild(mini(r)); tr.appendChild(mb);
+    cell(tr, (r.gap_you > 0 ? '+' : r.gap_you < 0 ? '−' : '') + VRk.fmt.eur(Math.abs(r.gap_you)), 'num ' + (r.gap_you > 0 ? 'good' : r.gap_you < 0 ? 'bad' : ''));
+    tr.onmouseenter = () => VRk.hot(r.id, 'list');
+    tr.onmouseleave = () => VRk.hot(null);
+    tr.onclick = () => { VRk.sel = r.id; VRk.expanded = VRk.expanded === r.id ? null : r.id; dash.draw('map-pop'); dash.draw('map-list'); };
+    tr.title = 'Click to open the breakdown of its worth';
+    tb.appendChild(tr);
+    if (VRk.expanded === r.id) {
+      // waterfall of the parts: each step adds or takes away, ending at the worth to you
+      const dt = document.createElement('tr'); dt.className = 'wfall'; const td = document.createElement('td'); td.colSpan = 5;
+      td.style.cssText = 'background:var(--color-bg);padding:8px 10px;cursor:default';
+      const steps = PK.map(([k, n]) => [k, n, +r[k] || 0]).filter(([, , v]) => v !== 0);
+      const W = 400, X = (v) => v / xmax * W;
+      let run = 0;
+      const svg = document.createElementNS(NS, 'svg'); const H = (steps.length + 2) * 20 + 4; svg.setAttribute('viewBox', `0 0 ${W + 150} ${H}`); svg.setAttribute('width', '100%'); svg.setAttribute('height', H);
+      const txt = (x, y, s, anchor, bold) => { const t = document.createElementNS(NS, 'text'); t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('font-size', '11'); if (anchor) t.setAttribute('text-anchor', anchor); if (bold) t.setAttribute('font-weight', '600'); t.style.fill = 'var(--color-fg)'; t.textContent = s; svg.appendChild(t); };
+      steps.forEach(([k, n, v], i) => {
+        const y = i * 20 + 2, a = run, b = run + v; run = b;
+        const rc = document.createElementNS(NS, 'rect'); rc.setAttribute('x', 110 + X(Math.min(a, b))); rc.setAttribute('y', y + 3); rc.setAttribute('width', Math.max(1, X(Math.abs(v)))); rc.setAttribute('height', 13);
+        rc.setAttribute('fill', VRk.PARTC[n] || '#999'); rc.setAttribute('data-source', 'fit'); rc.setAttribute('data-field', k); rc.setAttribute('data-where', `id=${enc(r.id)}`);
+        svg.appendChild(rc);
+        txt(104, y + 14, n, 'end'); txt(110 + X(Math.max(a, b)) + 6, y + 14, `${v >= 0 ? '+' : '−'}€${VRk.fmt.eur(Math.abs(v))}`);
+      });
+      const yT = steps.length * 20 + 2;
+      const tot = document.createElementNS(NS, 'rect'); tot.setAttribute('x', 110); tot.setAttribute('y', yT + 3); tot.setAttribute('width', Math.max(1, X(r.worth_you))); tot.setAttribute('height', 13); tot.setAttribute('fill', '#1a73e8');
+      tot.setAttribute('data-source', 'fit'); tot.setAttribute('data-field', 'worth_you'); tot.setAttribute('data-where', `id=${enc(r.id)}`); svg.appendChild(tot);
+      txt(104, yT + 14, 'Worth to you', 'end', true); txt(110 + X(r.worth_you) + 6, yT + 14, `€${VRk.fmt.eur(r.worth_you)}`, null, true);
+      const yA = yT + 20;
+      const ask = document.createElementNS(NS, 'rect'); ask.setAttribute('x', 110); ask.setAttribute('y', yA + 3); ask.setAttribute('width', Math.max(1, X(r.price))); ask.setAttribute('height', 13); ask.style.fill = 'var(--color-fg)';
+      ask.setAttribute('data-source', 'fit'); ask.setAttribute('data-field', 'price'); ask.setAttribute('data-where', `id=${enc(r.id)}`); svg.appendChild(ask);
+      txt(104, yA + 14, 'Asks', 'end', true); txt(110 + X(r.price) + 6, yA + 14, `€${VRk.fmt.eur(r.price)} · ${r.gap_you >= 0 ? 'under' : 'over'} its worth by €${VRk.fmt.eur(Math.abs(r.gap_you))}`, null, true);
+      td.appendChild(svg);
+      const u = VRk.safeUrl(r.url); if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Open on Aruodas ↗'; a.style.fontSize = '12px'; td.appendChild(a); }
+      dt.appendChild(td); tb.appendChild(dt);
+    }
+  }); });
+  VRk.markSel();
+});
+dash.draw('map-list-count', (el) => {
+  const f = dash.data('fit');
+  if (f.status !== 'ok') { el.textContent = ''; return; }
+  const n = VRk.listRows(f.data).length;
+  el.textContent = n > VRk.LISTMAX ? `best ${VRk.LISTMAX} of ${d3.format(',')(n)}` : `${d3.format(',')(n)}`;
+});
 VRk.scaleFor = (key, vals) => {
   if (key === 'median_value') return d3.scaleDiverging([0.85, 1, 1.15], d3.interpolateRdYlGn).clamp(true);
+  if (key === 'district_premium_pct') { const m = d3.max(vals, Math.abs) || 1; return d3.scaleDiverging([-m, 0, m], (t) => d3.interpolateRdBu(1 - t)).clamp(true); }
+  if (key === 'listings') return d3.scaleSequential(d3.extent(vals), d3.interpolateBlues);
   return d3.scaleSequential(d3.extent(vals), d3.interpolateYlOrRd);
 };
 
@@ -344,11 +1235,39 @@ dash.draw('map-legend', (el) => {
   const sc = VRk.scaleFor(key, vals);
   const lo = key === 'median_value' ? 0.85 : d3.min(vals), hi = key === 'median_value' ? 1.15 : d3.max(vals);
   const stops = d3.range(0, 1.01, 0.1).map((t) => sc(lo + t * (hi - lo)));
-  const a = document.createElement('span'); a.textContent = key === 'median_value' ? '0.85 overpriced' : '€' + VRk.fmt.eur2(lo) + '/m²';
+  const SF = { median_value: (v) => VRk.fmt.v(v), median_rent: (v) => '€' + VRk.fmt.eur(v), listings: (v) => VRk.fmt.eur(v) + ' listings', district_premium_pct: (v) => (v > 0 ? '+' : '') + VRk.fmt.eur2(v) + '%' };
+  const sf = SF[key] || ((v) => '€' + VRk.fmt.eur2(v) + '/m²');
+  const a = document.createElement('span'); a.textContent = key === 'median_value' ? '0.85 overpriced' : sf(lo);
   const ramp = document.createElement('span'); ramp.className = 'ramp'; ramp.style.background = `linear-gradient(90deg, ${stops.join(',')})`;
-  const b = document.createElement('span'); b.textContent = key === 'median_value' ? '1.15 good value' : '€' + VRk.fmt.eur2(hi) + '/m²';
-  const c = document.createElement('span'); c.textContent = 'Dots: red = poor for you, green = good for you. ★ = your spot';
+  const b = document.createElement('span'); b.textContent = key === 'median_value' ? '1.15 good value' : sf(hi);
+  const c = document.createElement('span'); c.style.marginLeft = '12px';
+  const dk = VRk.dotC || 'fit';
+  if (dk === 'fit' || dk === 'value') {
+    c.append(`Dots, ${VRk.DOTK[dk].t} score:`);
+    [[0.92, 'under 0.95 poor'], [1.0, '0.95–1.05 fair'], [1.07, '1.05–1.10 good'], [1.12, '1.10+ great']].forEach(([v, t]) => {
+      const s = document.createElement('span'); s.className = 'sw'; s.style.background = VRk.dotColor(v); c.append(s, t);
+    });
+  } else {
+    const fd = dash.data('fit'), rows = fd.status === 'ok' ? fd.data.filter((r) => VRk.mapPass(r)) : [];
+    const [d0, d1] = VRk.dotDomain(rows, dk), fill = VRk.dotFill(rows), K = VRk.DOTK[dk];
+    c.append(`Dots, ${K.t}:`);
+    [d0, (d0 + d1) / 2, d1].forEach((v, i) => {
+      const s = document.createElement('span'); s.className = 'sw'; s.style.background = fill(dk === 'ppm2' ? { price: v, area: 1 } : { [dk]: v });
+      c.append(s, (i === 0 ? '≤ ' : i === 2 ? '≥ ' : '') + K.f(v));
+    });
+    c.append(K.up ? ' (green = more)' : ' (green = less)');
+  }
+  if (VRk.dotS) c.append(` · bigger dot = more ${VRk.DOTK[VRk.dotS].t.toLowerCase()}`);
+  else c.append(' · bigger dot = For you 1.10+');
+  if (VRk.dotL) c.append(` · labels: ${VRk.DOTK[VRk.dotL].t.toLowerCase()} (zoom in to see them all)`);
+  c.append(' · ★ your spot');
   el.append(a, ramp, b, c);
+  if (VRk.layers.transit) {
+    const t = document.createElement('span'); t.style.cssText = 'display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;margin-left:12px';
+    const sw = (st, txt) => { const s = document.createElement('span'); s.style.cssText = `display:inline-block;width:22px;height:0;border-top:${st};vertical-align:middle;margin-right:4px`; const w = document.createElement('span'); w.append(s, txt); t.appendChild(w); };
+    t.append('Lines:'); sw('3px solid #d93025', 'trolleybus'); sw('3px solid #1a73e8', 'bus'); sw('3px solid #188038', 'express'); if (VRk.layers.transit_minor) sw('2px dashed #5f6368', 'minor, every 20+ min');
+    el.append(t);
+  }
 });
 
 dash.draw('map', (el) => {
@@ -356,7 +1275,7 @@ dash.draw('map', (el) => {
   if (d.status === 'error' || g.status === 'error') { el.textContent = 'The map data failed to load.'; return; }
   if (d.status !== 'ok' || g.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
   el.replaceChildren();
-  const W = el.clientWidth || 600, H = Math.max(420, Math.min(680, W * 0.8));
+  const W = el.clientWidth || 600, H = Math.max(420, Math.min(VRk.wide ? 900 : 680, W * (VRk.wide ? 0.62 : 0.8)));
   const feats = d.data.filter((r) => r.geometry).map((r) => ({ type: 'Feature', properties: r, geometry: typeof r.geometry === 'string' ? JSON.parse(r.geometry) : r.geometry }));
   const kx = Math.cos(54.69 * Math.PI / 180);
   const path0 = d3.geoPath(d3.geoTransform({ point(x, y) { this.stream.point(x * kx, -y); } }));
@@ -379,30 +1298,85 @@ dash.draw('map', (el) => {
     tip.style('left', Math.min(mx + 12, W - tw - 4) + 'px').style('top', (my + 12) + 'px');
   };
   svg.append('rect').attr('width', W).attr('height', H).style('fill', 'transparent')
-    .on('click', (ev) => { if (!VRk.pinMode) return; const [mx, my] = d3.pointer(ev, svg.node()); const [lng, lat] = inv(mx, my); VRk.pinMode = false; dash.setParams({ pin_lat: Math.round(lat * 1e4) / 1e4, pin_lng: Math.round(lng * 1e4) / 1e4 }); dash.draw('map-mode'); });
-  const pinClick = (ev) => { if (!VRk.pinMode) return false; const [mx, my] = d3.pointer(ev, svg.node()); const [lng, lat] = inv(mx, my); VRk.pinMode = false; dash.setParams({ pin_lat: Math.round(lat * 1e4) / 1e4, pin_lng: Math.round(lng * 1e4) / 1e4 }); dash.draw('map-mode'); return true; };
-  if (key === 'grid') {
+    .on('click', (ev) => { if (!VRk.pinMode) return; const [mx, my] = d3.pointer(ev, zl.node()); const [lng, lat] = inv(mx, my); VRk.pinMode = false; dash.setParams({ pin_lat: Math.round(lat * 1e4) / 1e4, pin_lng: Math.round(lng * 1e4) / 1e4 }); dash.draw('map-mode'); });
+  const zl = svg.append('g');
+  const lay = VRk.layers;
+  const pinClick = (ev) => { if (!VRk.pinMode) return false; const [mx, my] = d3.pointer(ev, zl.node()); const [lng, lat] = inv(mx, my); VRk.pinMode = false; dash.setParams({ pin_lat: Math.round(lat * 1e4) / 1e4, pin_lng: Math.round(lng * 1e4) / 1e4 }); dash.draw('map-mode'); return true; };
+  // background map: pre-downloaded pictures, picked for the current zoom and view
+  const BM = dash.data('basemap'), base = VRk.base || 'rc';
+  const baseSet = (t) => {
+    if (base === 'none' || BM.status !== 'ok' || !BM.data) return [];
+    const k = t ? t.k : 1, tt = t || d3.zoomIdentity;
+    const degPx = kx * s * k * (window.devicePixelRatio || 1);
+    const z = Math.max(11, Math.min(16, Math.ceil(Math.log2(degPx * 360 / 256))));
+    const a = tt.invert([0, 0]), b = tt.invert([W, H]);
+    const [l0, t0] = inv(a[0], a[1]), [l1, b1] = inv(b[0], b[1]);
+    const zs = z > 12 ? (z === 16 ? [12, 15, 16] : [12, z]) : [z];
+    const out = [];
+    zs.forEach((zz) => BM.data.forEach((r) => { if (r.layer === base && +r.z === zz && r.e > l0 && r.w < l1 && r.n > b1 && r.s < t0) out.push(r); }));
+    return out;
+  };
+  const onBase = base !== 'none' && BM.status === 'ok';
+  const baseNow = baseSet(VRk.zt);
+  VRk.baseKey = base + baseNow.map((r) => r.url).join();
+  const bgl = zl.append('g').attr('class', 'base').style('pointer-events', 'none');
+  baseNow.forEach((r) => {
+    const [ax, ay] = P(r.w, r.n), [bx, by] = P(r.e, r.s);
+    bgl.append('image').attr('href', r.url).attr('x', ax).attr('y', ay).attr('width', bx - ax + 0.3).attr('height', by - ay + 0.3).attr('preserveAspectRatio', 'none');
+  });
+  if (!lay.shade) {
+    zl.append('g').selectAll('path').data(feats).join('path').attr('d', path).style('fill', onBase ? 'transparent' : 'var(--color-bg)').style('stroke', 'none')
+      .on('click', (ev) => pinClick(ev));
+  } else if (key === 'grid') {
     const sc = VRk.scaleFor('grid', g.data.map((r) => +r.eur_m2));
     const cs = 0.4 * pxPerKm;
-    svg.append('g').selectAll('rect').data(g.data).join('rect')
+    zl.append('g').selectAll('rect').data(g.data).join('rect')
       .attr('x', (r) => P(r.lng, r.lat)[0] - cs / 2).attr('y', (r) => P(r.lng, r.lat)[1] - cs / 2).attr('width', cs + 0.5).attr('height', cs + 0.5)
-      .style('fill', (r) => sc(+r.eur_m2)).style('opacity', (r) => Math.min(0.9, 0.35 + r.support / 12))
+      .style('fill', (r) => sc(+r.eur_m2)).style('opacity', (r) => Math.min(0.9, 0.35 + r.support / 12) * Math.min(1, (VRk.shadeOp == null ? 0.6 : VRk.shadeOp) * (onBase ? 1 : 1.6)))
       .on('mousemove', (ev, r) => showTip(ev, [`${r.district}, ${r.km} km from centre`, `Standard flat here: €${VRk.fmt.eur2(r.eur_m2)}/m² (≈ €${VRk.fmt.eur(r.eur_m2 * 50)} for 50 m²)`, `This spot vs its district: ${r.spot_pct > 0 ? '+' : ''}${r.spot_pct}%`]))
       .on('mouseleave', () => tip.style('display', 'none'))
       .on('click', (ev) => pinClick(ev));
-    svg.append('g').selectAll('path').data(feats).join('path').attr('d', path)
-      .style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-opacity', 0.35).style('stroke-width', 0.7).style('pointer-events', 'none');
   } else {
     const sc = VRk.scaleFor(key, feats.map((x) => +x.properties[key]));
-    svg.append('g').selectAll('path').data(feats).join('path').attr('d', path)
-      .style('fill', (x) => sc(+x.properties[key])).style('fill-opacity', 0.85).style('stroke', 'var(--color-bg)').style('stroke-width', 0.8)
+    zl.append('g').selectAll('path').data(feats).join('path').attr('d', path)
+      .style('fill', (x) => sc(+x.properties[key])).style('fill-opacity', Math.min(1, (VRk.shadeOp == null ? 0.6 : VRk.shadeOp) * (onBase ? 0.85 : 1.4))).style('stroke', 'var(--color-bg)').style('stroke-width', 0.8)
       .on('mousemove', (ev, x) => { const p = x.properties; showTip(ev, [p.district, `${p.listings} listings · median €${VRk.fmt.eur(p.median_rent)}`, `€${VRk.fmt.eur2(p.median_eur_m2)}/m² (adjusted €${VRk.fmt.eur2(p.adj_eur_m2)})`, `Premium ${p.district_premium_pct > 0 ? '+' : ''}${p.district_premium_pct}% · median value ${VRk.fmt.v(p.median_value)}`]); })
       .on('mouseleave', () => tip.style('display', 'none'))
       .on('click', (ev) => pinClick(ev));
   }
-  // distance rings from the centre, and a scale bar
+  if (lay.outlines) zl.append('g').selectAll('path').data(feats).join('path').attr('d', path)
+    .style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-opacity', 0.4).style('stroke-width', 0.8).style('pointer-events', 'none');
+  // bus and trolleybus lines from the city timetable: main lines bold in their vehicle colour, minor lines thin and dashed
+  const TRd = dash.data('transit');
+  if (lay.transit && TRd.status === 'ok') {
+    const TC = { trol: '#d93025', bus: '#1a73e8', expressbus: '#188038' };
+    const tg = zl.append('g').attr('class', 'transit');
+    const rowsT = TRd.data.filter((o) => o.cls === 'main' || (o.cls === 'minor' && lay.transit_minor)).sort((a, b) => (a.cls === 'main') - (b.cls === 'main') || a.day_hr - b.day_hr);
+    rowsT.forEach((o) => {
+      let L = o.lines; if (typeof L === 'string') { try { L = JSON.parse(L); } catch (e) { L = []; } }
+      const main = o.cls === 'main';
+      (L || []).slice(0, 1).forEach((ln) => {
+        const dstr = 'M' + ln.map(([la, lo]) => P(lo, la).map((v) => v.toFixed(1)).join(' ')).join('L');
+        tg.append('path').attr('d', dstr).style('fill', 'none').style('stroke', main ? (TC[o.kind] || '#1a73e8') : '#5f6368')
+          .style('stroke-width', main ? 3 : 1.3).style('stroke-dasharray', main ? null : '4 3').style('opacity', main ? 0.8 : 0.55)
+          .style('stroke-linecap', 'round').style('stroke-linejoin', 'round').style('pointer-events', 'visibleStroke')
+          .attr('data-source', 'transit').attr('data-field', 'headway_min').attr('data-where', `id=${o.id}`)
+          .on('mousemove', (ev) => showTip(ev, [`${o.kind === 'trol' ? 'Trolleybus' : o.kind === 'expressbus' ? 'Express bus' : 'Bus'} ${o.name}: ${o.long}`, `${main ? 'Main line' : 'Minor line'} · every ${o.headway_min} min each way on weekdays (07–19) · ${o.km} km`]))
+          .on('mouseleave', () => tip.style('display', 'none'))
+          .on('click', (ev) => pinClick(ev));
+      });
+    });
+  }
+  const TSd = dash.data('transit_stops');
+  if (lay.stops && TSd.status === 'ok') {
+    zl.append('g').selectAll('circle').data(TSd.data.filter((s) => +s.per_hr >= 3).sort((a, b) => a.per_hr - b.per_hr)).join('circle')
+      .attr('class', 'stop').attr('cx', (s) => P(+s.lng, +s.lat)[0]).attr('cy', (s) => P(+s.lng, +s.lat)[1]).attr('r', (s) => 1.5 + Math.sqrt(+s.per_hr) * 0.7)
+      .style('fill', '#1a73e8').style('fill-opacity', 0.5).style('stroke', '#fff').style('stroke-width', 0.6)
+      .on('mousemove', (ev, s) => showTip(ev, [s.name, `${s.per_hr} buses an hour (07–19, weekdays)`, `Lines ${s.lines}`]))
+      .on('mouseleave', () => tip.style('display', 'none'));
+  }
   const [cx, cy] = P(VRk.CENTRE[1], VRk.CENTRE[0]);
-  const rings = svg.append('g').style('pointer-events', 'none');
+  const rings = zl.append('g').style('pointer-events', 'none').style('display', lay.rings ? null : 'none');
   [3, 6, 9].forEach((km) => {
     rings.append('circle').attr('cx', cx).attr('cy', cy).attr('r', km * pxPerKm).style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-opacity', 0.45).style('stroke-dasharray', '4 4');
     rings.append('text').attr('x', cx + 3).attr('y', cy - km * pxPerKm - 3).style('font-size', '10px').style('fill', 'var(--color-fg)').style('opacity', 0.7).text(km + ' km');
@@ -411,24 +1385,91 @@ dash.draw('map', (el) => {
   const sb = svg.append('g').attr('transform', `translate(12,${H - 14})`).style('pointer-events', 'none');
   sb.append('rect').attr('width', 2 * pxPerKm).attr('height', 4).style('fill', 'var(--color-fg)');
   sb.append('text').attr('x', 2 * pxPerKm + 6).attr('y', 5).style('font-size', '10px').style('fill', 'var(--color-fg)').text('2 km');
-  // labels for districts with many listings
-  svg.append('g').selectAll('text').data(feats.filter((x) => +x.properties.listings >= 25)).join('text')
+  if (lay.labels) zl.append('g').selectAll('text').data(feats.filter((x) => +x.properties.listings >= 25)).join('text')
     .attr('x', (x) => path.centroid(x)[0]).attr('y', (x) => path.centroid(x)[1]).attr('text-anchor', 'middle')
     .style('font-size', '10px').style('fill', '#222').style('pointer-events', 'none').style('paint-order', 'stroke').style('stroke', 'rgba(255,255,255,.75)').style('stroke-width', 2.5)
     .text((x) => x.properties.district);
-  if (VRk.dots && f.status === 'ok') {
-    const vs = d3.scaleDiverging([0.8, 1, 1.2], d3.interpolateRdYlGn).clamp(true);
-    svg.append('g').selectAll('circle').data(f.data.filter((r) => r.lat && r.lng)).join('circle')
+  const vs = VRk.dotColor;
+  const pillMode = VRk.dots && f.status === 'ok' && VRk.zt && VRk.zt.k >= 5;
+  VRk.baseKey += pillMode ? '|p' : '';
+  const shown = f.status === 'ok' ? f.data.filter((r) => r.lat && r.lng && VRk.mapPass(r)) : [];
+  const cFn = VRk.dotFill(shown), rFn = VRk.dotRad(shown);
+  if (VRk.dots && f.status === 'ok' && !pillMode) {
+    zl.append('g').selectAll('circle').data(shown).join('circle')
       .attr('cx', (r) => P(+r.lng, +r.lat)[0]).attr('cy', (r) => P(+r.lng, +r.lat)[1])
-      .attr('r', (r) => r.fit >= 1.2 ? 4.2 : 2.8)
-      .style('fill', (r) => vs(+r.fit)).style('stroke', '#333').style('stroke-width', 0.5).style('cursor', 'pointer')
-      .on('mousemove', (ev, r) => showTip(ev, [`${r.street || ''}, ${r.district}`, `€${VRk.fmt.eur(r.price)} + ~€${VRk.fmt.eur(r.tenant_util)} bills · ${r.area} m² · ${r.rooms || '?'} rooms · built ${r.year || '?'}`, `For you ${VRk.fmt.v(r.fit)} · market value ${VRk.fmt.v(r.value)} · ${r.km_spot} km away`, 'Click to open on Aruodas'].concat(r.flags ? ['⚠ ' + r.flags] : [])))
-      .on('mouseleave', () => tip.style('display', 'none'))
-      .on('click', (ev, r) => { if (!pinClick(ev)) VRk.open(r.url); });
+      .attr('r', rFn)
+      .attr('class', 'dot').attr('data-id', (r) => r.id).style('fill', cFn).style('stroke', '#fff').style('stroke-width', 0.9).style('cursor', 'pointer')
+      .on('mousemove', (ev, r) => showTip(ev, [`${r.street || ''}, ${r.district}`, `€${VRk.fmt.eur(r.price)} + ~€${VRk.fmt.eur(r.tenant_util)} bills · ${r.area} m² · ${r.rooms || '?'} rooms · built ${r.year || '?'}`, `For you ${VRk.fmt.v(r.fit)} · market value ${VRk.fmt.v(r.value)} · ${r.km_spot} km away`, 'Click for details'].concat(r.flags ? ['⚠ ' + r.flags] : [])))
+      .on('mouseenter', (ev, r) => VRk.hot(r.id, 'map'))
+      .on('mouseleave', () => { tip.style('display', 'none'); VRk.hot(null); })
+      .on('click', (ev, r) => { if (pinClick(ev)) return; ev.stopPropagation(); tip.style('display', 'none'); VRk.sel = r.id; dash.draw('map-pop'); VRk.markSel(); });
+    if (VRk.dotL) zl.append('g').style('pointer-events', 'none').selectAll('text').data(shown).join('text').attr('class', 'dlab')
+      .attr('x', (r) => P(+r.lng, +r.lat)[0]).attr('y', (r) => P(+r.lng, +r.lat)[1] - 6).attr('text-anchor', 'middle')
+      .style('font-size', '10px').style('font-weight', 600).style('fill', '#202124').style('paint-order', 'stroke').style('stroke', 'rgba(255,255,255,.85)').style('stroke-width', 2.5)
+      .text(VRk.dotText).style('display', (VRk.zt ? VRk.zt.k : 1) >= 2.5 || shown.length <= 150 ? null : 'none');
   }
+  // zoomed in close: one price tag per address, best listing first, "+N" for more at the same spot
+  let pills = null;
+  if (pillMode) {
+    const groups = d3.groups(shown, (r) => (+r.lat).toFixed(4) + ',' + (+r.lng).toFixed(4)).map(([, L]) => { L.sort((a, b) => b.fit - a.fit); return L; });
+    pills = svg.append('g').attr('class', 'pills');
+    groups.forEach((L) => {
+      const b = L[0], txt = (VRk.dotL ? VRk.dotText(b) : '€' + VRk.fmt.eur(b.price)) + (L.length > 1 ? ' +' + (L.length - 1) : ''), w = txt.length * 7 + 16;
+      const g = pills.append('g').attr('class', 'pill-l').attr('data-id', b.id).datum(b);
+      L.slice(1).forEach((o) => { (VRk.pillOf = VRk.pillOf || {})[o.id] = b.id; });
+      g.append('rect').attr('x', -w / 2).attr('y', -11).attr('width', w).attr('height', 22).attr('rx', 11).style('fill', cFn(b)).style('stroke', '#fff').style('stroke-width', 1.5);
+      g.append('text').attr('text-anchor', 'middle').attr('y', 4).style('font-size', '12px').style('font-weight', 600).style('fill', '#141413').text(txt);
+      g.on('mousemove', (ev) => showTip(ev, [`${b.street || ''}, ${b.district}`, `For you ${VRk.fmt.v(b.fit)} · ${b.area} m² · built ${b.year || '?'}`].concat(L.length > 1 ? [`${L.length - 1} more at this address`] : [])))
+        .on('mouseenter', () => VRk.hot(b.id, 'map'))
+        .on('mouseleave', () => { tip.style('display', 'none'); VRk.hot(null); })
+        .on('click', (ev) => { ev.stopPropagation(); tip.style('display', 'none'); VRk.sel = b.id; dash.draw('map-pop'); VRk.markSel(); });
+    });
+  }
+  const placePills = (t) => { if (pills) pills.selectAll('g.pill-l').attr('transform', (r) => { const [x, y] = t.apply(P(+r.lng, +r.lat)); return `translate(${x},${y})`; }); };
   const p = VRk.P();
   const [px, py] = P(p.pin_lng, p.pin_lat);
-  svg.append('text').attr('x', px).attr('y', py + 6).attr('text-anchor', 'middle').style('font-size', '18px').style('fill', '#1d4ed8').style('stroke', '#fff').style('stroke-width', 1).style('pointer-events', 'none').text('★');
+  if (lay.myrings) {
+    const mr = zl.append('g').style('pointer-events', 'none');
+    [1, 2, 3, 5].forEach((km) => {
+      mr.append('circle').attr('cx', px).attr('cy', py).attr('r', km * pxPerKm).style('fill', 'none').style('stroke', '#1d4ed8').style('stroke-opacity', 0.7).style('stroke-dasharray', '2 3');
+      mr.append('text').attr('x', px + 3).attr('y', py - km * pxPerKm - 3).style('font-size', '10px').style('fill', '#1d4ed8').text(km + ' km');
+    });
+  }
+  zl.append('text').attr('x', px).attr('y', py + 6).attr('text-anchor', 'middle').style('font-size', '18px').style('fill', '#1d4ed8').style('stroke', '#fff').style('stroke-width', 1).style('pointer-events', 'none').text('★');
+  // zoom and pan: dots and labels keep their screen size, the scale bar follows the zoom
+  zl.selectAll('circle.dot, circle.stop').each(function () { this.dataset.r = this.getAttribute('r'); });
+  zl.selectAll('text').each(function () { this.dataset.fs = parseFloat(this.style.fontSize) || 10; });
+  // what the map shows right now, so the list beside it can follow
+  const viewOf = (t) => { const tt = t || d3.zoomIdentity; const a = tt.invert([0, 0]), b = tt.invert([W, H]); const [l0, t0] = inv(a[0], a[1]), [l1, b1] = inv(b[0], b[1]);
+    return (r) => +r.lng >= l0 && +r.lng <= l1 && +r.lat <= t0 && +r.lat >= b1; };
+  VRk.viewFn = viewOf(VRk.zt);
+  clearTimeout(VRk.mlT); VRk.mlT = setTimeout(() => { dash.draw('map-list'); dash.draw('map-list-count'); }, 0);
+  const onZoom = (t) => {
+    VRk.zt = t; zl.attr('transform', t); const k = t.k; placePills(t); VRk.viewFn = viewOf(t);
+    zl.selectAll('text.dlab').style('display', k >= 2.5 || shown.length <= 150 ? null : 'none');
+    zl.selectAll('circle.dot, circle.stop').attr('r', function () { return +this.dataset.r / Math.sqrt(k); });
+    zl.selectAll('text').style('font-size', function () { return (+this.dataset.fs / k) + 'px'; });
+    const bar = k > 5 ? 0.5 : k > 2.5 ? 1 : 2;
+    sb.select('rect').attr('width', bar * pxPerKm * k);
+    sb.select('text').attr('x', bar * pxPerKm * k + 6).text(bar + ' km');
+  };
+  if (typeof d3.zoom !== 'function') return;
+  const zoom = d3.zoom().scaleExtent([0.6, 120]).translateExtent([[-W, -H], [2 * W, 2 * H]])
+    .filter((ev) => (ev.type === 'wheel' ? true : !ev.button))
+    .on('zoom', (ev) => { tip.style('display', 'none'); onZoom(ev.transform); })
+    .on('end', (ev) => {
+      if (VRk.saveView) VRk.saveView();
+      clearTimeout(VRk.mlT); VRk.mlT = setTimeout(() => { dash.draw('map-list'); dash.draw('map-list-count'); }, 120);
+      clearTimeout(VRk.zto);
+      VRk.zto = setTimeout(() => { const nk = base + baseSet(ev.transform).map((r) => r.url).join() + (VRk.dots && ev.transform.k >= 5 ? '|p' : ''); if (nk !== VRk.baseKey) dash.draw('map'); }, 250);
+    });
+  if (onBase) svg.append('text').attr('x', W - 6).attr('y', H - 6).attr('text-anchor', 'end').style('font-size', '10px').style('fill', '#222')
+    .style('paint-order', 'stroke').style('stroke', 'rgba(255,255,255,.8)').style('stroke-width', 3).style('pointer-events', 'none')
+    .text(base === 'sat' ? 'Imagery © Esri, Maxar, Earthstar Geographics' : 'Map © LR aplinkos ministerija, geoportal.lt');
+  svg.call(zoom).on('dblclick.zoom', null);
+  if (VRk.zt) svg.call(zoom.transform, VRk.zt);
+  VRk.zoomBy = (f) => svg.transition().duration(250).call(zoom.scaleBy, f);
+  VRk.zoomReset = () => svg.transition().duration(250).call(zoom.transform, d3.zoomIdentity);
 });
 
 const cell = (tr, text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text == null ? '' : text; tr.appendChild(td); return td; };
@@ -438,36 +1479,190 @@ dash.draw('best', (tb) => {
   tb.replaceChildren();
   if (f.status === 'error') { const tr = document.createElement('tr'); cell(tr, 'Listings failed to load.'); tb.appendChild(tr); return; }
   if (f.status !== 'ok') return;
+  VRk.sorted(f.data).slice(0, 10).forEach((r) => tb.appendChild(VRk.makeRow(r)));
+});
+
+VRk.sorted = (data) => {
   const { key, dir } = VRk.sort;
-  const rows = f.data.slice().sort((a, b) => {
+  return data.slice().sort((a, b) => {
     const x = a[key], y = b[key];
     if (typeof x === 'string' || typeof y === 'string') return dir * String(x || '').localeCompare(String(y || ''), 'lt');
     return dir * ((+x || 0) - (+y || 0));
-  }).slice(0, 80);
-  rows.forEach((r) => {
+  });
+};
+VRk.PAGE = 25;
+VRk.allRows = (data) => data.filter((r) => (!VRk.topOnly || r.fit >= 1.1) && (!VRk.q || `${r.street || ''} ${r.district || ''}`.toLowerCase().includes(VRk.q)));
+// data tab: which table has which column, and one listing's value in each
+VRk.RAWMAP = { id: 'id', lat: 'lat', lng: 'lng', d: 'district', s: 'street', rooms: 'rooms', area: 'area', fl: 'floor', fls: 'floors', year: 'year', reno: 'reno', heat: 'heat', price: 'price', dep: 'deposit', pet: 'pet', term: 'min_term', bt: 'build', pj: 'project', age: 'age_days', fb: 'feature flags', uw: 'bills', uc: 'bills', ui: 'bills', kw: 'keywords', det: 'det' };
+VRk.FLAGS = ['furnished', 'dishwasher', 'aircon', 'balcony', 'parking', 'high_ceilings', 'lift'];
+VRk.AR = { street: 'address', district: 'address', price: 'price', ppm2: 'price per m²', rooms: 'rooms', area: 'area', floor: 'floor', floors: 'floor', url: 'link' };
+dash.draw('prov-matrix', (el) => {
+  const S = dash.data('snapshot'), L = dash.data('listings'), F = dash.data('fit');
+  if (S.status !== 'ok' || L.status !== 'ok' || F.status !== 'ok' || !S.data.length || !L.data.length) { el.textContent = '—'; return; }
+  const rawK = Object.keys(S.data[0]), lisK = Object.keys(L.data[0]), fitK = F.data.length ? Object.keys(F.data[0]) : [];
+  const concepts = [];
+  lisK.forEach((c) => { const k = VRk.FLAGS.includes(c) ? 'feature flags' : c; if (!concepts.includes(k)) concepts.push(k); });
+  ['keywords', 'det'].concat(fitK).forEach((k) => { if (!concepts.includes(k)) concepts.push(k); });
+  const nameIn = (st, k) => {
+    if (st === 0) return VRk.AR[k] || null;
+    if (st === 1) { const ns = rawK.filter((r) => VRk.RAWMAP[r] === k); return ns.length ? ns.join(' ') : null; }
+    if (st === 2) return k === 'feature flags' ? VRk.FLAGS.filter((x) => lisK.includes(x)).length + ' flags' : (lisK.includes(k) ? k : null);
+    return fitK.includes(k) ? k : null;
+  };
+  const id = (VRk.provIds()[0]) || String(L.data[0].id);
+  const raw = S.data.find((r) => String(r.id) === id), lis = L.data.find((r) => String(r.id) === id), fit = F.data.find((r) => String(r.id) === id);
+  const valIn = (st, k) => {
+    if (st === 0) return '';
+    if (st === 1) { if (!raw) return ''; const ns = rawK.filter((r) => VRk.RAWMAP[r] === k); return ns.map((n) => raw[n]).join(' · '); }
+    const row = st === 2 ? lis : fit; if (!row) return '';
+    if (k === 'feature flags') return VRk.FLAGS.filter((x) => row[x]).join(', ') || (st === 2 ? 'none' : '');
+    const v = row[k]; return v == null ? (k in row ? 'null' : '') : (typeof v === 'object' ? JSON.stringify(v) : String(v));
+  };
+  const stages = ['0 · Aruodas page', '1 · Scrape, as saved', '2 · Scored listings', '3 · Your for-you list'];
+  const mk = (withVals) => {
+    const t = document.createElement('table'); t.className = 'mx';
+    const hr = document.createElement('tr'); const h0 = document.createElement('th'); h0.textContent = withVals ? `Listing ${id}` : ''; hr.appendChild(h0);
+    concepts.forEach((k) => { const th = document.createElement('th'); th.className = 'v'; const s = document.createElement('span'); s.textContent = k; th.appendChild(s); hr.appendChild(th); });
+    const th_ = document.createElement('thead'); th_.appendChild(hr); t.appendChild(th_);
+    const tb = document.createElement('tbody');
+    stages.forEach((sname, st) => {
+      const tr = document.createElement('tr'); const th = document.createElement('th'); th.textContent = sname; th.style.whiteSpace = 'nowrap'; tr.appendChild(th);
+      concepts.forEach((k) => {
+        const td = document.createElement('td'); const n = nameIn(st, k);
+        if (!n) { td.className = 'no'; td.textContent = '—'; }
+        else if (withVals) { td.textContent = st === 0 ? '(not kept)' : valIn(st, k); td.style.whiteSpace = 'nowrap'; td.style.fontSize = '11px'; }
+        else if (n === k) { td.className = 'ok'; td.textContent = '✓'; }
+        else { td.className = 'ren'; td.textContent = n; }
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); return t;
+  };
+  el.replaceChildren(mk(false));
+  const p = document.createElement('p'); p.className = 'sub'; p.style.marginTop = '14px'; p.textContent = 'One listing, every field at each step:';
+  el.append(p, mk(true));
+});
+dash.draw('all', (tb) => {
+  const f = dash.data('fit');
+  tb.replaceChildren();
+  if (f.status === 'error') { const tr = document.createElement('tr'); cell(tr, 'Listings failed to load.'); tb.appendChild(tr); return; }
+  if (f.status !== 'ok') return;
+  const rows = VRk.allRows(f.data);
+  const pages = Math.max(1, Math.ceil(rows.length / VRk.PAGE));
+  VRk.page = Math.min(VRk.page || 0, pages - 1);
+  if (!rows.length) { const tr = document.createElement('tr'); cell(tr, 'No listings match.'); tb.appendChild(tr); return; }
+  VRk.sorted(rows).slice(VRk.page * VRk.PAGE, (VRk.page + 1) * VRk.PAGE).forEach((r) => tb.appendChild(VRk.makeRow(r)));
+});
+dash.draw('pager', (el) => {
+  const f = dash.data('fit');
+  el.replaceChildren();
+  if (f.status !== 'ok') return;
+  const n = VRk.allRows(f.data).length, pages = Math.max(1, Math.ceil(n / VRk.PAGE)), p = Math.min(VRk.page || 0, pages - 1);
+  const go = (q) => { VRk.page = q; dash.draw('all'); dash.draw('pager'); document.getElementById('all-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const btn = (label, q, dis) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dash-button'; b.textContent = label; b.disabled = dis; b.onclick = () => go(q); return b; };
+  const info = document.createElement('span');
+  info.textContent = n ? `${p * VRk.PAGE + 1}–${Math.min(n, (p + 1) * VRk.PAGE)} of ${d3.format(',')(n)} · page ${p + 1} of ${pages}` : 'No listings match your filters.';
+  el.append(btn('First', 0, p === 0), btn('Previous', p - 1, p === 0), info, btn('Next', p + 1, p >= pages - 1), btn('Last', pages - 1, p >= pages - 1));
+});
+
+dash.draw('map-pop', (el) => {
+  const f = dash.data('fit');
+  const r = f.status === 'ok' && VRk.sel != null ? f.data.find((x) => x.id === VRk.sel) : null;
+  el.replaceChildren(); el.hidden = !r;
+  if (!r) return;
+  const div = (cls, text) => { const d = document.createElement('div'); if (cls) d.className = cls; if (text != null) d.textContent = text; return d; };
+  const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.setAttribute('aria-label', 'Close'); x.textContent = '×';
+  x.onclick = () => { VRk.sel = null; dash.draw('map-pop'); VRk.markSel(); };
+  const sc = div('score');
+  [['For you', r.fit, r.fit >= 1.08 ? 'good' : r.fit < 0.95 ? 'bad' : ''], ['Market value', r.value, 'muted'], ['Rank', '#' + r.fit_rank, '']].forEach(([l, v, c]) => {
+    const s = div(); const b = document.createElement('b'); b.textContent = typeof v === 'number' ? VRk.fmt.v(v) : v; if (c) b.className = c; s.append(b, div('muted', l)); sc.appendChild(s);
+  });
+  const acts = div('actions');
+  const u = VRk.safeUrl(r.url);
+  if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'dash-button'; a.textContent = 'Open on Aruodas ↗'; acts.appendChild(a); }
+  el.append(x, div('h', `${r.street || 'Listing'}, ${r.district}`),
+    div('', `€${VRk.fmt.eur(r.price)} rent + ~€${VRk.fmt.eur(r.tenant_util)} bills · market worth €${VRk.fmt.eur(r.worth)} · worth to you €${VRk.fmt.eur(r.worth_you)}`),
+    div('muted', `${r.area} m² · ${r.rooms || '?'} rooms · floor ${r.floor || '?'}/${r.floors || '?'} · built ${r.year || '?'} · ${VRk.fmt.km(r.km_spot)} km from ★`),
+    sc, div('muted', r.drivers || ''));
+  if (r.taste) el.appendChild(div('', `Your taste: ${r.taste}`));
+  if (r.is_new) el.appendChild(div('good', `🆕 New: first seen ${r.first_seen}, after the 10 Dec scan`));
+  if (r.checked) el.appendChild(div('', `✓ Checked on its page · cozy ${'★'.repeat(r.cozy || 0)}${'☆'.repeat(5 - (r.cozy || 0))} · ${r.photo_note || ''} · washer ${r.washer}${r.high_ceilings ? ' · high ceilings' : ''} · bills: ${r.bills_src}`));
+  // nearest stop served by a main line (every 20 min or better), from the city timetable
+  const TS = dash.data('transit_stops');
+  if (TS.status === 'ok' && r.lat && r.lng) {
+    let best = null, bd = 1e9;
+    TS.data.forEach((s) => { if (!s.main_lines) return; const d = VRk.kmBetween(+r.lat, +r.lng, +s.lat, +s.lng); if (d < bd) { bd = d; best = s; } });
+    if (best) el.appendChild(div('', `🚌 Nearest main-line stop ${Math.round(bd * 100) * 10} m · ${best.name} · lines ${best.main_lines} · ${best.per_hr} buses an hour`));
+  }
+  if (r.flags) el.appendChild(div('warn', '⚠ ' + r.flags));
+  el.appendChild(acts);
+});
+
+const provTable = (el, rows, cols) => {
+  el.replaceChildren();
+  if (!rows.length) { el.textContent = '—'; return; }
+  const t = document.createElement('table'); t.className = 'provtbl';
+  const hr = document.createElement('tr'); cols.forEach((c) => { const th = document.createElement('th'); th.textContent = c; hr.appendChild(th); });
+  const th = document.createElement('thead'); th.appendChild(hr); t.appendChild(th);
+  const tb = document.createElement('tbody');
+  rows.forEach((r) => { const tr = document.createElement('tr'); cols.forEach((c) => { const v = r[c]; cell(tr, v === null ? 'null' : v === undefined ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v)); }); tb.appendChild(tr); });
+  t.appendChild(tb); el.appendChild(t);
+};
+VRk.provIds = () => {
+  const L = dash.data('listings');
+  if (L.status !== 'ok') return [];
+  const top = L.data.filter((r) => !r.room_risk && !r.flags && (r.area || 0) >= 25).sort((a, b) => b.value - a.value);
+  if (!top.length) return [];
+  const pick = [top[0], top[Math.floor(top.length * 0.25)], top[Math.floor(top.length * 0.5)], top[Math.floor(top.length * 0.75)], top[top.length - 1]];
+  return pick.filter(Boolean).map((r) => String(r.id));
+};
+dash.draw('prov-raw', (el) => {
+  const S = dash.data('snapshot'), ids = VRk.provIds();
+  if (S.status !== 'ok' || !ids.length) { el.textContent = S.status === 'error' ? 'Failed to load.' : '—'; return; }
+  const rows = ids.map((id) => S.data.find((r) => String(r.id) === id)).filter(Boolean);
+  provTable(el, rows, Object.keys(S.data[0]));
+});
+dash.draw('prov-scored', (el) => {
+  const L = dash.data('listings'), ids = VRk.provIds();
+  if (L.status !== 'ok' || !ids.length) { el.textContent = L.status === 'error' ? 'Failed to load.' : '—'; return; }
+  const rows = ids.map((id) => L.data.find((r) => String(r.id) === id)).filter(Boolean);
+  provTable(el, rows, Object.keys(L.data[0]));
+});
+dash.draw('prov-fit', (el) => {
+  const F = dash.data('fit'), ids = VRk.provIds();
+  if (F.status !== 'ok' || !ids.length) { el.textContent = F.status === 'error' ? 'Failed to load.' : '—'; return; }
+  const rows = ids.map((id) => F.data.find((r) => String(r.id) === id)).filter(Boolean);
+  if (!rows.length) { el.textContent = 'None of these five pass your current filters.'; return; }
+  provTable(el, rows, Object.keys(F.data[0]));
+});
+
+VRk.makeRow = (r) => {
     const tr = document.createElement('tr'); tr.setAttribute('data-key', encodeURIComponent(r.id)); tr.className = 'clickrow';
     tr.onclick = (ev) => { if (ev.target.closest('a')) return; VRk.open(r.url); };
     cell(tr, r.fit_rank, 'num');
-    cell(tr, VRk.fmt.v(r.fit), 'num ' + (r.fit >= 1.15 ? 'good' : r.fit < 0.9 ? 'bad' : ''));
+    cell(tr, VRk.fmt.v(r.fit), 'num ' + (r.fit >= 1.08 ? 'good' : r.fit < 0.95 ? 'bad' : ''));
     const v = cell(tr, VRk.fmt.v(r.value), 'num muted');
     if (r.value_lo != null) v.title = `If bills turn out included: up to ${VRk.fmt.v(r.value_hi)}; if extra: ${VRk.fmt.v(r.value_lo)}`;
     const st = document.createElement('td'); const u = VRk.safeUrl(r.url);
-    if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = (r.street || 'Listing') + ' ↗'; st.appendChild(a); } else st.textContent = r.street || '';
+    if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = (r.is_new ? '🆕 ' : '') + (r.street || 'Listing') + ' ↗'; st.appendChild(a); } else st.textContent = r.street || '';
     tr.appendChild(st);
     cell(tr, r.district); cell(tr, VRk.fmt.km(r.km_spot), 'num');
     cell(tr, VRk.fmt.eur(r.price), 'num'); cell(tr, VRk.fmt.eur(r.tenant_util), 'num');
-    cell(tr, VRk.fmt.eur(r.expected), 'num'); cell(tr, r.area, 'num'); cell(tr, r.rooms, 'num');
+    const mw = cell(tr, VRk.fmt.eur(r.worth), 'num'); mw.title = `Price model alone: €${VRk.fmt.eur(r.expected)}. Realistic worth trusts part of that gap.`;
+    cell(tr, VRk.fmt.eur(r.worth_you), 'num');
+    cell(tr, (r.gap_you > 0 ? '+' : r.gap_you < 0 ? '−' : '') + VRk.fmt.eur(Math.abs(r.gap_you)), 'num ' + (r.gap_you > 0 ? 'good' : r.gap_you < 0 ? 'bad' : ''));
+    cell(tr, r.area, 'num'); cell(tr, r.rooms, 'num');
     cell(tr, r.floor ? `${r.floor}/${r.floors || '?'}` : '', 'num'); cell(tr, r.year, 'num');
     cell(tr, r.drivers, 'wrap muted');
     cell(tr, r.flags, 'wrap warn');
-    tb.appendChild(tr);
-  });
-});
+    return tr;
+};
 
 dash.draw('best-count', (el) => {
   const f = dash.data('fit');
   if (f.status !== 'ok') { el.textContent = ''; return; }
-  el.textContent = `${f.data.length} listings match your filters; showing ${Math.min(f.data.length, 80)}. Click a column heading to sort.`;
+  el.textContent = `Top ${Math.min(f.data.length, 10)} of ${d3.format(',')(f.data.length)} listings that match your filters.`;
 });
 
 dash.draw('districts', (tb) => {
@@ -485,7 +1680,9 @@ dash.draw('districts', (tb) => {
   });
 });
 
-const hbars = (el, rows, label, value, fmtV, ref, aria) => {
+const hbars = (el, rows, label, value, fmtV, ref, aria, mark) => {
+  const enc = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+  const tag = (sel, r) => { if (!mark) return sel; if (mark.tip && sel.node().tagName === 'rect') sel.append('title').text(mark.tip(r)); return sel.attr('data-source', mark.src).attr('data-field', mark.field).attr('data-where', `${mark.key}=${enc(r[mark.key])}`); };
   el.replaceChildren();
   const W = el.clientWidth || 400, bh = 18, H = rows.length * (bh + 5) + 24;
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('height', H).attr('role', 'img').attr('aria-label', aria);
@@ -497,9 +1694,9 @@ const hbars = (el, rows, label, value, fmtV, ref, aria) => {
   rows.forEach((r, i) => {
     const y = i * (bh + 5), v = value(r);
     g.append('text').attr('x', lw - 6).attr('y', y + bh / 2 + 4).attr('text-anchor', 'end').text(label(r));
-    g.append('rect').attr('x', Math.min(x(ref), x(v))).attr('y', y).attr('height', bh).attr('width', Math.max(1, Math.abs(x(v) - x(ref))))
+    tag(g.append('rect'), r).style('cursor', mark ? 'pointer' : null).attr('x', Math.min(x(ref), x(v))).attr('y', y).attr('height', bh).attr('width', Math.max(1, Math.abs(x(v) - x(ref))))
       .style('fill', v >= ref ? 'var(--color-ok)' : 'var(--color-bad)').style('opacity', 0.75);
-    g.append('text').attr('x', v >= ref ? x(v) + 4 : x(ref) + 4).attr('y', y + bh / 2 + 4).text(fmtV(r));
+    tag(g.append('text'), r).attr('x', v >= ref ? x(v) + 4 : x(ref) + 4).attr('y', y + bh / 2 + 4).text(fmtV(r));
   });
   g.append('line').attr('x1', x(ref)).attr('x2', x(ref)).attr('y1', -4).attr('y2', H - 20).style('stroke', 'var(--cds-chart-reference)');
 };
@@ -507,14 +1704,145 @@ const hbars = (el, rows, label, value, fmtV, ref, aria) => {
 dash.draw('bands', (el) => {
   const b = dash.data('bands');
   if (b.status !== 'ok' || !b.data || !b.data.length) { el.textContent = b.status === 'error' ? 'Failed to load.' : '—'; return; }
-  hbars(el, b.data, (r) => `€${r.band} (${r.listings})`, (r) => +r.median_value, (r) => VRk.fmt.v(r.median_value), 1, 'Median value score by rent band');
+  hbars(el, b.data, (r) => `€${r.band} (${r.listings})`, (r) => +r.median_value, (r) => VRk.fmt.v(r.median_value), 1, 'Median value score by rent band', { src: 'bands', field: 'median_value', key: 'band', tip: (r) => `€${r.band}: median value ${VRk.fmt.v(r.median_value)} over ${r.listings} listings\n= median of (expected + bills) ÷ (asking + bills)` });
+});
+
+dash.draw('worth-chart', (el) => {
+  const f = dash.data('fit');
+  if (f.status !== 'ok' || !f.data.length) { el.textContent = f.status === 'error' ? 'Failed to load.' : '—'; return; }
+  el.replaceChildren();
+  const rows = f.data.slice().sort((a, b) => b.fit - a.fit).slice(0, 10);
+  const W = el.clientWidth || 600, rh = 30, m = { l: Math.min(190, W * 0.34), r: 70, t: 24 }, H = m.t + rows.length * rh + 26;
+  const lo = d3.min(rows, (r) => Math.min(r.price, r.worth_you, r.worth)), hi = d3.max(rows, (r) => Math.max(r.price, r.worth_you, r.worth));
+  const x = d3.scaleLinear([Math.max(0, lo - 60), hi + 40], [m.l, W - m.r]).nice();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('height', H).attr('role', 'img').attr('aria-label', 'Asking rent against market worth and worth to you, top 10');
+  svg.append('g').attr('transform', `translate(0,${H - 22})`).call(d3.axisBottom(x).ticks(6).tickFormat((v) => '€' + d3.format(',')(v))).call((g) => g.select('.domain').remove());
+  const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  const enc = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+  const mk = (sel, r, field) => sel.attr('data-source', 'fit').attr('data-field', field).attr('data-where', `id=${enc(r.id)}`).style('cursor', 'pointer');
+  rows.forEach((r, i) => {
+    const y = m.t + i * rh + rh / 2;
+    svg.append('text').attr('x', m.l - 8).attr('y', y + 4).attr('text-anchor', 'end').text(`#${r.fit_rank} ${(r.street || '').slice(0, 22)}`);
+    svg.append('line').attr('x1', x(Math.min(r.price, r.worth_you))).attr('x2', x(Math.max(r.price, r.worth_you))).attr('y1', y).attr('y2', y)
+      .style('stroke', r.worth_you >= r.price ? 'var(--color-ok)' : 'var(--color-bad)').style('stroke-width', 6).style('opacity', 0.35);
+    const hov = (ev) => { const [mx, my] = d3.pointer(ev, el); tip.style('display', null).selectAll('*').remove();
+      tip.append('div').text(`${r.street || ''}, ${r.district}`);
+      tip.append('div').attr('class', 't2').text(`Asks €${VRk.fmt.eur(r.price)} · market worth €${VRk.fmt.eur(r.worth)} (model alone €${VRk.fmt.eur(r.expected)}) · worth to you €${VRk.fmt.eur(r.worth_you)}`);
+      tip.append('div').attr('class', 't2').text(`${r.gap_you >= 0 ? 'Under' : 'Over'} its worth to you by €${VRk.fmt.eur(Math.abs(r.gap_you))} a month`);
+      tip.style('left', Math.min(mx + 12, W - 250) + 'px').style('top', (my + 12) + 'px'); };
+    const out = () => tip.style('display', 'none');
+    mk(svg.append('path').attr('d', d3.symbol(d3.symbolDiamond, 70)()).attr('transform', `translate(${x(r.worth)},${y})`).style('fill', '#9aa0a6'), r, 'worth').on('mousemove', hov).on('mouseleave', out);
+    mk(svg.append('rect').attr('x', x(r.worth_you) - 5).attr('y', y - 5).attr('width', 10).attr('height', 10).style('fill', '#1a73e8'), r, 'worth_you').on('mousemove', hov).on('mouseleave', out);
+    mk(svg.append('circle').attr('cx', x(r.price)).attr('cy', y).attr('r', 6).style('fill', '#202124'), r, 'price').on('mousemove', hov).on('mouseleave', out);
+    mk(svg.append('text').attr('x', W - m.r + 6).attr('y', y + 4).style('font-weight', 600).style('fill', r.gap_you >= 0 ? 'var(--color-ok)' : 'var(--color-bad)')
+      .text(`${r.gap_you >= 0 ? '+' : '−'}€${VRk.fmt.eur(Math.abs(r.gap_you))}`), r, 'gap_you');
+  });
+});
+
+VRk.PARTC = { 'Base rent for its size': '#9aa0a6', Rooms: '#8e7cc3', Location: '#1a73e8', Building: '#e37400', Extras: '#12b5cb', Bills: '#c5c9ce', 'Realism discount': '#5f6368', 'Your adjustments': '#d93025', 'Distance cost': '#a50e0e' };
+dash.draw('parts', (el) => {
+  const d = dash.data('fit_parts');
+  if (d.status !== 'ok' || !d.data || !d.data.length) { el.textContent = d.status === 'error' ? 'Failed to load.' : '—'; return; }
+  el.replaceChildren();
+  const ids = [...new Set(d.data.map((r) => r.id))];
+  const W = el.clientWidth || 600, H = 340, m = { t: 18, r: 10, b: 58, l: 40 };
+  const tops = ids.map((id) => d3.sum(d.data.filter((r) => r.id === id && r.score > 0), (r) => r.score));
+  const y = d3.scaleLinear([0, Math.max(1.6, d3.max(tops))], [H - m.b, m.t]).nice();
+  const x = d3.scaleBand(ids, [m.l, W - m.r]).padding(0.28);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('height', H).attr('role', 'img').attr('aria-label', 'For you score of each top-10 listing, split into parts');
+  const defs = svg.append('defs');
+  const enc = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.1f'))).call((g) => g.select('.domain').remove());
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(1)).attr('y2', y(1)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+  svg.append('text').attr('x', W - m.r).attr('y', y(1) - 4).attr('text-anchor', 'end').text('1.00 fair');
+  const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  ids.forEach((id) => {
+    const rows = d.data.filter((r) => r.id === id);
+    let top = 0;
+    const seg = (r, y0, y1, neg) => {
+      const col = VRk.PARTC[r.part] || '#999', hid = 'vrhatch' + Object.keys(VRk.PARTC).indexOf(r.part);
+      if (neg && !defs.select('#' + hid).size()) {
+        const pt = defs.append('pattern').attr('id', hid).attr('width', 6).attr('height', 6).attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)');
+        pt.append('rect').attr('width', 6).attr('height', 6).style('fill', '#fff'); pt.append('rect').attr('width', 3).attr('height', 6).style('fill', col);
+      }
+      svg.append('rect').attr('x', x(id)).attr('width', x.bandwidth()).attr('y', y(Math.max(y0, y1))).attr('height', Math.max(0.5, Math.abs(y(y0) - y(y1))))
+        .style('fill', neg ? `url(#${hid})` : col).style('stroke', '#fff').style('stroke-width', 0.6).style('cursor', 'pointer')
+        .attr('data-source', 'fit_parts').attr('data-field', 'score').attr('data-where', `id=${enc(r.id)}&part=${enc(r.part)}`)
+        .on('mousemove', (ev) => { const [mx, my] = d3.pointer(ev, el); tip.style('display', null).selectAll('*').remove();
+          tip.append('div').text(`#${r.fit_rank} ${r.street || ''}: ${r.part}`);
+          tip.append('div').attr('class', 't2').text(`${r.eur >= 0 ? '+' : '−'}€${VRk.fmt.eur(Math.abs(r.eur))} a month → ${r.score >= 0 ? '+' : ''}${VRk.fmt.v(r.score)} of the score`);
+          tip.style('left', Math.min(mx + 12, W - 240) + 'px').style('top', (my + 12) + 'px'); })
+        .on('mouseleave', () => tip.style('display', 'none'));
+    };
+    rows.filter((r) => r.score > 0).forEach((r) => { seg(r, top, top + r.score, false); top += r.score; });
+    rows.filter((r) => r.score < 0).forEach((r) => { seg(r, top, top + r.score, true); top += r.score; });
+    const f = rows[0].fit;
+    svg.append('line').attr('x1', x(id) - 3).attr('x2', x(id) + x.bandwidth() + 3).attr('y1', y(f)).attr('y2', y(f)).style('stroke', '#202124').style('stroke-width', 2);
+    svg.append('text').attr('x', x(id) + x.bandwidth() / 2).attr('y', y(Math.max(f, top, d3.sum(rows.filter((r) => r.score > 0), (r) => r.score))) - 4).attr('text-anchor', 'middle').style('font-weight', 600).style('fill', 'var(--color-fg)').text(VRk.fmt.v(f));
+    svg.append('text').attr('x', x(id) + x.bandwidth() / 2).attr('y', H - m.b + 14).attr('text-anchor', 'middle').text('#' + rows[0].fit_rank);
+    svg.append('text').attr('x', x(id) + x.bandwidth() / 2).attr('y', H - m.b + 28).attr('text-anchor', 'middle').style('font-size', '10px').text((rows[0].street || '').slice(0, Math.max(4, Math.floor(x.bandwidth() / 6))));
+  });
+  const lg = d3.select(el).append('div').attr('class', 'legend');
+  Object.entries(VRk.PARTC).forEach(([k, c], i) => { const s = lg.append('span'); s.append('span').attr('class', 'sw').style('border-radius', '2px').style('background', i >= 6 ? `repeating-linear-gradient(45deg, ${c} 0 3px, #fff 3px 6px)` : c); s.append('span').text(k); });
 });
 
 dash.draw('effects', (el) => {
-  const m = dash.data('model');
+  const m = dash.data('effects');
   if (m.status !== 'ok' || !m.data || !m.data.length) { el.textContent = m.status === 'error' ? 'Failed to load.' : '—'; return; }
   const nice = (f) => ({ km_0_3: 'per km, 0–3 km out', km_3_7: 'per km, 3–7 km out', km_7plus: 'per km, beyond 7 km' })[f] || f.replace('era:', 'built ').replace('heat:', 'heating: ').replace(/_/g, ' ');
-  const rows = m.data.filter((r) => r.feature !== 'log_area').sort((a, b) => b.effect_pct - a.effect_pct);
-  hbars(el, rows, (r) => nice(r.feature), (r) => +r.effect_pct, (r) => (r.effect_pct > 0 ? '+' : '') + r.effect_pct + '%', 0, 'Effect of each feature on expected rent');
+  VRk.nice = nice;
+  const eur = VRk.effMode === 'eur';
+  const fld = eur ? 'effect_eur' : 'effect_pct';
+  const sg = (v) => (v > 0 ? '+' : v < 0 ? '−' : '');
+  const show = (v, isEur) => isEur ? `${sg(v)}€${VRk.fmt.eur(Math.abs(v))}` : `${sg(v)}${Math.abs(v)}%`;
+  const rows = m.data.filter((r) => r.feature !== 'log_area').sort((a, b) => b[fld] - a[fld]);
+  const typical = rows.length ? rows[0].typical_rent : 0;
+  hbars(el, rows, (r) => nice(r.feature) + (r.your_pct != null ? ' ✎' : ''), (r) => +r[fld],
+    (r) => show(r[fld], eur) + (r.your_pct != null ? ` · yours ${show(eur ? r.your_eur : r.your_pct, eur)}` : ''), 0,
+    eur ? `Effect of each feature in euros a month on a typical €${typical} flat` : 'Effect of each feature on expected rent',
+    { src: 'effects', field: fld, key: 'feature', tip: (r) => `${nice(r.feature)}: ${r.effect_pct > 0 ? '+' : ''}${r.effect_pct}% ${r.compared_with}\n= (e^${r.coef} − 1) × 100\n≈ ${show(r.effect_eur, true)} a month on a typical €${typical} flat\n${r.listings_with} listings in the fit have it` + (r.your_pct != null ? `\nYou set it to ${show(r.your_pct, false)}` : '') });
+  if (eur) { const n = document.createElement('p'); n.className = 'sub'; n.style.margin = '6px 0 0'; n.textContent = `€ = the % applied to the typical (median) market rent, €${typical} a month. ✎ = you set your own worth.`; el.appendChild(n); }
+});
+
+dash.draw('worth-edit', (el) => {
+  const m = dash.data('effects');
+  el.replaceChildren();
+  if (m.status !== 'ok' || !m.data) return;
+  const nice = VRk.nice || ((f) => f);
+  const t = document.createElement('table'); t.className = 'provtbl';
+  const hr = document.createElement('tr'); ['Feature', 'Market', 'Drag to set what it is worth to you', 'Yours', ''].forEach((h) => { const th = document.createElement('th'); th.textContent = h; hr.appendChild(th); });
+  const th = document.createElement('thead'); th.appendChild(hr); t.appendChild(th);
+  const tb = document.createElement('tbody');
+  const typical = m.data.length ? m.data[0].typical_rent : 0;
+  const lbl = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}% · ${v >= 0 ? '+' : '−'}€${VRk.fmt.eur(Math.abs(typical * v / 100))}/mo`;
+  const save = (feature, v) => {
+    const p = dash.params() || {}; let w = p.worth || {}; if (typeof w === 'string') { try { w = JSON.parse(w); } catch (e) { w = {}; } }
+    w = Object.assign({}, w); if (v == null) delete w[feature]; else w[feature] = Math.max(-90, Math.min(200, v));
+    dash.setParams({ worth: w });
+  };
+  m.data.slice().sort((a, b) => b.effect_pct - a.effect_pct).forEach((r) => {
+    const tr = document.createElement('tr');
+    cell(tr, nice(r.feature) + (r.your_pct != null ? ' ✎' : ''));
+    cell(tr, `${r.effect_pct > 0 ? '+' : ''}${r.effect_pct}% · €${VRk.fmt.eur(r.effect_eur)}`, 'num muted');
+    const td = document.createElement('td'); td.style.minWidth = '220px';
+    const knob = document.createElement('input'); knob.type = 'range';
+    const lo = Math.min(-50, Math.floor(r.effect_pct) - 10), hi = Math.max(60, Math.ceil(r.effect_pct) + 20);
+    knob.min = String(lo); knob.max = String(hi); knob.step = '1'; knob.style.width = '100%'; knob.style.accentColor = '#1a73e8';
+    const cur = r.your_pct == null ? r.effect_pct : r.your_pct;
+    knob.value = String(Math.round(cur)); knob.setAttribute('aria-label', `What ${nice(r.feature)} is worth to you, %`);
+    const mk = document.createElement('div'); mk.style.cssText = 'position:relative;height:6px;margin-top:-4px';
+    const tick = document.createElement('span'); tick.title = 'Market worth'; tick.style.cssText = `position:absolute;top:0;width:2px;height:6px;background:var(--color-fg-muted);left:${((r.effect_pct - lo) / (hi - lo)) * 100}%`; mk.appendChild(tick);
+    td.append(knob, mk); tr.appendChild(td);
+    const out = document.createElement('input'); out.readOnly = true; out.tabIndex = -1; out.className = 'wv'; out.value = lbl(Math.round(cur));
+    out.style.cssText = 'border:0;background:transparent;font:inherit;width:12em;color:' + (r.your_pct != null ? '#1a73e8' : 'var(--color-fg-muted)');
+    const tdo = document.createElement('td'); tdo.appendChild(out); tr.appendChild(tdo);
+    knob.oninput = () => { out.value = lbl(+knob.value); out.style.color = '#1a73e8'; };
+    knob.onchange = () => save(r.feature, +knob.value);
+    const tdr = document.createElement('td');
+    if (r.your_pct != null) { const b = document.createElement('button'); b.type = 'button'; b.className = 'dash-button'; b.textContent = 'Market'; b.title = 'Back to the market worth'; b.onclick = () => save(r.feature, null); tdr.appendChild(b); }
+    tr.appendChild(tdr);
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb); el.appendChild(t);
 });
 </script>

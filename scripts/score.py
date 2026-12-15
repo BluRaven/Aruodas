@@ -10,6 +10,9 @@ import numpy as np
 SRC = pathlib.Path(sys.argv[1])
 OUT = pathlib.Path(sys.argv[2])
 SCRAPED = sys.argv[3] if len(sys.argv) > 3 else datetime.date.today().isoformat()
+# optional: ids first seen in a later newest-first pass, and the date of that pass
+_ns = json.loads(pathlib.Path(sys.argv[4]).read_text()) if len(sys.argv) > 4 else {}
+NEW_SEEN = _ns if isinstance(_ns, dict) else {i: sys.argv[5] for i in _ns}  # {id: date first seen} or a list of ids + date
 
 COLS = "id lat lng d s rooms area fl fls year reno heat price dep uw uc ui fb pj pet term bt age kw det".split()
 FB = ["furnished", "dishwasher", "washer", "aircon", "balcony", "parking", "storage", "high_ceilings",
@@ -346,7 +349,7 @@ for o in ok:
     r["project"] = ["", "new project", "co-living"][o["project"]]
     r["flags"] = "; ".join(o["flags"])
     r["url"] = f"https://www.aruodas.lt/4-{o['id']}/"
-    r["first_seen"] = SCRAPED
+    r["first_seen"] = NEW_SEEN.get(str(o["id"]), SCRAPED)
     out.append(r)
 out.sort(key=lambda r: -r["value"])
 for i, r in enumerate(out):
