@@ -1,0 +1,15 @@
+{
+  "version": "2026-12-15.2",
+  "anchor": {"name": "Rotuse", "lat": 54.6787, "lng": 25.287},
+  "filters": {"max_rent": 690, "min_m2": 25, "min_rooms": 0, "hide_rooms": true, "hide_flagged": true},
+  "worth": {"trust_pct": 40, "bills_fallback_eur_m2": 2.5},
+  "taste": {"soviet_pct": 15, "ground_pct": 20, "second_pct": 4, "top_pct": 12, "studio_pct": 10,
+            "studio_min_m2": 28, "light_pct": 10, "cozy_pct": 8, "free_km": 3, "eur_km": 25},
+  "rating": {
+    "price": {"full_marks_all_in": 600, "eur_per_point": 40, "size_neutral_m2": 30, "points_per_m2": 0.15, "size_cap": 1.5},
+    "cozy": {"per_star": 2, "top_floor": 0.5, "ground_floor": -1, "unrated_stars": 3},
+    "location": {"full_marks_km": 0.5, "km_per_point": 0.4},
+    "near_perfect": 8, "need": 2, "floor": 6
+  },
+  "alert": {"stage2_if_cozy5_reaches_need": true, "max_detail_reads_per_day": 12}
+}

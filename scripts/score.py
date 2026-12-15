@@ -404,3 +404,12 @@ for o in ok:
 print(f"R2 with local spot effect (out-of-sample per listing)={r2_local:.3f}")
 print(f"rows={len(rows)} scored={len(out)} districts={len(drows)} R2={r2:.3f} city_ppm={city_ppm:.2f} "
       f"util_rate={base_rate:.2f} bills: " + str({b: sum(o['bills'] == b for o in ok) for b in ('included', 'extra', 'unknown')}))
+
+# ---- frozen model: everything pipeline/core.py needs to price a listing it has never seen ------
+(OUT / "frozen.json").write_text(json.dumps({
+    "fitted": SCRAPED, "source": SRC.name, "n": int(keep.sum()), "r2": round(float(r2_local), 4),
+    "names": names, "beta": [float(b) for b in beta], "smear": smear, "sig": SIG, "ksh": KSH,
+    "base_rate": float(base_rate), "rate": {f"{k[0]}|{int(k[1])}": v for k, v in rate.items()},
+    "med_ppm": med_ppm, "ids": [o["id"] for o in ok],
+    "xy": [[round(float(a), 4), round(float(b), 4)] for a, b in P_],
+    "res": [round(float(v), 5) for v in res], "keep": [int(k) for k in keep]}))
