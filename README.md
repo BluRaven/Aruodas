@@ -22,3 +22,6 @@ Backup of the data and scripts behind the dashboard https://claude.ai/artifact/3
 - Refit weekly with `scripts/score.py`; score daily with the frozen model so scores stay comparable between days
 
 Tiers: `stretch` = over budget but exceptional value (see rating.stretch); `shortlist` = near-perfect (8+) on 2 of 3 scores and none below the floor; `read photos` = coziness would decide; `no`; `excluded` = fails a filter.
+- `pipeline/collect.js` search-page collector for the owner's Chrome tab (newest first, paced, stops at known ids or any challenge)
+- `pipeline/ingest.py` turns the collector's rows into the next raw snapshot and records price changes
+  (order of a manual update: collect.js -> ingest.py -> daily.py -> read the detail pages it lists into `deep/deep.json` -> daily.py again)
