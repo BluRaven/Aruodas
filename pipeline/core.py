@@ -199,7 +199,6 @@ def rate(o, bills, km_anchor, rules, deep=None):
 
 def passes_filters(o, rules, deep=None):
     f, d = rules["filters"], deep or {}
-    if f["max_rent"] and o["price"] > f["max_rent"]: return "over max rent"
     if f["min_m2"] and o["area"] < f["min_m2"]: return "under min m2"
     if f["min_rooms"] and (o["rooms"] or 0) < f["min_rooms"]: return "too few rooms"
     if f["hide_rooms"] and (o["room_risk"] or d.get("room_only")): return "room / shared"
@@ -223,7 +222,16 @@ def evaluate(o, m, rules, deep=None):
     need = rules["rating"]["need"]
     excluded = passes_filters(o, rules, d)
     known = [v for v in (r["price"], r["location"], r["cozy"]) if v is not None]
+    fy_score = round((fy["worth_you"] + bills - dist_cost) / (o["price"] + bills), 3)
+    over = bool(rules["filters"]["max_rent"] and o["price"] > rules["filters"]["max_rent"])
+    S, fl = rules["rating"]["stretch"], rules["rating"].get("floor", 0)
     if excluded: tier = "excluded"
+    elif over:
+        # over budget: shown only when the value is exceptional and nothing but the price is weak
+        rest = [v for v in (r["location"], r["cozy"]) if v is not None]
+        ok = fy_score >= S["min_for_you"] and r["price"] >= S["min_price_score"] and min(rest) >= fl
+        tier = "stretch" if ok else "excluded"
+        if not ok: excluded = "over budget"
     elif min(known) < rules["rating"].get("floor", 0): tier = "no"   # one weak score rules a flat out
     elif r["hits"] >= need: tier = "shortlist"            # near-perfect on enough scores already
     elif r["cozy"] is None and r["hits_possible"] >= need: tier = "read photos"   # coziness decides
@@ -232,6 +240,6 @@ def evaluate(o, m, rules, deep=None):
             "price": o["price"], "area": o["area"], "rooms": o["rooms"], "floor": o["floor"], "floors": o["floors"],
             "km_anchor": round(km, 2), "expected": round(expected), "bills": round(bills), "bills_src": src,
             "worth": round(fy["worth"]), "value": round((fy["worth"] + bills) / (o["price"] + bills), 3),
-            "for_you": round((fy["worth_you"] + bills - dist_cost) / (o["price"] + bills), 3),
+            "for_you": fy_score, "over_budget": over,
             **r, "tier": tier, "excluded": excluded,
             "model": m["fitted"], "rules": rules["version"]}

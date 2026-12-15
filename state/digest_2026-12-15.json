@@ -1,11 +1,42 @@
 {
  "date": "2026-12-15",
  "model": "2026-12-10",
- "rules": "2026-12-15.2",
+ "rules": "2026-12-15.3",
  "new": 48,
  "repriced": 0,
  "gone": 0,
  "shortlist": [],
+ "stretch": [
+  {
+   "id": "1518166",
+   "url": "https://www.aruodas.lt/4-1518166/",
+   "street": "Mindaugo g.",
+   "district": "Senamiestis",
+   "price": 4.8,
+   "area": 34.7,
+   "rooms": 1.0,
+   "floor": 4.0,
+   "floors": 6.0,
+   "km_anchor": 0.99,
+   "expected": 797,
+   "bills": 87,
+   "bills_src": "model estimate",
+   "worth": 769,
+   "value": 1.022,
+   "for_you": 1.393,
+   "over_budget": true,
+   "all_in": 837,
+   "location": 8.8,
+   "cozy": 10.0,
+   "hits": 2,
+   "hits_possible": 2,
+   "tier": "stretch",
+   "excluded": null,
+   "model": "2026-12-10",
+   "rules": "2026-12-15.3",
+   "why": "new"
+  }
+ ],
  "read_photos": [
   {
    "id": "1518244",
@@ -24,6 +55,7 @@
    "worth": 618,
    "value": 1.026,
    "for_you": 0.984,
+   "over_budget": false,
    "all_in": 716,
    "location": 8.0,
    "cozy": null,
@@ -32,7 +64,7 @@
    "tier": "read photos",
    "excluded": null,
    "model": "2026-12-10",
-   "rules": "2026-12-15.2",
+   "rules": "2026-12-15.3",
    "why": "new"
   },
   {
@@ -52,6 +84,7 @@
    "worth": 531,
    "value": 0.971,
    "for_you": 0.916,
+   "over_budget": false,
    "all_in": 632,
    "location": 6.4,
    "cozy": null,
@@ -60,7 +93,7 @@
    "tier": "read photos",
    "excluded": null,
    "model": "2026-12-10",
-   "rules": "2026-12-15.2",
+   "rules": "2026-12-15.3",
    "why": "new"
   },
   {
@@ -80,6 +113,7 @@
    "worth": 524,
    "value": 0.959,
    "for_you": 0.904,
+   "over_budget": false,
    "all_in": 625,
    "location": 7.6,
    "cozy": null,
@@ -88,15 +122,16 @@
    "tier": "read photos",
    "excluded": null,
    "model": "2026-12-10",
-   "rules": "2026-12-15.2",
+   "rules": "2026-12-15.3",
    "why": "new"
   }
  ],
  "read_photos_over_cap": 0,
  "counts": {
   "shortlist": 0,
+  "stretch": 1,
   "read photos": 3,
   "no": 20,
-  "excluded": 24
+  "excluded": 23
  }
 }

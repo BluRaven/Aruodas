@@ -57,13 +57,14 @@ def run(raw, date, model_path=None, full_pass=False, quiet=False):
     cap = rules["alert"]["max_detail_reads_per_day"]
     digest = {"date": date, "model": m["fitted"], "rules": rules["version"], "new": len(new), "repriced": len(repriced),
               "gone": len(gone), "shortlist": [e for e in rows if e["tier"] == "shortlist"],
+              "stretch": [e for e in rows if e["tier"] == "stretch"],
               "read_photos": [e for e in rows if e["tier"] == "read photos"][:cap],
               "read_photos_over_cap": max(0, sum(e["tier"] == "read photos" for e in rows) - cap),
-              "counts": {t: sum(e["tier"] == t for e in rows) for t in ("shortlist", "read photos", "no", "excluded")}}
+              "counts": {t: sum(e["tier"] == t for e in rows) for t in ("shortlist", "stretch", "read photos", "no", "excluded")}}
     (STATE / f"digest_{date}.json").write_text(json.dumps(digest, ensure_ascii=False, indent=1))
     if not quiet:
         print(f"{date}: {len(new)} new, {len(repriced)} repriced, {len(gone)} gone | {digest['counts']}")
-        for name in ("shortlist", "read_photos"):
+        for name in ("shortlist", "stretch", "read_photos"):
             for e in digest[name]:
                 print(f"  {name:<11} {e['street']:<22} {e['all_in']:>4} all-in  {e['area']:.0f} m2  {e['floor']:.0f}/{e['floors']:.0f}  "
                       f"{e['km_anchor']:.1f} km  P{e['price']} C{e['cozy']} L{e['location']}  for-you {e['for_you']}  {e['why']}  {e['url']}")

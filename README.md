@@ -21,4 +21,4 @@ Backup of the data and scripts behind the dashboard https://claude.ai/artifact/3
 - `tests/test_pipeline.py` checks the frozen model against the fit and the coded rating against the hand ratings
 - Refit weekly with `scripts/score.py`; score daily with the frozen model so scores stay comparable between days
 
-Tiers: `shortlist` = near-perfect (8+) on 2 of 3 scores and none below the floor; `read photos` = coziness would decide; `no`; `excluded` = fails a filter.
+Tiers: `stretch` = over budget but exceptional value (see rating.stretch); `shortlist` = near-perfect (8+) on 2 of 3 scores and none below the floor; `read photos` = coziness would decide; `no`; `excluded` = fails a filter.
